@@ -1,0 +1,18 @@
+# API 키 (절대 GitHub에 올리지 않음)
+.env
+
+# 파이썬 가상환경과 캐시
+.venv/
+__pycache__/
+*.pyc
+
+# 운영체제가 만드는 파일
+.DS_Store
+
+# 영상 파일
+*.mp4
+*.mov
+
+# 실제 기록장 (내 메모가 들어가서 올리지 않음)
+memory/*
+!memory/.gitkeep

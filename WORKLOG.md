@@ -9,4 +9,5 @@
 - 한 일: 테스트 주제 5개 변경, PLAN.md·REQUIREMENTS.md 정리 후 커밋 (12/7 계획 일부 미완료)
 - 정한 것: 출처 나라는 다루는 시장 기준, K-뷰티 맥락은 미국 현지 출처만, 날짜는 코드가 찾은 게시일만, AI가 출처를 지어내지 않게 링크 확인(R53)
 - 다음 할 일: rules/ 목록 만들기(미국 2등급 매체 먼저), 4단계 테스트 준비
+- 추가: 미국 2등급 매체 Tavily 확인 후 확정 (Cosmetics Design, WWD는 본문까지 읽힘 / Glossy, GCI는 날짜·본문 가져오기 어려움), rules/source_grades.json 생성
 

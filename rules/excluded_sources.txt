@@ -1,0 +1,60 @@
+# 근거: REQUIREMENTS.md R40
+# 브랜드 자체 사이트 보도자료는 목록으로 다 막을 수 없음. LLM 관찰 항목으로 보완
+# SNS는 근거로 쓰지 않음. 사용자가 본 SNS 트렌드는 기록장 메모(R10)로 남기고, 에이전트는 참고만 함(R12)
+
+# 한국 쇼핑몰
+oliveyoung.co.kr
+coupang.com
+11st.co.kr
+gmarket.co.kr
+ssg.com
+lotteon.com
+musinsa.com
+kurly.com
+smartstore.naver.com
+shopping.naver.com
+zigzag.kr
+
+# 미국 쇼핑몰
+amazon.com
+sephora.com
+ulta.com
+target.com
+walmart.com
+yesstyle.com
+stylevana.com
+sokoglam.com
+iherb.com
+dermstore.com
+
+# 리뷰 모음
+hwahae.co.kr
+glowpick.com
+
+# 블로그·카페·SNS
+blog.naver.com
+cafe.naver.com
+tistory.com
+brunch.co.kr
+medium.com
+instagram.com
+tiktok.com
+youtube.com
+x.com
+facebook.com
+threads.net
+reddit.com
+pinterest.com
+
+# 보도자료 배포
+prnewswire.com
+businesswire.com
+globenewswire.com
+newswire.co.kr
+
+# 주소 패턴
+/mybbs/
+/product/
+/goods/
+/shop/
+/dp/

@@ -1,0 +1,30 @@
+{
+  "_test_data": true,
+  "_note": "테스트용 가상 데이터. 실제 기사·출처 아님.",
+  "_format": "memory/user_notes.json과 같은 형식",
+  "ideas": [
+    {
+      "idea_id": "test-idea-1",
+      "status": "완료"
+    },
+    {
+      "idea_id": "test-idea-2",
+      "status": "완료"
+    },
+    {
+      "idea_id": "test-idea-3",
+      "status": "완료"
+    },
+    {
+      "idea_id": "test-idea-4",
+      "status": "보관"
+    }
+  ],
+  "memos": [
+    {
+      "target_type": "아이디어",
+      "target_id": "test-idea-4",
+      "memo": "테스트 메모"
+    }
+  ]
+}

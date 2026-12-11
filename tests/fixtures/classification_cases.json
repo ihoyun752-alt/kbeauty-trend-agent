@@ -1,0 +1,232 @@
+{
+  "_test_data": true,
+  "_note": "테스트용 가상 데이터. 실제 기사·출처 아님.",
+  "thresholds": {
+    "many": 2
+  },
+  "cases": [
+    {
+      "name": "순서1 R25 미충족",
+      "counts": {
+        "US": 3,
+        "KR": 3
+      },
+      "r25_met": false,
+      "us_sources": [
+        {
+          "source_origin": "us_local",
+          "kbeauty_context": "yes"
+        }
+      ],
+      "expected": {
+        "category": "근거 부족",
+        "insufficient_reason": "R25 미충족"
+      }
+    },
+    {
+      "name": "순서2 미국 0~1곳",
+      "counts": {
+        "US": 1,
+        "KR": 3
+      },
+      "r25_met": true,
+      "us_sources": [
+        {
+          "source_origin": "us_local",
+          "kbeauty_context": "yes"
+        }
+      ],
+      "expected": {
+        "category": "근거 부족",
+        "insufficient_reason": "시장 비교 근거 부족"
+      }
+    },
+    {
+      "name": "순서3 미국에서 먼저",
+      "counts": {
+        "US": 2,
+        "KR": 1
+      },
+      "r25_met": true,
+      "us_sources": [
+        {
+          "source_origin": "us_local",
+          "kbeauty_context": "no"
+        },
+        {
+          "source_origin": "us_local",
+          "kbeauty_context": "no"
+        }
+      ],
+      "expected": {
+        "category": "미국에서 먼저 뜨는 성분",
+        "kr_data_shortage": true,
+        "has_interpretation_note": true
+      }
+    },
+    {
+      "name": "순서4 K-뷰티 yes",
+      "counts": {
+        "US": 2,
+        "KR": 2
+      },
+      "r25_met": true,
+      "us_sources": [
+        {
+          "source_origin": "us_local",
+          "kbeauty_context": "yes"
+        },
+        {
+          "source_origin": "us_local",
+          "kbeauty_context": "no"
+        }
+      ],
+      "expected": {
+        "category": "한국에서는 흔하지만 미국에서 뜨는 성분",
+        "kbeauty_context": "yes"
+      }
+    },
+    {
+      "name": "순서5 K-뷰티 no",
+      "counts": {
+        "US": 2,
+        "KR": 2
+      },
+      "r25_met": true,
+      "us_sources": [
+        {
+          "source_origin": "us_local",
+          "kbeauty_context": "no"
+        },
+        {
+          "source_origin": "us_local",
+          "kbeauty_context": "no"
+        }
+      ],
+      "expected": {
+        "category": "양쪽 모두 유명한 성분",
+        "kbeauty_context": "no",
+        "has_interpretation_note": true,
+        "kbeauty_flag_reason": null
+      }
+    },
+    {
+      "name": "순서6·집계4 본문 확인 불가",
+      "counts": {
+        "US": 2,
+        "KR": 2
+      },
+      "r25_met": true,
+      "us_sources": [
+        {
+          "source_origin": "us_local",
+          "kbeauty_context": "no"
+        },
+        {
+          "source_origin": "us_local",
+          "kbeauty_context": "unable_to_verify"
+        }
+      ],
+      "expected": {
+        "category": "양쪽 모두 유명한 성분",
+        "kbeauty_context": "unable_to_verify",
+        "kbeauty_flag_reason": "본문 확인 불가",
+        "has_interpretation_note": true
+      }
+    },
+    {
+      "name": "집계5 모두 확인 불가",
+      "counts": {
+        "US": 2,
+        "KR": 2
+      },
+      "r25_met": true,
+      "us_sources": [
+        {
+          "source_origin": "us_local",
+          "kbeauty_context": "unable_to_verify"
+        },
+        {
+          "source_origin": "us_local",
+          "kbeauty_context": "unable_to_verify"
+        }
+      ],
+      "expected": {
+        "category": "양쪽 모두 유명한 성분",
+        "kbeauty_context": "unable_to_verify",
+        "kbeauty_flag_reason": "본문 확인 불가"
+      }
+    },
+    {
+      "name": "집계0 미국 현지 출처 없음",
+      "counts": {
+        "US": 2,
+        "KR": 2
+      },
+      "r25_met": true,
+      "us_sources": [
+        {
+          "source_origin": "kr_publisher",
+          "kbeauty_context": "yes"
+        },
+        {
+          "source_origin": "kr_publisher",
+          "kbeauty_context": "yes"
+        }
+      ],
+      "expected": {
+        "category": "양쪽 모두 유명한 성분",
+        "kbeauty_context": "unable_to_verify",
+        "kbeauty_flag_reason": "미국 현지 출처 없음(KOTRA·한국 매체뿐)"
+      }
+    },
+    {
+      "name": "안전장치 한국 쪽 yes 무시",
+      "counts": {
+        "US": 3,
+        "KR": 2
+      },
+      "r25_met": true,
+      "us_sources": [
+        {
+          "source_origin": "kr_publisher",
+          "kbeauty_context": "yes"
+        },
+        {
+          "source_origin": "us_local",
+          "kbeauty_context": "no"
+        },
+        {
+          "source_origin": "us_local",
+          "kbeauty_context": "no"
+        }
+      ],
+      "expected": {
+        "category": "양쪽 모두 유명한 성분",
+        "kbeauty_context": "no"
+      }
+    },
+    {
+      "name": "kr_publisher도 미국 출처 수에 포함",
+      "counts": {
+        "US": 2,
+        "KR": 1
+      },
+      "r25_met": true,
+      "us_sources": [
+        {
+          "source_origin": "kr_publisher",
+          "kbeauty_context": "no"
+        },
+        {
+          "source_origin": "kr_publisher",
+          "kbeauty_context": "no"
+        }
+      ],
+      "expected": {
+        "category": "미국에서 먼저 뜨는 성분",
+        "kr_data_shortage": true
+      }
+    }
+  ]
+}

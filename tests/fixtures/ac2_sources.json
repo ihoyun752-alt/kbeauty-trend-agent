@@ -1,0 +1,67 @@
+{
+  "_test_data": true,
+  "_note": "테스트용 가상 데이터. 실제 기사·출처 아님. 매체 판정 확인을 위해 일부 실제 도메인을 쓰지만 경로와 제목은 가짜다.",
+  "today": "2026-12-12",
+  "compare_cases": {
+    "one_source": [
+      {"ingredient": "성분A", "country": "US", "url": "https://news.example.com/a1", "title": "테스트 기사 A1", "date": "2026-10-01", "date_source": "search_result", "source_name": "Example News", "grade": 2, "summary": "테스트 요약", "source_origin": "us_local", "kbeauty_context": "no", "kbeauty_context_note": "테스트 메모"}
+    ],
+    "two_distinct": [
+      {"ingredient": "성분B", "country": "US", "url": "https://www.cosmeticsdesign.com/Article/2026/10/01/test-b1/", "title": "테스트 기사 B1", "date": "2026-10-01", "date_source": "search_result", "source_name": "Cosmetics Design", "grade": 2, "summary": "테스트 요약", "source_origin": "us_local", "kbeauty_context": "no", "kbeauty_context_note": "테스트 메모"},
+      {"ingredient": "성분B", "country": "KR", "url": "https://news.example.kr/b2", "title": "테스트 기사 B2", "date": "2026-11-01", "date_source": "page_body", "source_name": "Example 신문", "grade": 3, "summary": "테스트 요약", "source_origin": null, "kbeauty_context": null, "kbeauty_context_note": null}
+    ],
+    "two_grade3_only": [
+      {"ingredient": "성분C", "country": "US", "url": "https://news.example.com/c1", "title": "테스트 기사 C1", "date": "2026-10-01", "date_source": "search_result", "source_name": "Example News", "grade": 3, "summary": "테스트 요약", "source_origin": "us_local", "kbeauty_context": "no", "kbeauty_context_note": "테스트 메모"},
+      {"ingredient": "성분C", "country": "KR", "url": "https://news.example.kr/c2", "title": "테스트 기사 C2", "date": "2026-10-02", "date_source": "search_result", "source_name": "Example 신문", "grade": 3, "summary": "테스트 요약", "source_origin": null, "kbeauty_context": null, "kbeauty_context_note": null}
+    ],
+    "same_company_subdomain": [
+      {"ingredient": "성분D", "country": "US", "url": "https://wwd.com/beauty/test-d1-1111111111", "title": "테스트 기사 D1", "date": "2026-10-01", "date_source": "search_result", "source_name": "WWD", "grade": 2, "summary": "테스트 요약", "source_origin": "us_local", "kbeauty_context": "no", "kbeauty_context_note": "테스트 메모"},
+      {"ingredient": "성분D", "country": "US", "url": "https://m.wwd.com/beauty/test-d2-2222222222", "title": "테스트 기사 D2", "date": "2026-10-05", "date_source": "search_result", "source_name": "WWD", "grade": 2, "summary": "테스트 요약", "source_origin": "us_local", "kbeauty_context": "no", "kbeauty_context_note": "테스트 메모"}
+    ],
+    "same_title_syndicated": [
+      {"ingredient": "성분E", "country": "US", "url": "https://news.example.com/e1", "title": "Test Article E", "date": "2026-10-01", "date_source": "search_result", "source_name": "Example News", "grade": 2, "summary": "테스트 요약", "source_origin": "us_local", "kbeauty_context": "no", "kbeauty_context_note": "테스트 메모"},
+      {"ingredient": "성분E", "country": "US", "url": "https://other.example.org/e2", "title": "test article e!", "date": "2026-10-02", "date_source": "search_result", "source_name": "Other Example", "grade": 3, "summary": "테스트 요약", "source_origin": "us_local", "kbeauty_context": "no", "kbeauty_context_note": "테스트 메모"}
+    ],
+    "undated": [
+      {"ingredient": "성분F", "country": "US", "url": "https://www.cosmeticsdesign.com/Article/2026/10/01/test-f1/", "title": "테스트 기사 F1", "date": "2026-10-01", "date_source": "search_result", "source_name": "Cosmetics Design", "grade": 2, "summary": "테스트 요약", "source_origin": "us_local", "kbeauty_context": "no", "kbeauty_context_note": "테스트 메모"},
+      {"ingredient": "성분F", "country": "KR", "url": "https://news.example.kr/f2", "title": "테스트 기사 F2", "date": null, "date_source": null, "source_name": "Example 신문", "grade": 3, "summary": "테스트 요약", "source_origin": null, "kbeauty_context": null, "kbeauty_context_note": null}
+    ]
+  },
+  "check_source_cases": [
+    {"name": "미국 쇼핑몰 /dp/", "url": "https://www.amazon.com/dp/EXAMPLE", "source_name": "Amazon", "expected_status": "제외", "expected_grade": null},
+    {"name": "주소 패턴 /product/", "url": "https://shop.example.com/product/1", "source_name": "Example Shop", "expected_status": "제외", "expected_grade": null},
+    {"name": "netflix.com은 x.com과 다름", "url": "https://netflix.com/test-article", "source_name": "Example", "expected_status": "통과", "expected_grade": 3},
+    {"name": "x.com은 SNS로 제외", "url": "https://x.com/example/status/1", "source_name": "X", "expected_status": "제외", "expected_grade": null},
+    {"name": "하위 도메인 m.wwd.com", "url": "https://m.wwd.com/beauty/test-1234567890", "source_name": "WWD", "expected_status": "통과", "expected_grade": 2},
+    {"name": "코스모닝 게시판은 기사 아님", "url": "https://www.cosmorning.com/mybbs/bbs.html?bbs_code=test", "source_name": "코스모닝", "expected_status": "제외", "expected_grade": null},
+    {"name": "코스모닝 기사 주소", "url": "https://www.cosmorning.com/news/article.html?no=1", "source_name": "코스모닝", "expected_status": "통과", "expected_grade": 2},
+    {"name": "article_pattern이 맞으면 /shop/ 패턴은 보지 않음", "url": "https://www.cosmeticsdesign.com/Article/2026/10/01/shop/test/", "source_name": "Cosmetics Design", "expected_status": "통과", "expected_grade": 2},
+    {"name": "목록에 없는 언론 기사는 3등급", "url": "https://news.example.com/test-article", "source_name": "Example News", "expected_status": "통과", "expected_grade": 3},
+    {"name": "블로그는 제외", "url": "https://blog.naver.com/example/1", "source_name": "블로그", "expected_status": "제외", "expected_grade": null}
+  ],
+  "date_cases": [
+    {"name": "12개월 이내", "date": "2026-06-01", "expected_status": "통과"},
+    {"name": "12개월 초과", "date": "2025-11-01", "expected_status": "제외"},
+    {"name": "날짜 없음", "date": null, "expected_status": "날짜 확인 필요"}
+  ],
+  "save_source_cases": {
+    "state": {
+      "seen_urls": {
+        "https://news.example.com/seen-us": {"date": "2026-10-01", "date_source": "search_result"},
+        "https://dream.kotra.or.kr/kotranews/cms/news/actionKotraBoardDetail.do?pNttSn=1": {"date": "2026-10-02", "date_source": "page_body"},
+        "https://news.example.kr/seen-kr-domain": {"date": "2026-10-03", "date_source": "search_result"},
+        "https://news.example.com/seen-korean-title": {"date": "2026-10-04", "date_source": "search_result"},
+        "https://news.example.kr/seen-kr-market": {"date": "2026-10-05", "date_source": "search_result"}
+      }
+    },
+    "base": {"ingredient": "성분A", "grade": 3, "summary": "테스트 요약", "kbeauty_context": "no", "kbeauty_context_note": "테스트 메모"},
+    "cases": [
+      {"name": "실행 상태에 없는 링크는 저장 안 함", "country": "US", "url": "https://news.example.com/never-seen", "title": "Test Article", "date": "2026-10-01", "source_name": "Example News", "expected_saved": false},
+      {"name": "LLM이 넘긴 날짜는 쓰지 않음", "country": "US", "url": "https://news.example.com/seen-us", "title": "Test Article", "date": "2020-01-01", "source_name": "Example News", "expected_saved": true, "expected_date": "2026-10-01", "expected_date_source": "search_result", "expected_origin": "us_local"},
+      {"name": "KOTRA는 kr_publisher", "country": "US", "url": "https://dream.kotra.or.kr/kotranews/cms/news/actionKotraBoardDetail.do?pNttSn=1", "title": "테스트 보고서", "date": null, "source_name": "KOTRA 해외시장뉴스", "expected_saved": true, "expected_date": "2026-10-02", "expected_date_source": "page_body", "expected_origin": "kr_publisher"},
+      {"name": "목록에 없는 .kr 도메인은 kr_publisher", "country": "US", "url": "https://news.example.kr/seen-kr-domain", "title": "Test Article", "date": null, "source_name": "Example KR", "expected_saved": true, "expected_date": "2026-10-03", "expected_date_source": "search_result", "expected_origin": "kr_publisher"},
+      {"name": "목록에 없는 한국어 기사는 kr_publisher", "country": "US", "url": "https://news.example.com/seen-korean-title", "title": "테스트 기사 제목", "date": null, "source_name": "Example", "expected_saved": true, "expected_date": "2026-10-04", "expected_date_source": "search_result", "expected_origin": "kr_publisher"},
+      {"name": "한국 시장 출처는 K-뷰티 맥락·origin이 null", "country": "KR", "url": "https://news.example.kr/seen-kr-market", "title": "테스트 기사", "date": null, "source_name": "Example 신문", "expected_saved": true, "expected_date": "2026-10-05", "expected_date_source": "search_result", "expected_origin": null}
+    ]
+  }
+}

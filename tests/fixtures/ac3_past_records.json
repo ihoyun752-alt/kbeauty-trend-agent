@@ -1,0 +1,135 @@
+{
+  "_test_data": true,
+  "_note": "테스트용 가상 데이터. 실제 기사·출처 아님.",
+  "_format": "memory/research_log.json과 같은 형식",
+  "runs": [
+    {
+      "run_id": "test-past-1",
+      "date": "2026-11-01",
+      "topic": "테스트 주제",
+      "sources": [
+        {
+          "ingredient": "성분A",
+          "country": "US",
+          "url": "https://news.example.com/성분A-1",
+          "title": "테스트 기사 성분A 1",
+          "date": "2026-10-01",
+          "date_source": "search_result",
+          "source_name": "Example News",
+          "grade": 3,
+          "summary": "테스트 요약",
+          "source_origin": "us_local",
+          "kbeauty_context": "no",
+          "kbeauty_context_note": "테스트 메모"
+        },
+        {
+          "ingredient": "성분B",
+          "country": "US",
+          "url": "https://news.example.com/성분B-1",
+          "title": "테스트 기사 성분B 1",
+          "date": "2026-10-01",
+          "date_source": "search_result",
+          "source_name": "Example News",
+          "grade": 3,
+          "summary": "테스트 요약",
+          "source_origin": "us_local",
+          "kbeauty_context": "no",
+          "kbeauty_context_note": "테스트 메모"
+        },
+        {
+          "ingredient": "성분C",
+          "country": "US",
+          "url": "https://news.example.com/성분C-1",
+          "title": "테스트 기사 성분C 1",
+          "date": "2026-10-01",
+          "date_source": "search_result",
+          "source_name": "Example News",
+          "grade": 3,
+          "summary": "테스트 요약",
+          "source_origin": "us_local",
+          "kbeauty_context": "no",
+          "kbeauty_context_note": "테스트 메모"
+        }
+      ],
+      "ingredient_cards": [
+        {
+          "ingredient": "성분A",
+          "category": "양쪽 모두 유명한 성분"
+        },
+        {
+          "ingredient": "성분B",
+          "category": "양쪽 모두 유명한 성분"
+        },
+        {
+          "ingredient": "성분C",
+          "category": "양쪽 모두 유명한 성분"
+        }
+      ],
+      "content_ideas": []
+    },
+    {
+      "run_id": "test-past-2",
+      "date": "2026-11-15",
+      "topic": "테스트 주제",
+      "sources": [
+        {
+          "ingredient": "성분D",
+          "country": "US",
+          "url": "https://news.example.com/성분D-1",
+          "title": "테스트 기사 성분D 1",
+          "date": "2026-10-01",
+          "date_source": "search_result",
+          "source_name": "Example News",
+          "grade": 3,
+          "summary": "테스트 요약",
+          "source_origin": "us_local",
+          "kbeauty_context": "no",
+          "kbeauty_context_note": "테스트 메모"
+        },
+        {
+          "ingredient": "성분E",
+          "country": "US",
+          "url": "https://news.example.com/성분E-1",
+          "title": "테스트 기사 성분E 1",
+          "date": "2026-10-01",
+          "date_source": "search_result",
+          "source_name": "Example News",
+          "grade": 3,
+          "summary": "테스트 요약",
+          "source_origin": "us_local",
+          "kbeauty_context": "no",
+          "kbeauty_context_note": "테스트 메모"
+        },
+        {
+          "ingredient": "성분Z",
+          "country": "US",
+          "url": "https://news.example.com/성분Z-1",
+          "title": "테스트 기사 성분Z 1",
+          "date": "2026-10-01",
+          "date_source": "search_result",
+          "source_name": "Example News",
+          "grade": 3,
+          "summary": "테스트 요약",
+          "source_origin": "us_local",
+          "kbeauty_context": "no",
+          "kbeauty_context_note": "테스트 메모"
+        }
+      ],
+      "ingredient_cards": [
+        {
+          "ingredient": "성분D",
+          "category": "미국에서 먼저 뜨는 성분"
+        },
+        {
+          "ingredient": "성분E",
+          "category": "미국에서 먼저 뜨는 성분"
+        },
+        {
+          "ingredient": "성분Z",
+          "category": "미국에서 먼저 뜨는 성분"
+        }
+      ],
+      "content_ideas": []
+    }
+  ]
+}

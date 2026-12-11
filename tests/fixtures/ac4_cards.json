@@ -1,0 +1,111 @@
+{
+  "_test_data": true,
+  "_note": "테스트용 가상 데이터. 실제 기사·출처 아님.",
+  "cards": [
+    {
+      "ingredient": "준비성분01",
+      "category": "한국에서는 흔하지만 미국에서 뜨는 성분",
+      "expected_direction": "미국에서 주목받는 한국 성분"
+    },
+    {
+      "ingredient": "준비성분02",
+      "category": "한국에서는 흔하지만 미국에서 뜨는 성분",
+      "expected_direction": "미국에서 주목받는 한국 성분"
+    },
+    {
+      "ingredient": "준비성분03",
+      "category": "한국에서는 흔하지만 미국에서 뜨는 성분",
+      "expected_direction": "미국에서 주목받는 한국 성분"
+    },
+    {
+      "ingredient": "준비성분04",
+      "category": "한국에서는 흔하지만 미국에서 뜨는 성분",
+      "expected_direction": "미국에서 주목받는 한국 성분"
+    },
+    {
+      "ingredient": "준비성분05",
+      "category": "한국에서는 흔하지만 미국에서 뜨는 성분",
+      "expected_direction": "미국에서 주목받는 한국 성분"
+    },
+    {
+      "ingredient": "준비성분06",
+      "category": "한국에서는 흔하지만 미국에서 뜨는 성분",
+      "expected_direction": "미국에서 주목받는 한국 성분"
+    },
+    {
+      "ingredient": "준비성분07",
+      "category": "한국에서는 흔하지만 미국에서 뜨는 성분",
+      "expected_direction": "미국에서 주목받는 한국 성분"
+    },
+    {
+      "ingredient": "준비성분08",
+      "category": "미국에서 먼저 뜨는 성분",
+      "expected_direction": "곧 한국에도 올 성분 미리 알기"
+    },
+    {
+      "ingredient": "준비성분09",
+      "category": "미국에서 먼저 뜨는 성분",
+      "expected_direction": "곧 한국에도 올 성분 미리 알기"
+    },
+    {
+      "ingredient": "준비성분10",
+      "category": "미국에서 먼저 뜨는 성분",
+      "expected_direction": "곧 한국에도 올 성분 미리 알기"
+    },
+    {
+      "ingredient": "준비성분11",
+      "category": "미국에서 먼저 뜨는 성분",
+      "expected_direction": "곧 한국에도 올 성분 미리 알기"
+    },
+    {
+      "ingredient": "준비성분12",
+      "category": "미국에서 먼저 뜨는 성분",
+      "expected_direction": "곧 한국에도 올 성분 미리 알기"
+    },
+    {
+      "ingredient": "준비성분13",
+      "category": "미국에서 먼저 뜨는 성분",
+      "expected_direction": "곧 한국에도 올 성분 미리 알기"
+    },
+    {
+      "ingredient": "준비성분14",
+      "category": "미국에서 먼저 뜨는 성분",
+      "expected_direction": "곧 한국에도 올 성분 미리 알기"
+    },
+    {
+      "ingredient": "준비성분15",
+      "category": "양쪽 모두 유명한 성분",
+      "expected_direction": "같이 쓰면 좋은 조합, 제품 고르는 법 등 새로운 관점"
+    },
+    {
+      "ingredient": "준비성분16",
+      "category": "양쪽 모두 유명한 성분",
+      "expected_direction": "같이 쓰면 좋은 조합, 제품 고르는 법 등 새로운 관점"
+    },
+    {
+      "ingredient": "준비성분17",
+      "category": "양쪽 모두 유명한 성분",
+      "expected_direction": "같이 쓰면 좋은 조합, 제품 고르는 법 등 새로운 관점"
+    },
+    {
+      "ingredient": "준비성분18",
+      "category": "양쪽 모두 유명한 성분",
+      "expected_direction": "같이 쓰면 좋은 조합, 제품 고르는 법 등 새로운 관점"
+    },
+    {
+      "ingredient": "준비성분19",
+      "category": "양쪽 모두 유명한 성분",
+      "expected_direction": "같이 쓰면 좋은 조합, 제품 고르는 법 등 새로운 관점"
+    },
+    {
+      "ingredient": "준비성분20",
+      "category": "양쪽 모두 유명한 성분",
+      "expected_direction": "같이 쓰면 좋은 조합, 제품 고르는 법 등 새로운 관점"
+    }
+  ],
+  "insufficient_card": {
+    "ingredient": "준비성분21",
+    "category": "근거 부족",
+    "expected_direction": null
+  }
+}

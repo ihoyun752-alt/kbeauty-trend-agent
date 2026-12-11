@@ -1,0 +1,79 @@
+{
+  "_test_data": true,
+  "_note": "테스트용 가상 데이터. 실제 기사·출처 아님.",
+  "_format": "memory/research_log.json의 content_ideas와 같은 형식",
+  "ideas": [
+    {
+      "idea_id": "test-idea-1",
+      "ingredient": "성분A",
+      "category": "한국에서는 흔하지만 미국에서 뜨는 성분",
+      "direction": "미국에서 주목받는 한국 성분",
+      "titles": [
+        "테스트 제목 1",
+        "테스트 제목 2"
+      ],
+      "hook": "테스트 훅",
+      "audience": "테스트 대상",
+      "kr_us_difference": "테스트 차이",
+      "why_now": "테스트 이유",
+      "evidence_source_ids": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "idea_id": "test-idea-2",
+      "ingredient": "성분D",
+      "category": "미국에서 먼저 뜨는 성분",
+      "direction": "곧 한국에도 올 성분 미리 알기",
+      "titles": [
+        "테스트 제목 1",
+        "테스트 제목 2"
+      ],
+      "hook": "테스트 훅",
+      "audience": "테스트 대상",
+      "kr_us_difference": "테스트 차이",
+      "why_now": "테스트 이유",
+      "evidence_source_ids": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "idea_id": "test-idea-3",
+      "ingredient": "성분E",
+      "category": "양쪽 모두 유명한 성분",
+      "direction": "같이 쓰면 좋은 조합, 제품 고르는 법 등 새로운 관점",
+      "titles": [
+        "테스트 제목 1",
+        "테스트 제목 2"
+      ],
+      "hook": "테스트 훅",
+      "audience": "테스트 대상",
+      "kr_us_difference": "테스트 차이",
+      "why_now": "테스트 이유",
+      "evidence_source_ids": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "idea_id": "test-idea-4",
+      "ingredient": "성분B",
+      "category": "양쪽 모두 유명한 성분",
+      "direction": "같이 쓰면 좋은 조합, 제품 고르는 법 등 새로운 관점",
+      "titles": [
+        "테스트 제목 1",
+        "테스트 제목 2"
+      ],
+      "hook": "테스트 훅",
+      "audience": "테스트 대상",
+      "kr_us_difference": "테스트 차이",
+      "why_now": "테스트 이유",
+      "evidence_source_ids": [
+        "s1",
+        "s2"
+      ]
+    }
+  ]
+}

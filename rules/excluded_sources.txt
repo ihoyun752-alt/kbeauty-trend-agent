@@ -52,9 +52,14 @@ businesswire.com
 globenewswire.com
 newswire.co.kr
 
+# 기업 뉴스룸
+oliveyoung.com
+
 # 주소 패턴
 /mybbs/
 /product/
 /goods/
 /shop/
+/shopping/
 /dp/
+/newsroom/

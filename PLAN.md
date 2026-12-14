@@ -64,7 +64,7 @@
 | `tools.py` | 도구 6개와 도구 설명(스키마) | R18~R23, R36~R42, R45, R46 |
 | `agent.py` | 에이전트 반복 구조, 분류, 콘텐츠 추천·검사, 기록장 읽기/쓰기, 실행 기록 | R1~R12, R15, R24~R35 |
 | `rules/source_grades.json` | 출처 등급과 관련 정보, 매체별 origin 값(`us_local`/`kr_publisher`, 4.1 출처의 나라 기준) (JSON) — 내용은 이번 범위 밖 | R20, R39 |
-| `rules/excluded_sources.txt` | 제외할 출처·도메인 (TXT) — 내용은 이번 범위 밖 | R39, R40 |
+| `rules/excluded_sources.txt` | 제외할 출처·도메인 (TXT) — 내용은 이번 범위 밖. 12/15 주소 패턴 `/shopping/`·`/newsroom/`, 도메인 `oliveyoung.com`(기업 뉴스룸) 추가 | R39, R40 |
 | `rules/prohibited_phrases.txt` | 사용 금지 표현 (TXT) — 내용은 이번 범위 밖 | R23, R47 |
 | `rules/common_expressions.txt` | 흔한 콘텐츠 표현 (TXT) — 내용은 이번 범위 밖 | D4 |
 | `rules/` 성분 설명 근거 표 | CosIng·성분사전 정보 (30~50개 직접 조사표일 수 있음) — **이용 방법 미정** | R44 |
@@ -78,6 +78,7 @@
 | `tests/test_ac5_wording.py` | AC5 코드 테스트 | AC5 |
 | `tests/test_classification.py` | 분류 규칙(4.1 순서 1~6)과 K-뷰티 맥락 집계(0~5번) 테스트 | R5 |
 | `tests/test_ac1_scoring.py` | AC1 계산 함수(`score_ac1`, `compare_with_human`) 테스트. API를 부르지 않음 | AC1 |
+| `tests/test_search_and_stop.py` | 12/15 추가 동작 테스트: `grade_1_2_only` 검색, `/shopping/` 제외, 시스템 프롬프트 날짜, 검색 직후 멈춤 미루기. API를 부르지 않음 | R18, R34, R40 |
 | `eval/judge.py` | AI 채점자 (AC1) | R13, R50 |
 | `eval/run_eval.py` | 테스트 주제 5개 실행·저장, 인수 기준 결과 정리 | R13 |
 | `eval/results/` | 주제별 실행 결과 저장. 형식은 3.8 | — |
@@ -133,10 +134,10 @@
 ### 3.2 `tools.py` (도구 6개)
 | 함수 | 입력 | 반환 | 역할 |
 |---|---|---|---|
-| `search_news` | `query: str`, `country: "US" \| "KR"` | `list[dict]` (제목, 링크, 날짜, 짧은 요약) | Tavily 검색 (R18, R36). Tavily 사용 불가 시 미국만 NewsAPI (R38). 네이버·다음 사용 안 함 (R37) |
+| `search_news` | `query: str`, `country: "US" \| "KR"`, `grade_1_2_only: bool = False` (true면 `rules/source_grades.json`의 1~2등급 매체 도메인 안에서만 검색 — Tavily `include_domains`. 1~2등급 출처가 부족할 때 LLM이 골라 쓴다) | `list[dict]` (제목, 링크, 날짜, 짧은 요약) | Tavily 검색 (R18, R36). Tavily 사용 불가 시 미국만 NewsAPI (R38). 네이버·다음 사용 안 함 (R37) |
 | `read_page` | `url: str`, `max_chars: int` (**초기 후보 4,000자**, 4.5 참고) | `dict` (링크, 본문 일부, 잘림 여부, **본문에서 찾은 게시일(없으면 `None`)**) | 본문 일부만 가져옴 (R19). 가능하면 성분·트렌드 관련 부분 우선 추출, 잘림 여부 기록. 날짜는 코드가 본문에서 실제로 찾은 게시일만, LLM 추정 없음. 수정일만 있으면 `None` (4.1 출처 날짜 기준). 저장하지 않음 (R45) |
-| `check_source` | `url: str`, `date: str \| None`, `source_name: str`, `today: date \| None = None` (선택. 기본값은 실제 오늘. 테스트용이며 LLM에게 주는 도구 설명에는 넣지 않음) | `dict` (통과 여부 또는 **"날짜 확인 필요"**, 이유, 등급 1~3 또는 없음) | 12개월 이내·제외 대상 검사, 등급 부여 (R20, R26, R39, R40, R42). 날짜가 없으면 탈락이 아니라 "날짜 확인 필요". 12개월 초과만 최종 제외. 도메인은 정확히 같거나 하위 도메인(.이 앞에 붙은 경우)일 때만 일치로 본다. 단순히 포함되는지로 비교하지 않는다. 예: netflix.com은 x.com과 일치하지 않는다. `source_grades.json`에 있는 매체는 `article_pattern`을 먼저 확인하고, 그다음 `excluded_sources.txt`의 주소 패턴을 확인한다. `article_pattern`에 맞으면 제외 주소 패턴은 보지 않는다(기사로 인정). |
-| `save_source` | `ingredient`, `country`, `url`, `title`, `date`, `source_name`, `grade`, `summary`, `kbeauty_context: "yes"\|"no"\|"unable_to_verify"\|None`, `kbeauty_context_note: str\|None`, `state: dict \| None = None` (선택. 실행 상태 — 검색·읽기 결과의 링크와 날짜. `execute_tool`이 넘기며 LLM에게 주는 도구 설명에는 넣지 않음) | `dict` (저장 여부, 출처 id) | 통과한 출처를 저장 가능 항목만 저장 (R21, R45, R46). K-뷰티 맥락 두 항목은 **미국 출처만** 값을 넣고 한국 출처는 `null`. 원문 복사 없이 자체 작성 메모만 (4.1). `source_origin`은 `rules/source_grades.json`으로 코드가 판정하고, `date`·`date_source`는 같은 링크의 검색 결과 또는 `read_page`가 찾은 게시일로 코드가 채운다 (LLM이 넘긴 날짜는 쓰지 않음). 날짜가 없는 출처는 근거로 세지 않는다. 저장하려는 링크가 **같은 실행의 `search_news` 또는 `read_page` 결과에 있었는지** 확인하고, 없으면 저장하지 않는다. 링크 목록은 실행 상태에서 Python이 관리한다 |
+| `check_source` | `url: str`, `date: str \| None`, `source_name: str`, `today: date \| None = None` (선택. 기본값은 실제 오늘. 테스트용이며 LLM에게 주는 도구 설명에는 넣지 않음) | `dict` (통과 여부 또는 **"날짜 확인 필요"**, 이유, 등급 1~3 또는 없음) | 12개월 이내·제외 대상 검사, 등급 부여 (R20, R26, R39, R40, R42). 날짜가 없으면 탈락이 아니라 "날짜 확인 필요". 12개월 초과만 최종 제외. 도메인은 정확히 같거나 하위 도메인(.이 앞에 붙은 경우)일 때만 일치로 본다. 단순히 포함되는지로 비교하지 않는다. 예: netflix.com은 x.com과 일치하지 않는다. `source_grades.json`에 있는 매체는 `article_pattern`을 먼저 확인하고, 그다음 `excluded_sources.txt`의 주소 패턴을 확인한다. `/shop/`, `/shopping/`, `/product/`는 `article_pattern`에 맞아도 항상 제외한다. 그 밖의 제외 주소 패턴은 `article_pattern`에 맞으면 보지 않는다(기사로 인정). |
+| `save_source` | `ingredient`, `country`, `url`, `title`, `date`, `source_name`, `grade`, `summary`, `kbeauty_context: "yes"\|"no"\|"unable_to_verify"\|None`, `kbeauty_context_note: str\|None`, `state: dict \| None = None` (선택. 실행 상태 — 검색·읽기 결과의 링크와 날짜. `execute_tool`이 넘기며 LLM에게 주는 도구 설명에는 넣지 않음) | `dict` (저장 여부, 출처 id) | 통과한 출처를 저장 가능 항목만 저장 (R21, R45, R46). K-뷰티 맥락 두 항목은 **미국 출처만** 값을 넣고 한국 출처는 `null`. 원문 복사 없이 자체 작성 메모만 (4.1). `source_origin`은 `rules/source_grades.json`으로 코드가 판정하고, `date`·`date_source`는 같은 링크의 검색 결과 또는 `read_page`가 찾은 게시일로 코드가 채운다 (LLM이 넘긴 날짜는 쓰지 않음). 날짜가 없는 출처는 근거로 세지 않는다. 저장하려는 링크가 **같은 실행의 `search_news` 또는 `read_page` 결과에 있었는지** 확인하고, 없으면 저장하지 않는다. 링크 목록은 실행 상태에서 Python이 관리한다. 같은 실행에서 `read_page`로 읽지 않은 URL의 `kbeauty_context`가 yes나 no면 `unable_to_verify`로 바꾼다 |
 | `compare_trends` | `sources: list[dict]`, `past_records: dict` | `dict` 성분별 {미국 수, 한국 수(시장 비교 지표), 등급, R25 충족 여부, 시장별 자료 부족 여부(따로 기록), 새로 등장/계속 언급} | 같은 기사·같은 회사는 1곳으로 세기 (R41), R25 판정, 지난 기록 비교 (R9, R22) |
 | `check_wording` | `text: str` | `dict` (통과 여부, 발견된 금지 표현 목록) | 금지 표현 검사 (R23, R47). SNS 유행어는 통과 (R48). 띄어쓰기를 지우고 비교한다(예: 피부 재생 = 피부재생). |
 | 상수 `TOOL_SCHEMAS`, `TOOL_FUNCTIONS` | — | — | 모델에 줄 도구 설명, 이름→함수 연결. **위 6개 도구만** 포함 |
@@ -150,9 +151,9 @@
 | 함수 | 입력 | 반환 | 역할 |
 |---|---|---|---|
 | `load_memory` | `memory_dir: str` | `dict` (지난 기록, 아이디어 본문+상태, 메모) | 리서치 시작 시 기록장 먼저 읽기 (R12). `research_log.json`과 `user_notes.json`을 `idea_id`로 합쳐 읽음 |
-| `run_agent` | `topic: str`, 잠정 한도(후보 성분 5개, 검색 20회, 도구 호출 50회 — 4.2) | `dict` 최종 결과 (성분 카드, 콘텐츠 아이디어, 실행 기록). 성분 카드에는 `classify_ingredient`가 반환한 **한국 시장 자료 부족 여부와 해석 한계 문구**를 그대로 포함. 성분 카드와 콘텐츠의 한·미 차이 포인트를 모은 **"공통점·차이점" 표시용 묶음**도 둔다 (새 도구·새 분류 아님) | 한 번 실행 흐름 1~7단계 전체 (REQ 2.7) |
-| `execute_tool` | `name: str`, `args: dict`, `reason: str` | `dict` 도구 결과 | 도구 실행 + 실행 기록에 "어떤 도구를 왜" 한 줄 추가 (R15). `search_news`·`read_page` 결과의 링크와 날짜를 실행 상태에 기록한다 (`save_source` 링크·날짜 확인용) |
-| `should_stop` | `state: dict` | `bool` | 멈추는 조건 (**R34 기준, D1**): 후보 성분마다 미국·한국 각 1번 이상 검색 + 각 성분 R25(전체 출처 기준) 충족, 또는 잠정 한도 도달(검색 20회 또는 도구 50회, 4.2). 국가별 출처 수는 조건에 쓰지 않음 |
+| `run_agent` | `topic: str`, 잠정 한도(후보 성분 5개, 검색 20회, 도구 호출 50회 — 4.2) | `dict` 최종 결과 (성분 카드, 콘텐츠 아이디어, 실행 기록). 성분 카드에는 `classify_ingredient`가 반환한 **한국 시장 자료 부족 여부와 해석 한계 문구**를 그대로 포함. 성분 카드와 콘텐츠의 한·미 차이 포인트를 모은 **"공통점·차이점" 표시용 묶음**도 둔다 (새 도구·새 분류 아님) | 한 번 실행 흐름 1~7단계 전체 (REQ 2.7) 시스템 프롬프트에 실행 날짜(오늘)를 자동으로 넣는다. |
+| `execute_tool` | `name: str`, `args: dict`, `reason: str` | `dict` 도구 결과 | 도구 실행 + 실행 기록에 "어떤 도구를 왜" 한 줄 추가 (R15). `search_news`·`read_page` 결과의 링크와 날짜를 실행 상태에 기록한다 (`save_source` 링크·날짜 확인용) 도구 호출이 3번 이하로 남으면 `search_news`를 실행하지 않고, LLM에게 "남은 기회로 결과를 검사하고 저장하라"고 알린다. |
+| `should_stop` | `state: dict` | `bool` | 멈추는 조건 (**R34 기준, D1**): 후보 성분마다 미국·한국 각 1번 이상 검색 + 각 성분 R25(전체 출처 기준) 충족, 또는 잠정 한도 도달(검색 20회 또는 도구 50회, 4.2). 국가별 출처 수는 조건에 쓰지 않음 검색 바로 다음 반복에서는 멈추지 않는다: 검색 뒤 최대 3번 반복 동안, 저장(`save_source`)이나 비교(`compare_trends`)를 할 때까지 멈춤 판단을 미룬다. 도구 호출 50회에 닿으면 바로 멈춘다. |
 | `mark_insufficient` | `trends: dict` | `dict` | 한도 도달 시 R25 미충족 성분을 `근거 부족`으로 표시 (R35). 기준을 낮추지 않음 |
 | `classify_ingredient` | `counts: dict` (12개월 이내·중복 제거한 나라별 출처 수), R25 충족 여부, `thresholds: dict` (**잠정: 2곳 이상=많음, 0~1곳=적음**), 미국 출처의 `kbeauty_context` 기록 | `dict` (4가지 분류 중 하나, `근거 부족`이면 사유, **한국 시장 자료 부족 여부**, **해석 한계 문구**, **K-뷰티 맥락 확인 불가 표시와 사유**("본문 확인 불가" / "미국 현지 출처 없음(KOTRA·한국 매체뿐)")) | 4.1의 **초기 분류 규칙**을 코드로 적용 (R5). K-뷰티 맥락은 4.1 집계 규칙 0~5번(미국 현지 출처만)으로 정한다. `근거 부족`은 R25 미충족 또는 미국 출처 0~1곳일 때만. `unable_to_verify`면 "양쪽 모두 유명한 성분"으로 분류하고 "K-뷰티 맥락 확인 불가" 표시. 순서 3·5·6에는 4.1 "분류 해석 한계"의 문구를 반환값에 넣음. 새 분류는 추가하지 않음 |
 | `pick_direction` | `category: str` | `str \| None` | 분류별 방향 규칙표, 근거 부족이면 `None` (R7, R28) |
@@ -195,6 +196,7 @@
 | `test_no_banned_words` | AC5: 콘텐츠 문구·성분 설명 금지 표현 0건 |
 | `tests/test_classification.py` | 분류 순서 1~6 사례, K-뷰티 맥락 집계 0~5번 사례, `kr_publisher`는 미국 출처 수에 포함되지만 K-뷰티 맥락 집계에서는 빠짐, `unable_to_verify`만으로 `근거 부족`이 되지 않음 (R5) |
 | `tests/test_ac1_scoring.py` | `score_ac1`(사람 판단 기준, 27/30), `compare_with_human`(분모 = 비교 가능한 문장 수, 30개 미만이면 AI 단독 사용 금지, 부분 사례 별도 집계). API를 부르지 않음 |
+| `tests/test_search_and_stop.py` | `grade_1_2_only`가 1~2등급 도메인만 보냄, 기본 검색은 도메인 제한 없음, `/shopping/` 제외, 시스템 프롬프트에 실행 날짜, 검색 직후 `should_stop`은 멈추지 않고 검사·저장 뒤 멈춤 |
 
 - **A층(함수 계약 테스트)**: fixture 입력으로 함수를 직접 불러 3장의 입력·반환과 규칙을 확인한다. 앱 코드가 없으면 `ImportError`로 실패한다.
 - **B층(저장된 결과 검사)**: `eval/results/*.json`을 읽어 AC 조건을 확인한다. 결과 파일이 없으면 건너뛴다(skip). B층은 앱 코드가 아니라 `tests/conftest.py`의 독립 검사 함수로 확인한다.
@@ -289,6 +291,7 @@
 - R25의 전체 출처 인정 기준은 그대로다. K-뷰티 맥락 확인 여부가 R25의 출처 수 기준을 대체하지 않는다 (순서 1이 항상 먼저).
 
 **K-뷰티 맥락 정보의 역할**: 분류를 돕는 **보조 정보**다. 출처 수 조건(순서 1~3)을 먼저 본 뒤, 양국 모두 2곳 이상인 성분(순서 4~6)에서만 쓴다. 이것만으로 분류를 정하지 않는다.
+- 시스템 프롬프트에 "kbeauty_context를 yes나 no로 적으려면 read_page로 본문을 읽어야 한다"를 넣는다.
 - 시스템 프롬프트에 "미국 자료가 해당 성분을 K-뷰티와 연결하는지 확인"을 **관찰 항목**으로 넣는다. 검색 순서나 횟수를 정해 주는 지시가 아니며, 어떤 도구를 언제 쓸지는 LLM이 고른다. 보도자료로 보이는 자료는 근거에서 빼는 것도 관찰 항목으로 넣는다(브랜드 자체 사이트는 목록으로 막을 수 없기 때문).
 
 **K-뷰티 맥락 판단 기준 (출처별, 확정)**
@@ -531,3 +534,6 @@ AI 채점 결과는 다음을 모두 만족할 때만 유효한 판단으로 인
 (위 항목들의 **파일 이름·형식**은 2장에서 정했고, **내용**은 별도 작업에서 정한다. 날짜가 적힌 항목은 그 날짜에 정한다.)
 
 **확정:** 출처 등급 목록과 미국 2등급 매체 (12/8, `rules/source_grades.json`).
+
+### 5.3 알려진 한계
+- 신제품 모음 기사처럼 기사 하나가 여러 성분의 근거로 함께 쓰일 수 있다. 규칙 위반은 아니지만 트렌드 근거로는 약할 수 있다 (12/15 T2 두 번째 실행에서 확인).

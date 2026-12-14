@@ -35,7 +35,7 @@
     {"name": "하위 도메인 m.wwd.com", "url": "https://m.wwd.com/beauty/test-1234567890", "source_name": "WWD", "expected_status": "통과", "expected_grade": 2},
     {"name": "코스모닝 게시판은 기사 아님", "url": "https://www.cosmorning.com/mybbs/bbs.html?bbs_code=test", "source_name": "코스모닝", "expected_status": "제외", "expected_grade": null},
     {"name": "코스모닝 기사 주소", "url": "https://www.cosmorning.com/news/article.html?no=1", "source_name": "코스모닝", "expected_status": "통과", "expected_grade": 2},
-    {"name": "article_pattern이 맞으면 /shop/ 패턴은 보지 않음", "url": "https://www.cosmeticsdesign.com/Article/2026/10/01/shop/test/", "source_name": "Cosmetics Design", "expected_status": "통과", "expected_grade": 2},
+    {"name": "/shop/은 article_pattern에 맞아도 제외", "_comment": "12/15 요구사항 변경으로 바꿈 (R39: /shop/, /shopping/, /product/는 article_pattern에 맞아도 항상 제외). 이전 기대값: 통과, 2등급", "url": "https://www.cosmeticsdesign.com/Article/2026/10/01/shop/test/", "source_name": "Cosmetics Design", "expected_status": "제외", "expected_grade": null},
     {"name": "목록에 없는 언론 기사는 3등급", "url": "https://news.example.com/test-article", "source_name": "Example News", "expected_status": "통과", "expected_grade": 3},
     {"name": "블로그는 제외", "url": "https://blog.naver.com/example/1", "source_name": "블로그", "expected_status": "제외", "expected_grade": null}
   ],

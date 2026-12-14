@@ -29,6 +29,9 @@ MAX_SEARCHES = 20
 MAX_TOOL_CALLS = 50
 MAX_NUDGES = 3          # LLM이 도구 없이 멈추려 할 때 다시 안내하는 최대 횟수
 MAX_REWRITES = 2        # 콘텐츠 문구 다시 쓰기 최대 횟수
+GRACE_ROUNDS = 3        # 검색 뒤 멈춤 판단을 미루는 최대 반복 수 (검사·저장 기회)
+LAST_CHANCE_CALLS = 3   # 도구 호출이 이만큼 이하로 남으면 검색하지 않고 검사·저장에 쓰게 한다
+LAST_CHANCE_MESSAGE = "남은 도구 호출이 {left}회뿐이다. 새 검색은 하지 않는다. 남은 기회로 결과를 검사하고 저장하라."
 THRESHOLDS = {"many": 2}  # 나라별 2곳 이상 = 많음 (잠정)
 
 INSUFFICIENT = "근거 부족"
@@ -66,6 +69,7 @@ BUZZ_EVIDENCE_WORDS = ["품절", "인기", "sold out", "sell out", "sells out", 
 
 SYSTEM_PROMPT = """너는 미국과 한국의 스킨케어 성분 트렌드를 실제 웹 자료로 조사하는 리서치 에이전트다.
 목표: 근거가 확실한 미국·한국 성분 트렌드를 찾는다. 분류와 콘텐츠 작성은 조사가 끝난 뒤 프로그램이 따로 한다. 너는 조사만 한다.
+오늘 날짜: {today}. 최근 12개월 이내 자료만 근거가 된다(오늘 날짜 기준).
 
 [행동 방식]
 - 매번 관찰(검색 결과, 읽은 본문, 검사 결과, 남은 한도)을 보고 다음에 쓸 도구를 스스로 고른다. 정해진 순서는 없다.
@@ -73,6 +77,7 @@ SYSTEM_PROMPT = """너는 미국과 한국의 스킨케어 성분 트렌드를 �
 - 후보 성분은 최대 5개다. 검색 결과에 실제로 나온 성분만 후보로 삼는다.
 - search_news를 부를 때 target_ingredients에 이 검색으로 확인하려는 후보 성분을 적는다(처음 넓게 탐색할 때는 빈 목록).
 - 후보 성분마다 미국(영어 검색어)과 한국(한국어 검색어)을 각각 한 번 이상 검색한다.
+- 1~2등급 출처가 부족하면 search_news의 grade_1_2_only를 true로 해서 1~2등급 매체 안에서만 검색할 수 있다. 쓸지 말지는 네가 정한다.
 - 출처는 check_source를 통과한 것만 save_source로 저장한다. "날짜 확인 필요"가 나오면 read_page로 본문의 게시일을 확인할 수 있다. 제외된 출처는 버리고 다른 자료를 찾는다.
 - 트렌드로 인정되려면 성분마다 서로 다른 출처 2곳 이상, 그중 1곳 이상은 1~2등급이어야 한다. 부족하면 더 찾는다.
 - 할 일이 끝났다고 판단하면 도구를 부르지 말고 "조사 완료"라고만 답한다. 멈출지는 프로그램이 최종 판단한다.
@@ -82,6 +87,7 @@ SYSTEM_PROMPT = """너는 미국과 한국의 스킨케어 성분 트렌드를 �
   yes = 본문을 확인했고 성분을 한국·K-뷰티와 직접 연결해 소개함 / no = 본문을 충분히 확인했고 그런 연결이 없음을 확인함 /
   unable_to_verify = 본문을 읽지 못했거나 관련 부분이 잘려 판단할 수 없음.
   충분히 확인 = read_page 결과가 잘리지 않았거나, 잘렸더라도 해당 성분이 나오는 부분은 모두 읽은 경우.
+  kbeauty_context를 yes나 no로 적으려면 read_page로 본문을 읽어야 한다. 읽지 않은 출처의 yes·no는 프로그램이 확인 불가로 바꾼다.
   본문을 충분히 읽지 못했다면 연결 내용이 보이지 않아도 no로 적지 않는다. 한국 시장 출처는 kbeauty_context를 null로 둔다.
 - 보도자료로 보이는 자료(브랜드 자체 사이트, 보도자료 배포 사이트, 협찬·광고 글)는 근거에서 뺀다. 목록으로 모두 막을 수 없으므로 직접 판단한다.
 - 검색·읽기 결과에 없는 사실이나 출처를 만들지 않는다. 링크·제목·날짜는 도구 결과에 나온 그대로만 쓴다. 자기 지식만으로 최신 트렌드를 추측하지 않는다.
@@ -91,6 +97,11 @@ SYSTEM_PROMPT = """너는 미국과 한국의 스킨케어 성분 트렌드를 �
 - summary는 출처 내용을 직접 쓴 한 줄 요약이다. 원문 문장을 그대로 옮기지 않는다. 자료마다 내용이나 수치가 다르면 한쪽만 고르지 말고 차이를 적는다.
 - 사용자 메모는 참고만 하고 트렌드의 근거로 쓰지 않는다.
 """
+
+def build_system_prompt(today=None):
+    """시스템 프롬프트에 실행 날짜(오늘)를 자동으로 넣는다."""
+    return SYSTEM_PROMPT.format(today=(today or datetime.now().date()).isoformat())
+
 
 WRITER_PROMPT = """너는 한국 인스타그램 릴스 콘텐츠 기획을 돕는다. 주어진 근거 출처 요약만 사용한다.
 반드시 지킬 것:
@@ -453,6 +464,8 @@ def new_state(topic, memory):
         "searches": 0,
         "trace": [],
         "last_observation": None,
+        "grace_rounds": 0,
+        "read_urls": set(),
     }
 
 
@@ -539,6 +552,9 @@ def execute_tool(name, args, reason, state):
         result = {"error": f"없는 도구: {name}"}
     elif name == "search_news" and state["searches"] >= MAX_SEARCHES:
         result = {"error": f"검색 한도({MAX_SEARCHES}회) 도달"}
+    elif name == "search_news" and MAX_TOOL_CALLS - state["tool_calls"] <= LAST_CHANCE_CALLS:
+        left = MAX_TOOL_CALLS - state["tool_calls"]
+        result = {"error": "검색하지 않음", "message": LAST_CHANCE_MESSAGE.format(left=left)}
     else:
         state["tool_calls"] += 1
         try:
@@ -564,6 +580,9 @@ def execute_tool(name, args, reason, state):
         "tool_calls": MAX_TOOL_CALLS - state["tool_calls"],
         "candidates": f"{len(state['candidates'])}/{MAX_INGREDIENTS}",
     }
+    left = MAX_TOOL_CALLS - state["tool_calls"]
+    if 0 < left <= LAST_CHANCE_CALLS:
+        result["remaining"]["note"] = LAST_CHANCE_MESSAGE.format(left=left)
     return result
 
 
@@ -574,7 +593,7 @@ def _run_tool(name, args, targets, state, observation):
         for t in targets:
             if t in state["searched"]:
                 state["searched"][t][args.get("country")] = True
-        results = tools.search_news(args["query"], args["country"])
+        results = tools.search_news(args["query"], args["country"], grade_1_2_only=bool(args.get("grade_1_2_only")))
         for item in results:
             if item.get("url") and item["url"] not in state["seen_urls"]:
                 state["seen_urls"][item["url"]] = {"date": item.get("date"), "date_source": "search_result" if item.get("date") else None}
@@ -586,6 +605,8 @@ def _run_tool(name, args, targets, state, observation):
 
     if name == "read_page":
         page = tools.read_page(args["url"])
+        if not page.get("error"):
+            state["read_urls"].add(args["url"])
         if page.get("published_date"):
             state["seen_urls"][args["url"]] = {"date": page["published_date"], "date_source": "page_body"}
         elif not page.get("error"):
@@ -652,10 +673,30 @@ def _r34_status(state):
 
 
 def should_stop(state):
-    """멈추는 조건 (R34): 후보 성분마다 미국·한국 각 1번 이상 검색 + 각 성분 R25 충족, 또는 한도 도달."""
-    if state["searches"] >= MAX_SEARCHES or state["tool_calls"] >= MAX_TOOL_CALLS:
+    """멈추는 조건 (R34): 후보 성분마다 미국·한국 각 1번 이상 검색 + 각 성분 R25 충족, 또는 한도 도달.
+    검색 바로 다음에는 멈추지 않는다(grace_rounds > 0). 마지막 검색 결과를 검사·저장할 기회를 한 번 준다.
+    도구 호출 한도(50회)에 닿으면 더 할 수 있는 일이 없으므로 바로 멈춘다."""
+    if state["tool_calls"] >= MAX_TOOL_CALLS:
+        return True
+    if state.get("grace_rounds", 0) > 0:
+        return False
+    if state["searches"] >= MAX_SEARCHES:
         return True
     return _r34_status(state)[0]
+
+
+def _update_grace(state, executed_tools):
+    """검색 뒤 처리 기회(grace)를 관리한다.
+    - 이번 반복에 검색이 실행됐으면 grace를 새로 연다(최대 GRACE_ROUNDS번 반복).
+    - grace 중 저장(save_source)이나 비교(compare_trends)를 했으면 처리 기회를 쓴 것으로 보고 닫는다.
+    - 그 밖에는 한 번 줄인다(검사·읽기만 계속하면 GRACE_ROUNDS번 뒤 닫힘)."""
+    if "search_news" in executed_tools:
+        state["grace_rounds"] = GRACE_ROUNDS
+    elif state.get("grace_rounds", 0) > 0:
+        if {"save_source", "compare_trends"} & set(executed_tools):
+            state["grace_rounds"] = 0
+        else:
+            state["grace_rounds"] -= 1
 
 
 def _stop_reason(state):
@@ -686,7 +727,7 @@ def _tool_message(call_id, result):
 def _research_loop(state, errors, used_models):
     schemas = _agent_tool_schemas()
     messages = [
-        {"role": "system", "content": SYSTEM_PROMPT},
+        {"role": "system", "content": build_system_prompt()},
         {
             "role": "user",
             "content": (
@@ -716,6 +757,7 @@ def _research_loop(state, errors, used_models):
         messages.append(assistant)
 
         if not calls:
+            state["grace_rounds"] = 0
             met, missing = _r34_status(state)
             if met or nudges >= MAX_NUDGES:
                 return
@@ -728,6 +770,7 @@ def _research_loop(state, errors, used_models):
             )
             continue
 
+        executed = []
         for call in calls:
             function = call.get("function", {})
             try:
@@ -735,8 +778,13 @@ def _research_loop(state, errors, used_models):
             except json.JSONDecodeError:
                 args = {}
             reason = args.pop("reason", None)
+            searches_before = state["searches"]
             result = execute_tool(function.get("name"), args, reason, state)
             messages.append(_tool_message(call.get("id"), result))
+            name = function.get("name")
+            if name != "search_news" or state["searches"] > searches_before:
+                executed.append(name)
+        _update_grace(state, executed)
 
 
 def _build_cards(state):

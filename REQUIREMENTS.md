@@ -343,7 +343,9 @@
         netflix.com은 x.com과 일치하지 않는다.
     -   `source_grades.json`에 있는 매체는 `article_pattern`을 먼저
         확인하고, 그다음 `excluded_sources.txt`의 주소 패턴을 확인한다.
-        `article_pattern`에 맞으면 제외 패턴은 보지 않는다.
+        `/shop/`, `/shopping/`, `/product/`는 `article_pattern`에 맞아도
+        항상 제외한다. 그 밖의 제외 패턴은 `article_pattern`에 맞으면 보지
+        않는다.
 -   `rules/source_grades.json`에 없고 제외 대상이 아닌 언론 기사는
     3등급으로 본다.
 

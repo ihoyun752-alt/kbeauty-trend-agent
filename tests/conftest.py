@@ -167,10 +167,19 @@ def distinct_count(sources):
     return len(groups)
 
 
+# 12/15 요구사항 변경으로 바꿈 (R39): 쇼핑 성격 주소 패턴은 article_pattern에 맞아도 항상 제외한다.
+ALWAYS_EXCLUDED_PATTERNS = ("/shop/", "/shopping/", "/product/")
+
+
 def is_excluded_url(url):
-    """제외 대상인지 (R39·R40). source_grades.json 매체는 article_pattern을 먼저 확인하고,
-    맞으면 제외 주소 패턴은 보지 않는다(기사로 인정). 맞지 않으면 기사가 아니므로 제외."""
+    """제외 대상인지 (R39·R40).
+    /shop/, /shopping/, /product/는 article_pattern에 맞아도 항상 제외한다 (12/15 요구사항 변경).
+    그다음 source_grades.json 매체는 article_pattern을 확인하고, 맞으면 나머지 제외 패턴은 보지 않는다.
+    맞지 않으면 기사가 아니므로 제외."""
     host = host_of(url)
+    path = urlparse(url).path
+    if any(p in path for p in ALWAYS_EXCLUDED_PATTERNS):
+        return True
     for media in load_grades():
         if domain_matches(host, media["domain"]) and media.get("article_pattern"):
             return re.search(media["article_pattern"], url) is None

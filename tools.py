@@ -35,6 +35,8 @@ STATUS_EXCLUDED = "제외"
 STATUS_DATE_NEEDED = "날짜 확인 필요"
 
 KBEAUTY_VALUES = ("yes", "no", "unable_to_verify")
+# 쇼핑 성격 주소 패턴: article_pattern에 맞아도 항상 제외한다 (R39, 12/15 변경)
+ALWAYS_EXCLUDED_PATTERNS = ("/shop/", "/shopping/", "/product/")
 _TWO_LEVEL_SUFFIXES = ("co.kr", "or.kr", "go.kr", "ac.kr", "ne.kr", "re.kr", "co.uk", "com.au")
 _HANGUL = re.compile(r"[가-힣]")
 
@@ -108,34 +110,45 @@ def _date_text(value):
 
 # ---------- 도구 1: search_news ----------
 
-def search_news(query, country):
+def grade_1_2_domains():
+    """rules/source_grades.json의 1~2등급 매체 도메인 목록."""
+    return [m["domain"] for m in load_rule("source_grades.json")["sources"] if m.get("grade") in (1, 2)]
+
+
+def search_news(query, country, grade_1_2_only=False):
     """Tavily로 뉴스를 검색한다 (R18, R36). country는 "US" 또는 "KR".
+    grade_1_2_only가 True면 rules/source_grades.json의 1~2등급 매체 도메인 안에서만 검색한다
+    (Tavily include_domains). 쓸지 말지는 LLM이 정한다.
     Tavily를 쓸 수 없으면 미국 검색에 한해 NewsAPI로 바꾼다 (R38). 네이버·다음은 쓰지 않는다 (R37).
     반환: [{title, url, date, snippet, country}] (date는 YYYY-MM-DD 또는 None)."""
+    domains = grade_1_2_domains() if grade_1_2_only else None
     try:
-        return _search_tavily(query, country)
+        return _search_tavily(query, country, domains)
     except (requests.exceptions.RequestException, RuntimeError) as error:
         if country == "US" and os.getenv("NEWSAPI_API_KEY"):
-            return _search_newsapi(query)
+            return _search_newsapi(query, domains)
         raise RuntimeError(f"검색 실패: {type(error).__name__}") from None
 
 
-def _search_tavily(query, country):
+def _search_tavily(query, country, domains=None):
     api_key = os.getenv("TAVILY_API_KEY")
     if not api_key:
         raise RuntimeError("TAVILY_API_KEY가 .env에 없습니다")
+    payload = {
+        "query": query,
+        "topic": "news",
+        "search_depth": "basic",
+        "max_results": SEARCH_MAX_RESULTS,
+    }
+    if domains:
+        payload["include_domains"] = domains
     response = requests.post(
         TAVILY_ENDPOINT,
         headers={
             "Authorization": f"Bearer {api_key}",
             "Content-Type": "application/json",
         },
-        json={
-            "query": query,
-            "topic": "news",
-            "search_depth": "basic",
-            "max_results": SEARCH_MAX_RESULTS,
-        },
+        json=payload,
         timeout=TIMEOUT,
     )
     if response.status_code != 200:
@@ -152,10 +165,13 @@ def _search_tavily(query, country):
     ]
 
 
-def _search_newsapi(query):
+def _search_newsapi(query, domains=None):
+    params = {"q": query, "language": "en", "pageSize": SEARCH_MAX_RESULTS, "sortBy": "publishedAt"}
+    if domains:
+        params["domains"] = ",".join(domains)
     response = requests.get(
         NEWSAPI_ENDPOINT,
-        params={"q": query, "language": "en", "pageSize": SEARCH_MAX_RESULTS, "sortBy": "publishedAt"},
+        params=params,
         headers={"X-Api-Key": os.getenv("NEWSAPI_API_KEY")},
         timeout=TIMEOUT,
     )
@@ -244,13 +260,18 @@ def read_page(url, max_chars=DEFAULT_MAX_CHARS):
 # ---------- 도구 3: check_source ----------
 
 def _excluded_reason(url, media):
-    """제외 대상이면 이유를, 아니면 None. 목록 매체는 article_pattern을 먼저 보고, 맞으면 제외 패턴은 보지 않는다."""
+    """제외 대상이면 이유를, 아니면 None.
+    /shop/, /shopping/, /product/는 article_pattern에 맞아도 항상 제외한다.
+    그다음 목록 매체는 article_pattern을 보고, 맞으면 나머지 제외 패턴은 보지 않는다."""
+    path = urlparse(url).path
+    for pattern in ALWAYS_EXCLUDED_PATTERNS:
+        if pattern in path:
+            return f"쇼핑 주소 패턴 {pattern} (항상 제외)"
     if media and media.get("article_pattern"):
         if re.search(media["article_pattern"], url):
             return None
         return f"{media['name']} 기사 주소 모양이 아님"
     host = _host(url)
-    path = urlparse(url).path
     for rule in load_rule("excluded_sources.txt"):
         if rule.startswith("/"):
             if rule in path:
@@ -312,6 +333,8 @@ def save_source(
     - 같은 실행의 search_news·read_page 결과에 있던 링크만 저장한다 (state["seen_urls"]).
     - date·date_source는 실행 상태에서 코드가 채운다. LLM이 넘긴 date는 쓰지 않는다.
     - source_origin은 코드가 판정한다. 한국 시장 출처는 K-뷰티 맥락 두 항목과 origin이 null.
+    - 같은 실행에서 read_page로 읽지 않은 URL의 kbeauty_context가 yes나 no면 unable_to_verify로 바꾼다
+      (yes·no는 본문 확인이 필요하다, PLAN.md 4.1). 읽은 URL 목록은 state["read_urls"].
     state는 execute_tool이 넘기는 내부 인자이며 LLM에게 주는 도구 설명에는 넣지 않는다.
     반환: {saved, source_id, source, reason}."""
     state = state if state is not None else {}
@@ -338,6 +361,9 @@ def save_source(
         "kbeauty_context_note": kbeauty_context_note if is_us else None,
     }
     if is_us and record["kbeauty_context"] not in KBEAUTY_VALUES:
+        record["kbeauty_context"] = "unable_to_verify"
+    if is_us and record["kbeauty_context"] in ("yes", "no") and url not in state.get("read_urls", set()):
+        record["kbeauty_context_note"] = f"본문을 read_page로 읽지 않아 확인 불가로 처리 (원래 판단: {record['kbeauty_context']})"
         record["kbeauty_context"] = "unable_to_verify"
     saved_list.append(record)
     return {"saved": True, "source_id": source_id, "source": record, "reason": None}
@@ -426,6 +452,10 @@ TOOL_SCHEMAS = [
                 "properties": {
                     "query": {"type": "string", "description": "검색어. 미국은 영어, 한국은 한국어로 쓴다."},
                     "country": {"type": "string", "enum": ["US", "KR"], "description": "조사할 시장"},
+                    "grade_1_2_only": {
+                        "type": "boolean",
+                        "description": "true면 출처 등급 목록의 1~2등급 매체 안에서만 검색한다. 1~2등급 출처가 부족할 때 쓸 수 있다. 기본값 false",
+                    },
                 },
                 "required": ["query", "country"],
             },

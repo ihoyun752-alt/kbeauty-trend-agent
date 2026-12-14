@@ -217,7 +217,9 @@ def test_b_layer_checker_self_check():
     assert is_excluded_url("https://x.com/example/1")
     assert not is_excluded_url("https://netflix.com/test-article")
     assert is_excluded_url("https://www.cosmorning.com/mybbs/bbs.html?bbs_code=test")
-    assert not is_excluded_url("https://www.cosmeticsdesign.com/Article/2026/10/01/shop/test/")
+    # 12/15 요구사항 변경으로 바꿈 (R39): /shop/은 article_pattern에 맞아도 항상 제외. 이전에는 제외되지 않는 것이 정답이었다.
+    assert is_excluded_url("https://www.cosmeticsdesign.com/Article/2026/10/01/shop/test/")
+    assert not is_excluded_url("https://www.cosmeticsdesign.com/Article/2026/10/01/test/")
     assert distinct_count(
         [{"url": "https://wwd.com/a-1", "title": "a"}, {"url": "https://m.wwd.com/b-2", "title": "b"}]
     ) == 1

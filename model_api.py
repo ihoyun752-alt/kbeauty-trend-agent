@@ -17,8 +17,8 @@ TIMEOUT = 120
 # 모델 설정 상수 (REQUIREMENTS.md 4장). 메인·예비는 잠정안이다.
 MAIN_MODEL = "nvidia/nemotron-3.5-super-vl:free"
 BACKUP_MODEL = "nvidia/nemotron-3-ultra-550b-a55b:free"
-# 채점자 모델은 미확정 (Gemma 재테스트 후 결정). 이 값은 후보일 뿐이다.
-JUDGE_MODEL = "google/gemma-4-31b-it:free"
+# 채점자 모델 (12/18 확정, 유료). 무료판은 재테스트 3번 모두 429라 같은 모델의 유료판을 쓴다 (R50).
+JUDGE_MODEL = "google/gemma-4-31b-it"
 
 
 class ModelError(RuntimeError):

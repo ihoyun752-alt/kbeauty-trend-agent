@@ -1,7 +1,7 @@
 """에이전트 반복 구조 (PLAN.md 3.3, REQUIREMENTS.md 2장).
 
 - 매 반복마다 LLM이 도구 설명을 보고 다음 도구를 고른다. 검색·읽기·검사·저장의 순서와 횟수는 코드가 정하지 않는다.
-- 코드가 하는 일: 도구 실행, 한도 관리(성분 5 / 검색 20 / 도구 50), 멈춤 판단(R34), 규칙 검사,
+- 코드가 하는 일: 도구 실행, 한도 관리(성분 5 / 검색 20 / 도구 70), 멈춤 판단(R34), 규칙 검사,
   분류(classify_ingredient), 방향(pick_direction), 콘텐츠 검사(validate_content_idea).
 - 도구를 고른 이유는 LLM이 도구 인자 "reason"으로 직접 적는다. 코드는 이유를 지어내지 않는다.
 - plan_changed는 코드가 직전 관찰(제외된 출처, 한쪽 나라 자료 없음 등)을 보고 기록한다.
@@ -26,7 +26,7 @@ RESULTS_DIR = ROOT / "eval" / "results"
 # 잠정 한도 (PLAN.md 4.2)
 MAX_INGREDIENTS = 5
 MAX_SEARCHES = 20
-MAX_TOOL_CALLS = 50
+MAX_TOOL_CALLS = 70     # 12/18 조정: 50 → 70
 MAX_NUDGES = 3          # LLM이 도구 없이 멈추려 할 때 다시 안내하는 최대 횟수
 MAX_REWRITES = 2        # 콘텐츠 문구 다시 쓰기 최대 횟수
 GRACE_ROUNDS = 3        # 검색 뒤 멈춤 판단을 미루는 최대 반복 수 (검사·저장 기회)
@@ -675,7 +675,7 @@ def _r34_status(state):
 def should_stop(state):
     """멈추는 조건 (R34): 후보 성분마다 미국·한국 각 1번 이상 검색 + 각 성분 R25 충족, 또는 한도 도달.
     검색 바로 다음에는 멈추지 않는다(grace_rounds > 0). 마지막 검색 결과를 검사·저장할 기회를 한 번 준다.
-    도구 호출 한도(50회)에 닿으면 더 할 수 있는 일이 없으므로 바로 멈춘다."""
+    도구 호출 한도(MAX_TOOL_CALLS)에 닿으면 더 할 수 있는 일이 없으므로 바로 멈춘다."""
     if state["tool_calls"] >= MAX_TOOL_CALLS:
         return True
     if state.get("grace_rounds", 0) > 0:

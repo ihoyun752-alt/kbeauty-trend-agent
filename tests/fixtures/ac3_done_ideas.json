@@ -1,6 +1,6 @@
 {
   "_test_data": true,
-  "_note": "테스트용 가상 데이터. 실제 기사·출처 아님.",
+  "_note": "테스트용 가상 데이터. 실제 기사·출처 아님. 12/19 요구사항 변경: '미국에서 먼저 뜨는 성분'의 방향을 '미국에서 먼저 주목받는 성분 미리 보기'로 바꿈 (R28).",
   "_format": "memory/research_log.json의 content_ideas와 같은 형식",
   "ideas": [
     {
@@ -25,7 +25,7 @@
       "idea_id": "test-idea-2",
       "ingredient": "성분D",
       "category": "미국에서 먼저 뜨는 성분",
-      "direction": "곧 한국에도 올 성분 미리 알기",
+      "direction": "미국에서 먼저 주목받는 성분 미리 보기",
       "titles": [
         "테스트 제목 1",
         "테스트 제목 2"

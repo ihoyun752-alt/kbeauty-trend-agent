@@ -68,11 +68,17 @@ def test_system_prompt_has_run_date():
 
 def _state_meeting_r34(agent):
     state = agent.new_state("테스트 주제", {"runs": [], "ideas": [], "memos": [], "done_topics": []})
-    state["candidates"] = ["성분A"]
-    state["searched"] = {"성분A": {"US": True, "KR": True}}
+    # 12/19 요구사항 변경 (R34): 저장된 후보가 3개 이상이어야 멈추므로 후보를 1개에서 3개로 늘림
+    names = ["성분A", "성분B", "성분C"]
+    state["candidates"] = list(names)
+    state["searched"] = {n: {"US": True, "KR": True} for n in names}
     state["saved_sources"] = [
+        {**source, "ingredient": n}
+        for n in names
+        for source in (
         {"ingredient": "성분A", "country": "US", "url": "https://www.cosmeticsdesign.com/Article/2026/10/01/a/", "title": "테스트 1", "date": "2026-10-01", "grade": 2},
         {"ingredient": "성분A", "country": "KR", "url": "https://news.example.kr/b", "title": "테스트 2", "date": "2026-10-02", "grade": 3},
+        )
     ]
     return state
 

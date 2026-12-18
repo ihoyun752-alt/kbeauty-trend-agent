@@ -1,6 +1,6 @@
 {
   "_test_data": true,
-  "_note": "테스트용 가상 데이터. 실제 기사·출처 아님.",
+  "_note": "테스트용 가상 데이터. 실제 기사·출처 아님. 12/19 요구사항 변경: '미국에서 먼저 뜨는 성분'의 방향을 '미국에서 먼저 주목받는 성분 미리 보기'로 바꿈 (R28).",
   "cards": [
     {
       "ingredient": "준비성분01",
@@ -40,37 +40,37 @@
     {
       "ingredient": "준비성분08",
       "category": "미국에서 먼저 뜨는 성분",
-      "expected_direction": "곧 한국에도 올 성분 미리 알기"
+      "expected_direction": "미국에서 먼저 주목받는 성분 미리 보기"
     },
     {
       "ingredient": "준비성분09",
       "category": "미국에서 먼저 뜨는 성분",
-      "expected_direction": "곧 한국에도 올 성분 미리 알기"
+      "expected_direction": "미국에서 먼저 주목받는 성분 미리 보기"
     },
     {
       "ingredient": "준비성분10",
       "category": "미국에서 먼저 뜨는 성분",
-      "expected_direction": "곧 한국에도 올 성분 미리 알기"
+      "expected_direction": "미국에서 먼저 주목받는 성분 미리 보기"
     },
     {
       "ingredient": "준비성분11",
       "category": "미국에서 먼저 뜨는 성분",
-      "expected_direction": "곧 한국에도 올 성분 미리 알기"
+      "expected_direction": "미국에서 먼저 주목받는 성분 미리 보기"
     },
     {
       "ingredient": "준비성분12",
       "category": "미국에서 먼저 뜨는 성분",
-      "expected_direction": "곧 한국에도 올 성분 미리 알기"
+      "expected_direction": "미국에서 먼저 주목받는 성분 미리 보기"
     },
     {
       "ingredient": "준비성분13",
       "category": "미국에서 먼저 뜨는 성분",
-      "expected_direction": "곧 한국에도 올 성분 미리 알기"
+      "expected_direction": "미국에서 먼저 주목받는 성분 미리 보기"
     },
     {
       "ingredient": "준비성분14",
       "category": "미국에서 먼저 뜨는 성분",
-      "expected_direction": "곧 한국에도 올 성분 미리 알기"
+      "expected_direction": "미국에서 먼저 주목받는 성분 미리 보기"
     },
     {
       "ingredient": "준비성분15",

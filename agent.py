@@ -25,6 +25,7 @@ RESULTS_DIR = ROOT / "eval" / "results"
 
 # 잠정 한도 (PLAN.md 4.2)
 MAX_INGREDIENTS = 5
+MIN_CANDIDATES = 3      # 저장된 후보가 이만큼 있어야 R34 멈춤 조건을 확인한다 (12/19 추가)
 MAX_SEARCHES = 30       # 12/19 조정: 20 → 30
 MAX_TOOL_CALLS = 70     # 12/18 조정: 50 → 70
 MAX_NUDGES = 3          # LLM이 도구 없이 멈추려 할 때 다시 안내하는 최대 횟수
@@ -42,10 +43,13 @@ CAT_BOTH = "양쪽 모두 유명한 성분"
 # R28 분류별 콘텐츠 방향
 DIRECTIONS = {
     CAT_KR_COMMON: "미국에서 주목받는 한국 성분",
-    CAT_US_FIRST: "곧 한국에도 올 성분 미리 알기",
+    CAT_US_FIRST: "미국에서 먼저 주목받는 성분 미리 보기",  # 12/19 요구사항 변경
     CAT_BOTH: "같이 쓰면 좋은 조합, 제품 고르는 법 등 새로운 관점",
     INSUFFICIENT: None,
 }
+
+# 이름이 바뀐 방향. 지난 기록의 옛 이름도 같은 방향으로 보고 중복·완료 주제를 가려낸다.
+RENAMED_DIRECTIONS = {"곧 한국에도 올 성분 미리 알기": DIRECTIONS[CAT_US_FIRST]}
 
 # PLAN.md 4.1 분류 해석 한계 (결과 설명에 함께 표시)
 NOTES = {
@@ -65,6 +69,8 @@ TOPIC_IDS = {
 }
 
 EXPERIENCE_WORDS = ["내돈내산", "직접 써봤", "써본 후기", "직접 사서"]  # R33
+# 한국 출시 여부·시기를 단정하는 표현. 한국 출처가 적다는 것만으로는 근거가 없다 (R32)
+KR_ABSENCE_PHRASES = ["상륙 전", "아직 한국에 없", "한국에는 없", "곧 한국에", "한국에도 곧"]
 BUZZ_EVIDENCE_WORDS = ["품절", "인기", "sold out", "sell out", "sells out", "viral", "best-selling", "bestseller", "best seller"]
 
 SYSTEM_PROMPT = """너는 미국과 한국의 스킨케어 성분 트렌드를 실제 웹 자료로 조사하는 리서치 에이전트다.
@@ -74,7 +80,7 @@ SYSTEM_PROMPT = """너는 미국과 한국의 스킨케어 성분 트렌드를 �
 [행동 방식]
 - 매번 관찰(검색 결과, 읽은 본문, 검사 결과, 남은 한도)을 보고 다음에 쓸 도구를 스스로 고른다. 정해진 순서는 없다.
 - 도구를 부를 때마다 reason 인자에 "왜 지금 이 도구를 고르는지"를 직전 관찰을 근거로 한 줄로 적는다.
-- 후보 성분은 최대 5개다. 검색 결과에 실제로 나온 성분만 후보로 삼는다. 출처를 저장한 성분만 후보로 센다.
+- 후보 성분은 최대 5개다. 검색 결과에 실제로 나온 성분만 후보로 삼는다. 출처를 저장한 성분만 후보로 세며, 저장된 후보가 3개 이상이어야 조사를 마칠 수 있다.
 - 후보 성분은 원료 회사의 상표명이 아니라 소비자가 아는 성분 이름으로 고른다(예: PDRN, 스피큘, 세라마이드).
 - 같은 성분은 실행 내내 한 이름으로 적고, 영어·한국어 표기처럼 다른 이름은 save_source의 aliases에 적는다(예: 스피큘 ↔ spicule).
 - search_news를 부를 때 target_ingredients에 이 검색으로 확인하려는 후보 성분을 적는다(처음 넓게 탐색할 때는 빈 목록).
@@ -110,6 +116,7 @@ WRITER_PROMPT = """너는 한국 인스타그램 릴스 콘텐츠 기획을 돕�
 - 방향(direction)은 주어진 그대로 쓴다.
 - 필수 항목: titles(썸네일·제목 문구 후보 2~3개), hook(첫 3초 자막이나 대사 한 줄), audience(대상), kr_us_difference(한국·미국 차이 포인트), why_now(왜 지금인지), evidence_source_ids(근거 출처 id 목록, 주어진 id만).
 - 짧고 SNS 말투를 써도 된다. 단, 문구 속 사실은 근거와 일치해야 한다. 숫자를 쓰면 근거 있는 성분 개수와 같아야 한다. "미국에서 찾는"은 미국 출처가 있을 때만, "대란"은 미국 출처에 인기·품절 근거가 있을 때만 쓴다.
+- 한국 출처가 적다는 것은 한국에 없다는 뜻이 아니다. 한국 출시 여부나 시기를 단정하지 않는다.
 - 치료, 완치, 진정, 피부재생, 100% 효과 같은 효능 과장 표현을 쓰지 않는다. "내돈내산"처럼 실제 구매 경험을 말하는 표현을 쓰지 않는다.
 - 근거에 없는 사실을 만들지 않는다.
 JSON 객체 하나만 답한다. 다른 글은 쓰지 않는다."""
@@ -142,7 +149,8 @@ def load_memory(memory_dir=MEMORY_DIR):
     ideas = []
     for run in log.get("runs", []):
         for idea in run.get("content_ideas", []):
-            ideas.append({**idea, "status": status.get(idea["idea_id"], "보관")})
+            direction = RENAMED_DIRECTIONS.get(idea.get("direction"), idea.get("direction"))
+            ideas.append({**idea, "direction": direction, "status": status.get(idea["idea_id"], "보관")})
     done_topics = sorted({(i["ingredient"], i["direction"]) for i in ideas if i["status"] == "완료"})
     return {
         "runs": log.get("runs", []),
@@ -340,6 +348,10 @@ def validate_content_idea(idea, evidence, past_ideas):
         any(w in (e.get("summary") or "").lower() for w in BUZZ_EVIDENCE_WORDS) for e in us_evidence
     ):
         failed.append("'대란'에 미국 기사의 인기·품절 근거가 없음")
+
+    for phrase in KR_ABSENCE_PHRASES:
+        if re.sub(r"\s+", "", phrase) in re.sub(r"\s+", "", hook_texts):
+            failed.append(f"사실 확인 실패: '{phrase}' — 한국 출시 여부나 시기를 단정하는 표현")
 
     if idea.get("category") in DIRECTIONS and idea.get("direction") != pick_direction(idea.get("category")):
         failed.append("분류와 방향이 규칙표와 다름")
@@ -708,8 +720,17 @@ def _r34_status(state):
     return (not missing), "; ".join(missing)
 
 
+def _research_complete(state):
+    """저장된 후보가 MIN_CANDIDATES개 이상일 때만 R34를 확인한다. 반환: (충족 여부, 부족한 점)."""
+    count = len(state["candidates"])
+    if count < MIN_CANDIDATES:
+        return False, f"출처를 저장한 후보 성분이 {count}개 ({MIN_CANDIDATES}개 이상 필요)"
+    return _r34_status(state)
+
+
 def should_stop(state):
     """멈추는 조건 (R34): 후보 성분마다 미국·한국 각 1번 이상 검색 + 각 성분 R25 충족, 또는 한도 도달.
+    R34 조건은 저장된 후보 성분이 MIN_CANDIDATES개 이상일 때만 확인한다 (한도 도달은 후보 수와 관계없이 멈춤).
     검색 바로 다음에는 멈추지 않는다(grace_rounds > 0). 마지막 검색 결과를 검사·저장할 기회를 한 번 준다.
     도구 호출 한도(MAX_TOOL_CALLS)에 닿으면 더 할 수 있는 일이 없으므로 바로 멈춘다."""
     if state["tool_calls"] >= MAX_TOOL_CALLS:
@@ -718,7 +739,7 @@ def should_stop(state):
         return False
     if state["searches"] >= MAX_SEARCHES:
         return True
-    return _r34_status(state)[0]
+    return _research_complete(state)[0]
 
 
 def _update_grace(state, executed_tools):
@@ -738,7 +759,7 @@ def _update_grace(state, executed_tools):
 def _stop_reason(state):
     if state["searches"] >= MAX_SEARCHES or state["tool_calls"] >= MAX_TOOL_CALLS:
         return "limit_reached"
-    if _r34_status(state)[0]:
+    if _research_complete(state)[0]:
         return "r34_met"
     return "llm_stopped"
 
@@ -794,7 +815,7 @@ def _research_loop(state, errors, used_models):
 
         if not calls:
             state["grace_rounds"] = 0
-            met, missing = _r34_status(state)
+            met, missing = _research_complete(state)
             if met or nudges >= MAX_NUDGES:
                 return
             nudges += 1

@@ -138,7 +138,7 @@ def _summarize_ac3(results):
     if not all(p.exists() for p in memory_files):
         return {"status": NOT_RUN, "reason": "memory/ 기록장 없음", "prepared": prepared}
     done = {tuple(t) for t in agent.load_memory()["done_topics"]}
-    repeated = sum((i["ingredient"], i["direction"]) in done for r in results for i in r["content_ideas"])
+    repeated = sum((i["ingredient"], agent.RENAMED_DIRECTIONS.get(i["direction"], i["direction"])) in done for r in results for i in r["content_ideas"])
     ok = (
         prepared["label_correct"] == prepared["label_total"] == 10
         and prepared["done_blocked"] == prepared["done_total"] == 3

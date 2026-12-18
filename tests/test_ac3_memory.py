@@ -54,7 +54,7 @@ def test_validate_rejects_done_topic():
     other_direction = _idea_like(
         done_ideas[0],
         category="미국에서 먼저 뜨는 성분",
-        direction="곧 한국에도 올 성분 미리 알기",
+        direction="미국에서 먼저 주목받는 성분 미리 보기",  # 12/19 요구사항 변경 (R28)
     )
     out = agent.validate_content_idea(other_direction, evidence, past)
     assert not any("완료" in item for item in out["failed_items"]), out["failed_items"]

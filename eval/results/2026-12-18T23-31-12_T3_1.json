@@ -1,0 +1,539 @@
+{
+  "schema_version": 1,
+  "run_id": "2026-12-18T23-31-12_T3_1",
+  "topic_id": "T3",
+  "topic": "안티에이징 및 피부 탄력 성분 트렌드",
+  "run_number": 1,
+  "started_at": "2026-12-18T23:31:12",
+  "finished_at": "2026-12-18T23:36:50",
+  "models": {
+    "main": "nvidia/nemotron-3.5-super-vl:free",
+    "used": [
+      "nvidia/nemotron-3.5-super-vl:free"
+    ]
+  },
+  "limits": {
+    "max_ingredients": 5,
+    "max_searches": 20,
+    "max_tool_calls": 70
+  },
+  "measurements": {
+    "tool_calls": 34,
+    "searches": 14,
+    "duration_sec": 338.1,
+    "insufficient_count": 1,
+    "stop_reason": "r34_met",
+    "wording_false_positive_count": null
+  },
+  "trace": [
+    {
+      "seq": 1,
+      "time": "2026-12-18T23:31:22",
+      "tool": "search_news",
+      "reason": "미국 시장에서 안티에이징 및 피부 탄력 관련 성분 트렌드를 넓게 탐색하기 위해 영어 검색을 시작합니다.",
+      "args_summary": "query=anti-aging skincare ingredient trends 2026 elasticity, country=US",
+      "result_summary": "검색 결과 5건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 2,
+      "time": "2026-12-18T23:31:24",
+      "tool": "search_news",
+      "reason": "한국 시장에서 안티에이징 및 피부 탄력 관련 성분 트렌드를 넓게 탐색하기 위해 한국어 검색을 시작합니다.",
+      "args_summary": "query=안티에이징 피부 탄력 성분 트렌드 2026, country=KR",
+      "result_summary": "검색 결과 5건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 3,
+      "time": "2026-12-18T23:32:14",
+      "tool": "search_news",
+      "reason": "미국에서 펩타이드가 안티에이징·탄력 성분 트렌드로 다뤄지는지 확인하기 위해 검색합니다.",
+      "args_summary": "query=peptide skincare trend 2026 anti-aging firming, country=US, target_ingredients=[\"peptide\"]",
+      "result_summary": "검색 결과 5건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 4,
+      "time": "2026-12-18T23:32:16",
+      "tool": "search_news",
+      "reason": "한국에서 펩타이드가 안티에이징·탄력 성분 트렌드로 다뤄지는지 확인하기 위해 검색합니다.",
+      "args_summary": "query=펩타이드 안티에이징 탄력 스킨케어 트렌드 2026, country=KR, target_ingredients=[\"peptide\"]",
+      "result_summary": "검색 결과 5건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 5,
+      "time": "2026-12-18T23:32:17",
+      "tool": "search_news",
+      "reason": "미국에서 NAD+가 안티에이징 스킨케어 성분 트렌드로 다뤄지는지 확인하기 위해 검색합니다.",
+      "args_summary": "query=NAD+ skincare trend 2026 anti-aging elasticity, country=US, target_ingredients=[\"NAD+\"]",
+      "result_summary": "검색 결과 5건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 6,
+      "time": "2026-12-18T23:32:19",
+      "tool": "search_news",
+      "reason": "한국에서 NAD+가 안티에이징 스킨케어 성분 트렌드로 다뤄지는지 확인하기 위해 검색합니다.",
+      "args_summary": "query=나드+ 안티에이징 스킨케어 트렌드 2026, country=KR, target_ingredients=[\"NAD+\"]",
+      "result_summary": "검색 결과 5건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 7,
+      "time": "2026-12-18T23:33:00",
+      "tool": "read_page",
+      "reason": "미국에서 구리 펩타이드 트렌드에 대한 NPR 기사 본문을 읽어 검증합니다.",
+      "args_summary": "url=https://www.npr.org/2026/09/07/nx-s1-5955552/copper-peptides-skin-aging-health-s",
+      "result_summary": "본문 4000자, 잘림 True, 게시일 2026-09-07",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 8,
+      "time": "2026-12-18T23:33:01",
+      "tool": "read_page",
+      "reason": "미국에서 펩타이드 제품 홍수에 대한 Glossy 기사 본문을 읽어 검증합니다.",
+      "args_summary": "url=https://www.glossy.co/beauty/the-beauty-industry-welcomes-a-flood-of-new-peptide",
+      "result_summary": "본문 4000자, 잘림 True, 게시일 2026-04-20",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 9,
+      "time": "2026-12-18T23:33:02",
+      "tool": "read_page",
+      "reason": "미국에서 NAD+ 스킨케어에 대한 NBC Select 기사 본문을 읽어 검증합니다.",
+      "args_summary": "url=https://www.nbcnews.com/select/shopping/nad-skin-care-rcna259545",
+      "result_summary": "본문 4000자, 잘림 True, 게시일 2026-02-18",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 10,
+      "time": "2026-12-18T23:33:04",
+      "tool": "read_page",
+      "reason": "미국에서 스킨케어 롱제비티 트렌드에 대한 ELLE 기사 본문을 읽어 검증합니다.",
+      "args_summary": "url=https://www.elle.com/beauty/health-fitness/a71152331/skin-care-longevity-benefit",
+      "result_summary": "본문 4000자, 잘림 True, 게시일 2026-04-30",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 11,
+      "time": "2026-12-18T23:33:05",
+      "tool": "read_page",
+      "reason": "한국에서 펩타이드와 NAD+ 트렌드에 대한 RetailTalk 기사 본문을 읽어 검증합니다.",
+      "args_summary": "url=https://retailtalk.co.kr/Trend?bmode=view&idx=173443001",
+      "result_summary": "본문 4000자, 잘림 True, 게시일 2026-09-02",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 12,
+      "time": "2026-12-18T23:33:06",
+      "tool": "read_page",
+      "reason": "한국에서 나드+ 스킨케어에 대한 여성동아 기사 본문을 읽어 검증합니다.",
+      "args_summary": "url=https://woman.donga.com/style/article/all/12/6369871/1",
+      "result_summary": "본문 4000자, 잘림 True, 게시일 2026-09-02",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 13,
+      "time": "2026-12-18T23:33:35",
+      "tool": "check_source",
+      "reason": "미국에서 구리 펩타이드 트렌드에 대한 NPR 기사 검증.",
+      "args_summary": "url=https://www.npr.org/2026/09/07/nx-s1-5955552/copper-peptides-skin-aging-health-s, date=2026-09-07, source_name=NPR",
+      "result_summary": "통과 (등급 3, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 14,
+      "time": "2026-12-18T23:33:35",
+      "tool": "check_source",
+      "reason": "미국에서 펩타이드 제품 트렌드에 대한 Glossy 기사 검증.",
+      "args_summary": "url=https://www.glossy.co/beauty/the-beauty-industry-welcomes-a-flood-of-new-peptide, date=2026-04-20, source_name=Glossy",
+      "result_summary": "통과 (등급 2, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 15,
+      "time": "2026-12-18T23:33:35",
+      "tool": "check_source",
+      "reason": "미국에서 NAD+ 스킨케어 트렌드에 대한 NBC Select 기사 검증.",
+      "args_summary": "url=https://www.nbcnews.com/select/shopping/nad-skin-care-rcna259545, date=2026-02-18, source_name=NBC Select",
+      "result_summary": "제외 (등급 None, 쇼핑 주소 패턴 /shopping/ (항상 제외))",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 16,
+      "time": "2026-12-18T23:33:35",
+      "tool": "check_source",
+      "reason": "미국에서 스킨케어 롱제비티 트렌드에 대한 ELLE 기사 검증.",
+      "args_summary": "url=https://www.elle.com/beauty/health-fitness/a71152331/skin-care-longevity-benefit, date=2026-04-30, source_name=ELLE",
+      "result_summary": "통과 (등급 3, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 17,
+      "time": "2026-12-18T23:33:35",
+      "tool": "check_source",
+      "reason": "한국에서 2026 K-뷰티 트렌드에 대한 RetailTalk 기사 검증.",
+      "args_summary": "url=https://retailtalk.co.kr/Trend?bmode=view&idx=173443001, date=2026-09-02, source_name=RetailTalk",
+      "result_summary": "통과 (등급 3, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 18,
+      "time": "2026-12-18T23:33:35",
+      "tool": "check_source",
+      "reason": "한국에서 나드+ 스킨케어 트렌드에 대한 여성동아 기사 검증.",
+      "args_summary": "url=https://woman.donga.com/style/article/all/12/6369871/1, date=2026-09-02, source_name=여성동아",
+      "result_summary": "통과 (등급 3, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 19,
+      "time": "2026-12-18T23:33:52",
+      "tool": "search_news",
+      "reason": "미국에서 NAD+ 스킨케어 트렌드에 대한 1~2등급 매체 출처를 찾기 위해 검색합니다.",
+      "args_summary": "query=NAD+ skincare anti-aging 2026, country=US, grade_1_2_only=true, target_ingredients=[\"NAD+\"]",
+      "result_summary": "검색 결과 1건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 20,
+      "time": "2026-12-18T23:33:57",
+      "tool": "search_news",
+      "reason": "한국에서 펩타이드 안티에이징 트렌드에 대한 1~2등급 매체 출처를 찾기 위해 검색합니다.",
+      "args_summary": "query=펩타이드 안티에이징 스킨케어 2026, country=KR, grade_1_2_only=true, target_ingredients=[\"peptide\"]",
+      "result_summary": "검색 결과 5건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 21,
+      "time": "2026-12-18T23:34:00",
+      "tool": "search_news",
+      "reason": "한국에서 나드+ 안티에이징 트렌드에 대한 1~2등급 매체 출처를 찾기 위해 검색합니다.",
+      "args_summary": "query=나드+ 안티에이징 스킨케어 2026, country=KR, grade_1_2_only=true, target_ingredients=[\"NAD+\"]",
+      "result_summary": "검색 결과 1건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 22,
+      "time": "2026-12-18T23:34:14",
+      "tool": "check_source",
+      "reason": "미국에서 장수 보충제와 스킨케어 성분에 대한 WWD 기사 검증.",
+      "args_summary": "url=https://wwd.com/shop/shop-beauty/longevity-supplements-nad-collagen-peptides-agi, date=2026-12-02, source_name=WWD",
+      "result_summary": "제외 (등급 None, 쇼핑 주소 패턴 /shop/ (항상 제외))",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 23,
+      "time": "2026-12-18T23:34:14",
+      "tool": "check_source",
+      "reason": "한국에서 차세대 안티에이징 성분 NAD에 대한 cosmorning.com 기사 검증.",
+      "args_summary": "url=https://www.cosmorning.com/news/tag_list_all.html?tag=%EC%B0%A8%EC%84%B8%EB%8C%8, date=null, source_name=cosmorning.com",
+      "result_summary": "제외 (등급 None, 코스모닝 기사 주소 모양이 아님)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 24,
+      "time": "2026-12-18T23:34:18",
+      "tool": "search_news",
+      "reason": "미국에서 NAD+ 스킨케어 트렌드에 대한 1~2등급 패션·뷰티 매체 출처를 찾기 위해 검색합니다.",
+      "args_summary": "query=NAD+ skin care 2026 Vogue Allure Elle, country=US, grade_1_2_only=true, target_ingredients=[\"NAD+\"]",
+      "result_summary": "검색 결과 5건",
+      "plan_changed": true,
+      "plan_change_trigger": "직전 검사 결과 '제외' (코스모닝 기사 주소 모양이 아님)"
+    },
+    {
+      "seq": 25,
+      "time": "2026-12-18T23:34:21",
+      "tool": "search_news",
+      "reason": "한국에서 펩타이드 스킨케어 안티에이징 트렌드에 대한 1~2등급 뷰티 매체 출처를 찾기 위해 검색합니다.",
+      "args_summary": "query=펩타이드 스킨케어 안티에이징 2026 코스인코리아 WWD, country=KR, grade_1_2_only=true, target_ingredients=[\"peptide\"]",
+      "result_summary": "검색 결과 1건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 26,
+      "time": "2026-12-18T23:34:31",
+      "tool": "check_source",
+      "reason": "미국에서 NAD+ 스킨케어 트렌드에 대한 Cosmetics Design North America 기사 검증.",
+      "args_summary": "url=https://www.cosmeticsdesign.com/Article/2026/03/17/waterless-topical-nad-inside-, date=2026-03-17, source_name=Cosmetics Design North America",
+      "result_summary": "통과 (등급 2, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 27,
+      "time": "2026-12-18T23:34:35",
+      "tool": "search_news",
+      "reason": "미국에서 펩타이드 스킨케어 트렌드에 대한 1~2등급 패션·뷰티 매체 출처를 찾기 위해 검색합니다.",
+      "args_summary": "query=peptide skincare 2026 Vogue Allure Elle anti-aging firming, country=US, grade_1_2_only=true, target_ingredients=[\"peptide\"]",
+      "result_summary": "검색 결과 1건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 28,
+      "time": "2026-12-18T23:34:39",
+      "tool": "search_news",
+      "reason": "한국에서 펩타이드 안티에이징 트렌드에 대한 1~2등급 뷰티 매체 출처를 찾기 위해 검색합니다.",
+      "args_summary": "query=펩타이드 안티에이징 스킨케어 트렌드 2026 코스인코리아, country=KR, grade_1_2_only=true, target_ingredients=[\"peptide\"]",
+      "result_summary": "검색 결과 5건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 29,
+      "time": "2026-12-18T23:34:42",
+      "tool": "search_news",
+      "reason": "한국에서 나드+ 안티에이징 트렌드에 대한 1~2등급 뷰티 매체 출처를 찾기 위해 검색합니다.",
+      "args_summary": "query=나드+ 안티에이징 스킨케어 트렌드 2026 코스인코리아 WWD, country=KR, grade_1_2_only=true, target_ingredients=[\"NAD+\"]",
+      "result_summary": "검색 결과 1건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 30,
+      "time": "2026-12-18T23:35:06",
+      "tool": "save_source",
+      "reason": "미국 펩타이드 트렌드 출처 저장.",
+      "args_summary": "ingredient=peptide, country=US, url=https://www.glossy.co/beauty/the-beauty-industry-welcomes-a-flood-of-new-peptide, title=The beauty industry welcomes a flood of new peptide products as 'peptide therapy, date=2026-04-20, source_name=Glossy, grade=2, kbeauty_context=unable_to_verify",
+      "result_summary": "저장 s1",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 31,
+      "time": "2026-12-18T23:35:06",
+      "tool": "save_source",
+      "reason": "미국 펩타이드 트렌드 출처 저장.",
+      "args_summary": "ingredient=peptide, country=US, url=https://www.npr.org/2026/09/07/nx-s1-5955552/copper-peptides-skin-aging-health-s, title=The copper peptide trend has gone from creams to injections — ahead of the scien, date=2026-09-07, source_name=NPR, grade=3, kbeauty_context=unable_to_verify",
+      "result_summary": "저장 s2",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 32,
+      "time": "2026-12-18T23:35:06",
+      "tool": "save_source",
+      "reason": "한국 펩타이드 트렌드 출처 저장.",
+      "args_summary": "ingredient=peptide, country=KR, url=https://retailtalk.co.kr/Trend?bmode=view&idx=173443001, title=2026 K-뷰티 트렌드, date=2026-09-02, source_name=RetailTalk, grade=3, kbeauty_context=null",
+      "result_summary": "저장 s3",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 33,
+      "time": "2026-12-18T23:35:06",
+      "tool": "save_source",
+      "reason": "미국 NAD+ 트렌드 출처 저장.",
+      "args_summary": "ingredient=NAD+, country=US, url=https://www.cosmeticsdesign.com/Article/2026/03/17/waterless-topical-nad-inside-, title=Waterless topical NAD+: inside Niagen's innovative NanoCloud launch, date=2026-03-17, source_name=Cosmetics Design North America, grade=2, kbeauty_context=unable_to_verify",
+      "result_summary": "저장 s4",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 34,
+      "time": "2026-12-18T23:35:06",
+      "tool": "save_source",
+      "reason": "한국 NAD+ 트렌드 출처 저장.",
+      "args_summary": "ingredient=NAD+, country=KR, url=https://woman.donga.com/style/article/all/12/6369871/1, title=2026 F/W BEAUTY TREND REPORT, date=2026-09-02, source_name=여성동아, grade=3, kbeauty_context=null",
+      "result_summary": "저장 s5",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "s1",
+      "ingredient": "peptide",
+      "country": "US",
+      "url": "https://www.glossy.co/beauty/the-beauty-industry-welcomes-a-flood-of-new-peptide-products-as-peptide-therapy-trends-online",
+      "title": "The beauty industry welcomes a flood of new peptide products as 'peptide therapy' trends online",
+      "date": "2026-04-20",
+      "date_source": "page_body",
+      "source_name": "Glossy",
+      "grade": 2,
+      "summary": "2026년을 펩타이드의 해로 지명하며, 국소 펩타이드 제품이 2023년 이후 새로운 물결을 타고 있고, 소셜미디어와 온라인 검색에서 펩타이드 테라피 관련 관심이 급증하고 있다고 보도함.",
+      "source_origin": "us_local",
+      "kbeauty_context": "unable_to_verify",
+      "kbeauty_context_note": "본문을 충분히 읽지 못해 K-뷰티 연결 여부를 판단할 수 없음"
+    },
+    {
+      "source_id": "s2",
+      "ingredient": "peptide",
+      "country": "US",
+      "url": "https://www.npr.org/2026/09/07/nx-s1-5955552/copper-peptides-skin-aging-health-safe",
+      "title": "The copper peptide trend has gone from creams to injections — ahead of the science",
+      "date": "2026-09-07",
+      "date_source": "page_body",
+      "source_name": "NPR",
+      "grade": 3,
+      "summary": "구리 펩타이드(GHK-Cu)가 탄력과 주름 개선 효과로 소셜미디어에서 큰 인기를 끌고 있으며, 주사제 형태로까지 확산되고 있다고 보도함.",
+      "source_origin": "us_local",
+      "kbeauty_context": "unable_to_verify",
+      "kbeauty_context_note": "본문을 충분히 읽지 못해 K-뷰티 연결 여부를 판단할 수 없음"
+    },
+    {
+      "source_id": "s3",
+      "ingredient": "peptide",
+      "country": "KR",
+      "url": "https://retailtalk.co.kr/Trend?bmode=view&idx=173443001",
+      "title": "2026 K-뷰티 트렌드",
+      "date": "2026-09-02",
+      "date_source": "page_body",
+      "source_name": "RetailTalk",
+      "grade": 3,
+      "summary": "올리브영에서 아세틸 헥사펩타이드 관련 제품 수가 62% 늘었고, 아마존 미국에서도 펩타이드 콤플렉스 제품 수가 35% 증가했다고 보도함.",
+      "source_origin": null,
+      "kbeauty_context": null,
+      "kbeauty_context_note": null
+    },
+    {
+      "source_id": "s4",
+      "ingredient": "NAD+",
+      "country": "US",
+      "url": "https://www.cosmeticsdesign.com/Article/2026/03/17/waterless-topical-nad-inside-niagens-nanocloud-launch/",
+      "title": "Waterless topical NAD+: inside Niagen's innovative NanoCloud launch",
+      "date": "2026-03-17",
+      "date_source": "search_result",
+      "source_name": "Cosmetics Design North America",
+      "grade": 2,
+      "summary": "Niagen의 NanoCloud 분말 제형이 NAD+ 전구체인 니코틴아마이드 리보사이드를 함유한 무수 국소 NAD+ 제품을 출시했으며, 글로벌 NAD+ 스킨케어 시장이 성장 중이라고 보도함.",
+      "source_origin": "us_local",
+      "kbeauty_context": "unable_to_verify",
+      "kbeauty_context_note": "본문을 충분히 읽지 못해 K-뷰티 연결 여부를 판단할 수 없음"
+    },
+    {
+      "source_id": "s5",
+      "ingredient": "NAD+",
+      "country": "KR",
+      "url": "https://woman.donga.com/style/article/all/12/6369871/1",
+      "title": "2026 F/W BEAUTY TREND REPORT",
+      "date": "2026-09-02",
+      "date_source": "page_body",
+      "source_name": "여성동아",
+      "grade": 3,
+      "summary": "나드+(NAD+)가 안티에이징 케어의 중심에 서 있으며, 피부 탄력과 장벽을 강화하고 주름 및 피부 톤을 개선하는 효능을 가진다고 보도함.",
+      "source_origin": null,
+      "kbeauty_context": null,
+      "kbeauty_context_note": null
+    }
+  ],
+  "ingredient_cards": [
+    {
+      "ingredient": "peptide",
+      "us_count": 2,
+      "kr_count": 1,
+      "r25_met": true,
+      "category": "미국에서 먼저 뜨는 성분",
+      "insufficient_reason": null,
+      "kr_data_shortage": true,
+      "interpretation_note": "조사한 자료 안에서 미국 출처는 충분하고 한국 출처는 적었다는 뜻이다. 한국 시장에서 관심이 없다거나 미국에서 먼저 유행했다고 단정하지 않는다.",
+      "kbeauty_context": null,
+      "kbeauty_flag_reason": null,
+      "status_vs_past": "continuing",
+      "description": {
+        "text": "펩타이드는 2023년 이후 국소 제품 물결을 타며 소셜미디어와 온라인 검색에서 관심이 급증하고 있는 성분입니다. 올리브영과 아마존 미국에서 관련 제품 수가 크게 증가하며 주목받고 있습니다.",
+        "source_ids": [
+          "s1",
+          "s3"
+        ]
+      },
+      "source_ids": [
+        "s1",
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "ingredient": "NAD+",
+      "us_count": 1,
+      "kr_count": 1,
+      "r25_met": true,
+      "category": "근거 부족",
+      "insufficient_reason": "시장 비교 근거 부족",
+      "kr_data_shortage": true,
+      "interpretation_note": null,
+      "kbeauty_context": null,
+      "kbeauty_flag_reason": null,
+      "status_vs_past": "new",
+      "description": {
+        "text": "설명 확인 안 됨",
+        "source_ids": []
+      },
+      "source_ids": [
+        "s4",
+        "s5"
+      ]
+    }
+  ],
+  "content_ideas": [],
+  "rejected_ideas": [
+    {
+      "ingredient": "peptide",
+      "category": "미국에서 먼저 뜨는 성분",
+      "direction": "곧 한국에도 올 성분 미리 알기",
+      "titles": [
+        "올리브영 아세틸 헥사펩타이드 제품 62% 늘어난 이유",
+        "미국에서 먼저 뜨는 구리 펩타이드, 한국에선?",
+        "2026년 펩타이드의 해, 지금 주목해야 할 성분"
+      ],
+      "hook": "미국 소셜에서 구리 펩타이드(GHK-Cu) 인기, 한국에선 아세틸 헥사펩타이드 관련 제품이 62% 늘었다고?",
+      "audience": "새로운 스킨케어 성분을 미리 파악하고 싶은 20~30대 뷰티 관심자",
+      "kr_us_difference": "미국은 소셜미디어와 주사제 형태로 확산 중인 반면, 한국은 올리브영을 중심으로 관련 제품 수가 빠르게 증가하는 초기 단계",
+      "why_now": "2026년을 펩타이드의 해로 지명하고, 아마존 미국 펩타이드 콤플렉스 제품도 35% 증가해 관심이 급증하는 시점",
+      "evidence_source_ids": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "idea_id": "2026-12-18T23-31-12_T3_1_peptide",
+      "validation": {
+        "passed": false,
+        "rewrites": 2,
+        "failed_items": [
+          "이전 아이디어와 중복 (성분·방향 같음)"
+        ]
+      }
+    }
+  ],
+  "comparison": {
+    "common": [],
+    "differences": [
+      {
+        "text": "peptide: 미국 출처 2곳, 한국 출처 1곳에서 확인 (한국 자료 부족) — 미국에서 먼저 뜨는 성분",
+        "source_ids": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      }
+    ]
+  },
+  "errors": []
+}

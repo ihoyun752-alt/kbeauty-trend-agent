@@ -1,0 +1,1181 @@
+{
+  "schema_version": 1,
+  "run_id": "2026-12-19T02-00-24_T4_3",
+  "topic_id": "T4",
+  "topic": "브라이트닝 및 피부 톤 관리 성분 트렌드",
+  "run_number": 3,
+  "started_at": "2026-12-19T02:00:24",
+  "finished_at": "2026-12-19T02:12:21",
+  "models": {
+    "main": "nvidia/nemotron-3.5-super-vl:free",
+    "used": [
+      "nvidia/nemotron-3.5-super-vl:free"
+    ]
+  },
+  "limits": {
+    "max_ingredients": 5,
+    "max_searches": 30,
+    "max_tool_calls": 70
+  },
+  "measurements": {
+    "tool_calls": 70,
+    "searches": 21,
+    "duration_sec": 717.3,
+    "insufficient_count": 3,
+    "stop_reason": "limit_reached",
+    "wording_false_positive_count": null
+  },
+  "trace": [
+    {
+      "seq": 1,
+      "time": "2026-12-19T02:00:31",
+      "tool": "search_news",
+      "reason": "미국 시장에서 브라이트닝 및 피부 톤 관리 성분 트렌드를 넓게 탐색하기 위해",
+      "args_summary": "query=brightening skincare ingredient trends 2025 2026, country=US",
+      "result_summary": "검색 결과 5건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 2,
+      "time": "2026-12-19T02:00:33",
+      "tool": "search_news",
+      "reason": "한국 시장에서 브라이트닝 및 피부 톤 관리 성분 트렌드를 넓게 탐색하기 위해",
+      "args_summary": "query=미백 스킨케어 성분 트렌드 2025 2026, country=KR",
+      "result_summary": "검색 결과 5건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 3,
+      "time": "2026-12-19T02:00:45",
+      "tool": "read_page",
+      "reason": "미국 시장의 성분 트렌드 본문을 읽어 브라이트닝 관련 성분과 출처 등급, 게시일을 확인하기 위해",
+      "args_summary": "url=https://beautymatter.com/articles/whats-hot-in-beauty-ingredients",
+      "result_summary": "본문 458자, 잘림 False, 게시일 2026-12-15",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 4,
+      "time": "2026-12-19T02:00:48",
+      "tool": "search_news",
+      "reason": "코직산이 미국에서 브라이트닝 성분으로 실제로 부상하고 있는지 확인하기 위해",
+      "args_summary": "query=kojic acid brightening skincare trend 2026, country=US, target_ingredients=[\"kojic acid\"]",
+      "result_summary": "검색 결과 5건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 5,
+      "time": "2026-12-19T02:00:50",
+      "tool": "search_news",
+      "reason": "한국에서 코직산이 미백/톤업 성분으로 언급되는지 확인하기 위해",
+      "args_summary": "query=코직산 미백 스킨케어 트렌드 2026, country=KR, target_ingredients=[\"kojic acid\"]",
+      "result_summary": "검색 결과 5건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 6,
+      "time": "2026-12-19T02:01:19",
+      "tool": "search_news",
+      "reason": "미국에서 아젤라익산이 브라이트닝/톤 관리 성분으로 부상하는지 확인하기 위해",
+      "args_summary": "query=azelaic acid skincare brightening trend 2026, country=US, target_ingredients=[\"azelaic acid\"]",
+      "result_summary": "검색 결과 5건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 7,
+      "time": "2026-12-19T02:01:20",
+      "tool": "search_news",
+      "reason": "미국에서 글루타치온이 브라이트닝 성분으로 언급되는지 확인하기 위해",
+      "args_summary": "query=glutathione skincare brightening trend 2026, country=US, target_ingredients=[\"glutathione\"]",
+      "result_summary": "검색 결과 4건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 8,
+      "time": "2026-12-19T02:01:22",
+      "tool": "search_news",
+      "reason": "미국에서 나이아신아마이드가 브라이트닝 성분으로 지속 언급되는지 확인하기 위해",
+      "args_summary": "query=niacinamide brightening skincare trend 2026, country=US, target_ingredients=[\"niacinamide\"]",
+      "result_summary": "검색 결과 5건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 9,
+      "time": "2026-12-19T02:01:25",
+      "tool": "search_news",
+      "reason": "한국에서 트라넥사믹산이 미백/톤업 성분으로 언급되는지 확인하기 위해",
+      "args_summary": "query=트라넥사믹산 스킨케어 트렌드 2026, country=KR, target_ingredients=[\"tranexamic acid\"]",
+      "result_summary": "검색 결과 5건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 10,
+      "time": "2026-12-19T02:01:27",
+      "tool": "search_news",
+      "reason": "한국에서 아젤라익산이 미백/색소침착 성분으로 언급되는지 확인하기 위해",
+      "args_summary": "query=아젤라익산 스킨케어 트렌드 2026, country=KR, target_ingredients=[\"azelaic acid\"]",
+      "result_summary": "검색 결과 5건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 11,
+      "time": "2026-12-19T02:01:53",
+      "tool": "read_page",
+      "reason": "미국 성분 트렌드 기사 본문에서 kojic acid 등의 브라이트닝 성분과 K-뷰티 연결 여부, 게시일을 확인하기 위해",
+      "args_summary": "url=https://beautymatter.com/articles/whats-hot-in-beauty-ingredients",
+      "result_summary": "본문 458자, 잘림 False, 게시일 2026-12-15",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 12,
+      "time": "2026-12-19T02:01:55",
+      "tool": "read_page",
+      "reason": "미국 tranexamic acid 세럼 추천 기사 본문에서 성분 언급과 K-뷰티 연결 여부, 게시일을 확인하기 위해",
+      "args_summary": "url=https://www.nbcnews.com/select/shopping/best-tranexamic-acid-serum-rcna146988",
+      "result_summary": "본문 4000자, 잘림 True, 게시일 2026-12-15",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 13,
+      "time": "2026-12-19T02:01:59",
+      "tool": "read_page",
+      "reason": "한국 조선비즈 기사 본문에서 트라넥사믹산·아젤라익산 트렌드 언급과 게시일을 확인하기 위해",
+      "args_summary": "url=https://biz.chosun.com/distribution/fashion-beauty/2026/09/07/XDPAW2CPV5CRFBSC7E",
+      "result_summary": "본문 2754자, 잘림 False, 게시일 2026-09-07",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 14,
+      "time": "2026-12-19T02:02:00",
+      "tool": "read_page",
+      "reason": "한국 시사저널e 기사 본문에서 아젤라익산·TXA 성분 경쟁 트렌드와 게시일을 확인하기 위해",
+      "args_summary": "url=https://www.sisajournal-e.com/news/articleView.html?idxno=423873",
+      "result_summary": "본문 4000자, 잘림 True, 게시일 2026-09-22",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 15,
+      "time": "2026-12-19T02:02:35",
+      "tool": "check_source",
+      "reason": "미국 성분 트렌드 기사로 kojic acid 등 성분 출처 등급 판정을 위해",
+      "args_summary": "url=https://beautymatter.com/articles/whats-hot-in-beauty-ingredients, date=2026-12-15, source_name=BeautyMatter",
+      "result_summary": "통과 (등급 2, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 16,
+      "time": "2026-12-19T02:02:35",
+      "tool": "check_source",
+      "reason": "미국 tranexamic acid 세럼 기사로 출처 등급 판정을 위해",
+      "args_summary": "url=https://www.nbcnews.com/select/shopping/best-tranexamic-acid-serum-rcna146988, date=2026-12-15, source_name=NBC Selected",
+      "result_summary": "제외 (등급 None, 쇼핑 주소 패턴 /shopping/ (항상 제외))",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 17,
+      "time": "2026-12-19T02:02:35",
+      "tool": "check_source",
+      "reason": "한국 아젤라익산·TXA·코직산 트렌드 기사로 출처 등급 판정을 위해",
+      "args_summary": "url=https://biz.chosun.com/distribution/fashion-beauty/2026/09/07/XDPAW2CPV5CRFBSC7E, date=2026-09-07, source_name=조선비즈",
+      "result_summary": "통과 (등급 3, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 18,
+      "time": "2026-12-19T02:02:35",
+      "tool": "check_source",
+      "reason": "한국 아젤라익산·TXA·코직산 트렌드 기사로 출처 등급 판정을 위해",
+      "args_summary": "url=https://www.sisajournal-e.com/news/articleView.html?idxno=423873, date=2026-09-22, source_name=시사저널e",
+      "result_summary": "통과 (등급 3, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 19,
+      "time": "2026-12-19T02:03:58",
+      "tool": "save_source",
+      "reason": "미국 시장에서 코직산이 트렌드 성분으로 언급된 2등급 출처를 저장하기 위해",
+      "args_summary": "ingredient=kojic acid, aliases=[\"코직산\", \"kojic acid\"], country=US, url=https://beautymatter.com/articles/whats-hot-in-beauty-ingredients, title=A Global Guide to Trending Skincare Ingredients | BeautyMatter, date=2026-12-15, source_name=BeautyMatter, grade=2, kbeauty_context=unable_to_verify",
+      "result_summary": "저장 s1",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 20,
+      "time": "2026-12-19T02:03:58",
+      "tool": "save_source",
+      "reason": "한국 시장에서 코직산이 차기 브라이트닝 트렌드 성분으로 언급된 출처를 저장하기 위해",
+      "args_summary": "ingredient=kojic acid, aliases=[\"코직산\", \"kojic acid\"], country=KR, url=https://biz.chosun.com/distribution/fashion-beauty/2026/09/07/XDPAW2CPV5CRFBSC7E, title=‘연어 주사’ PDRN 다음은… 차세대 성분 띄우는 K뷰티 - 조선비즈, date=2026-09-07, source_name=조선비즈, grade=3, kbeauty_context=null",
+      "result_summary": "저장 s2",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 21,
+      "time": "2026-12-19T02:03:58",
+      "tool": "save_source",
+      "reason": "한국 시장에서 코직산이 차세대 고기능성 성분으로 언급된 출처를 저장하기 위해",
+      "args_summary": "ingredient=kojic acid, aliases=[\"코직산\", \"kojic acid\"], country=KR, url=https://www.sisajournal-e.com/news/articleView.html?idxno=423873, title=PDRN 다음은 블루펩타이드·아젤라익산···K뷰티, '성분 경쟁' 본격화 < 유통 < 기업 < 기사본문 - 시사저널e, date=2026-09-22, source_name=시사저널e, grade=3, kbeauty_context=null",
+      "result_summary": "저장 s3",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 22,
+      "time": "2026-12-19T02:03:58",
+      "tool": "save_source",
+      "reason": "한국 시장에서 트라넥사믹산이 브라이트닝 트렌드 성분으로 언급된 출처를 저장하기 위해",
+      "args_summary": "ingredient=tranexamic acid, aliases=[\"트라넥사믹산\", \"TXA\", \"트라넥삼산\", \"tranexamic acid\"], country=KR, url=https://biz.chosun.com/distribution/fashion-beauty/2026/09/07/XDPAW2CPV5CRFBSC7E, title=‘연어 주사’ PDRN 다음은… 차세대 성분 띄우는 K뷰티 - 조선비즈, date=2026-09-07, source_name=조선비즈, grade=3, kbeauty_context=null",
+      "result_summary": "저장 s4",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 23,
+      "time": "2026-12-19T02:03:58",
+      "tool": "save_source",
+      "reason": "한국 시장에서 트라넥사믹산이 브라이트닝 트렌드 성분으로 언급된 두 번째 출처를 저장하기 위해",
+      "args_summary": "ingredient=tranexamic acid, aliases=[\"트라넥사믹산\", \"TXA\", \"트라넥삼산\", \"tranexamic acid\"], country=KR, url=https://www.sisajournal-e.com/news/articleView.html?idxno=423873, title=PDRN 다음은 블루펩타이드·아젤라익산···K뷰티, '성분 경쟁' 본격화 < 유통 < 기업 < 기사본문 - 시사저널e, date=2026-09-22, source_name=시사저널e, grade=3, kbeauty_context=null",
+      "result_summary": "저장 s5",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 24,
+      "time": "2026-12-19T02:03:58",
+      "tool": "save_source",
+      "reason": "한국 시장에서 아젤라익산이 피부톤 개선 트렌드 성분으로 언급된 출처를 저장하기 위해",
+      "args_summary": "ingredient=azelaic acid, aliases=[\"아젤라익산\", \"azelaic acid\"], country=KR, url=https://biz.chosun.com/distribution/fashion-beauty/2026/09/07/XDPAW2CPV5CRFBSC7E, title=‘연어 주사’ PDRN 다음은… 차세대 성분 띄우는 K뷰티 - 조선비즈, date=2026-09-07, source_name=조선비즈, grade=3, kbeauty_context=null",
+      "result_summary": "저장 s6",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 25,
+      "time": "2026-12-19T02:03:58",
+      "tool": "save_source",
+      "reason": "한국 시장에서 아젤라익산이 피부톤 개선 트렌드 성분으로 언급된 두 번째 출처를 저장하기 위해",
+      "args_summary": "ingredient=azelaic acid, aliases=[\"아젤라익산\", \"azelaic acid\"], country=KR, url=https://www.sisajournal-e.com/news/articleView.html?idxno=423873, title=PDRN 다음은 블루펩타이드·아젤라익산···K뷰티, '성분 경쟁' 본격화 < 유통 < 기업 < 기사본문 - 시사저널e, date=2026-09-22, source_name=시사저널e, grade=3, kbeauty_context=null",
+      "result_summary": "저장 s7",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 26,
+      "time": "2026-12-19T02:03:58",
+      "tool": "save_source",
+      "reason": "한국 시장에서 나이아신아마이드가 브라이트닝 트렌드 성분으로 언급된 출처를 저장하기 위해",
+      "args_summary": "ingredient=niacinamide, aliases=[\"나이아신아마이드\", \"niacinamide\"], country=KR, url=https://biz.chosun.com/distribution/fashion-beauty/2026/09/07/XDPAW2CPV5CRFBSC7E, title=‘연어 주사’ PDRN 다음은… 차세대 성분 띄우는 K뷰티 - 조선비즈, date=2026-09-07, source_name=조선비즈, grade=3, kbeauty_context=null",
+      "result_summary": "저장 s8",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 27,
+      "time": "2026-12-19T02:03:58",
+      "tool": "save_source",
+      "reason": "한국 시장에서 나이아신아마이드가 브라이트닝 트렌드 성분으로 언급된 두 번째 출처를 저장하기 위해",
+      "args_summary": "ingredient=niacinamide, aliases=[\"나이아신아마이드\", \"niacinamide\"], country=KR, url=https://www.sisajournal-e.com/news/articleView.html?idxno=423873, title=PDRN 다음은 블루펩타이드·아젤라익산···K뷰티, '성분 경쟁' 본격화 < 유통 < 기업 < 기사본문 - 시사저널e, date=2026-09-22, source_name=시사저널e, grade=3, kbeauty_context=null",
+      "result_summary": "저장 s9",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 28,
+      "time": "2026-12-19T02:04:09",
+      "tool": "compare_trends",
+      "reason": "저장된 출처를 바탕으로 성분별 트렌드 인정 기준 충족 여부와 부족한 출처를 확인하기 위해",
+      "args_summary": "",
+      "result_summary": "kojic acid: 미국 1·한국 2·R25 충족, tranexamic acid: 미국 0·한국 2·R25 미충족, azelaic acid: 미국 0·한국 2·R25 미충족, niacinamide: 미국 0·한국 2·R25 미충족",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 29,
+      "time": "2026-12-19T02:04:47",
+      "tool": "search_news",
+      "reason": "미국에서 트라넥사믹산이 브라이트닝/다크스팟 성분으로 부상하는지 확인하기 위해",
+      "args_summary": "query=tranexamic acid brightening dark spots skincare 2026 dermatologist, country=US, target_ingredients=[\"tranexamic acid\"]",
+      "result_summary": "검색 결과 5건",
+      "plan_changed": true,
+      "plan_change_trigger": "tranexamic acid: KR 자료만 있고 US 자료가 없음"
+    },
+    {
+      "seq": 30,
+      "time": "2026-12-19T02:04:49",
+      "tool": "search_news",
+      "reason": "미국에서 아젤라익산이 색소침착·브라이트닝 성분으로 트렌드인지 확인하기 위해",
+      "args_summary": "query=azelaic acid hyperpigmentation brightening skincare trend 2026 US, country=US, target_ingredients=[\"azelaic acid\"]",
+      "result_summary": "검색 결과 5건",
+      "plan_changed": true,
+      "plan_change_trigger": "azelaic acid: KR 자료만 있고 US 자료가 없음"
+    },
+    {
+      "seq": 31,
+      "time": "2026-12-19T02:04:50",
+      "tool": "search_news",
+      "reason": "미국에서 나이아신아마이드가 브라이트닝/톤 개선 성분으로 지속 언급되는지 확인하기 위해",
+      "args_summary": "query=niacinamide brightening skin tone skincare trend 2026 US, country=US, target_ingredients=[\"niacinamide\"]",
+      "result_summary": "검색 결과 5건",
+      "plan_changed": true,
+      "plan_change_trigger": "niacinamide: KR 자료만 있고 US 자료가 없음"
+    },
+    {
+      "seq": 32,
+      "time": "2026-12-19T02:05:36",
+      "tool": "read_page",
+      "reason": "미국 브라이트닝 세럼 기사 본문에서 azelaic acid, tranexamic acid, niacinamide 언급과 게시일, K-뷰티 연결 여부를 확인하기 위해",
+      "args_summary": "url=https://www.cosmopolitan.com/style-beauty/beauty/g71293490/best-brightening-face",
+      "result_summary": "본문 4000자, 잘림 True, 게시일 2026-06-17",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 33,
+      "time": "2026-12-19T02:05:36",
+      "tool": "read_page",
+      "reason": "미국 색소침착 제품 기사 본문에서 azelaic acid, niacinamide, tranexamic acid 언급과 게시일을 확인하기 위해",
+      "args_summary": "url=https://www.whowhatwear.com/beauty/skin/best-products-for-hyperpigmentation",
+      "result_summary": "본문 4000자, 잘림 True, 게시일 2026-08-10",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 34,
+      "time": "2026-12-19T02:05:37",
+      "tool": "read_page",
+      "reason": "미국 브라이트닝 세럼 기사 본문에서 성분 언급과 게시일을 확인하기 위해",
+      "args_summary": "url=https://www.whowhatwear.com/beauty/skin/best-brightening-serums",
+      "result_summary": "본문 4000자, 잘림 True, 게시일 2026-06-30",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 35,
+      "time": "2026-12-19T02:05:55",
+      "tool": "check_source",
+      "reason": "미국 브라이트닝 세럼 기사로 출처 등급 판정을 위해",
+      "args_summary": "url=https://www.cosmopolitan.com/style-beauty/beauty/g71293490/best-brightening-face, date=2026-06-17, source_name=Cosmopolitan",
+      "result_summary": "통과 (등급 3, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 36,
+      "time": "2026-12-19T02:05:55",
+      "tool": "check_source",
+      "reason": "미국 색소침착 제품 기사로 출처 등급 판정을 위해",
+      "args_summary": "url=https://www.whowhatwear.com/beauty/skin/best-products-for-hyperpigmentation, date=2026-08-10, source_name=Who What Wear",
+      "result_summary": "통과 (등급 3, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 37,
+      "time": "2026-12-19T02:05:55",
+      "tool": "check_source",
+      "reason": "미국 브라이트닝 세럼 기사로 출처 등급 판정을 위해",
+      "args_summary": "url=https://www.whowhatwear.com/beauty/skin/best-brightening-serums, date=2026-06-30, source_name=Who What Wear",
+      "result_summary": "통과 (등급 3, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 38,
+      "time": "2026-12-19T02:06:24",
+      "tool": "save_source",
+      "reason": "미국 시장에서 나이아신아마이드가 브라이트닝 성분으로 언급된 3등급 출처를 저장하기 위해",
+      "args_summary": "ingredient=niacinamide, aliases=[\"나이아신아마이드\", \"niacinamide\"], country=US, url=https://www.cosmopolitan.com/style-beauty/beauty/g71293490/best-brightening-face, title=12 Best Brightening Serums for Fading (and Preventing) Hyperpigmentation - Cosmo, date=2026-06-17, source_name=Cosmopolitan, grade=3, kbeauty_context=no",
+      "result_summary": "저장 s10",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 39,
+      "time": "2026-12-19T02:06:24",
+      "tool": "save_source",
+      "reason": "미국 시장에서 트라넥사믹산이 브라이트닝 성분으로 언급된 3등급 출처를 저장하기 위해",
+      "args_summary": "ingredient=tranexamic acid, aliases=[\"트라넥사믹산\", \"TXA\", \"트라넥삼산\", \"tranexamic acid\"], country=US, url=https://www.cosmopolitan.com/style-beauty/beauty/g71293490/best-brightening-face, title=12 Best Brightening Serums for Fading (and Preventing) Hyperpigmentation - Cosmo, date=2026-06-17, source_name=Cosmopolitan, grade=3, kbeauty_context=no",
+      "result_summary": "저장 s11",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 40,
+      "time": "2026-12-19T02:06:24",
+      "tool": "save_source",
+      "reason": "미국 시장에서 아젤라익산이 색소침착 성분으로 언급된 3등급 출처를 저장하기 위해",
+      "args_summary": "ingredient=azelaic acid, aliases=[\"아젤라익산\", \"azelaic acid\"], country=US, url=https://www.whowhatwear.com/beauty/skin/best-products-for-hyperpigmentation, title=Trying to Fade Dark Spots? These Are the Only 13 Products Worth Your Attention -, date=2026-08-10, source_name=Who What Wear, grade=3, kbeauty_context=no",
+      "result_summary": "저장 s12",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 41,
+      "time": "2026-12-19T02:06:24",
+      "tool": "save_source",
+      "reason": "미국 시장에서 나이아신아마이드가 브라이트닝 성분으로 언급된 두 번째 3등급 출처를 저장하기 위해",
+      "args_summary": "ingredient=niacinamide, aliases=[\"나이아신아마이드\", \"niacinamide\"], country=US, url=https://www.whowhatwear.com/beauty/skin/best-products-for-hyperpigmentation, title=Trying to Fade Dark Spots? These Are the Only 13 Products Worth Your Attention -, date=2026-08-10, source_name=Who What Wear, grade=3, kbeauty_context=no",
+      "result_summary": "저장 s13",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 42,
+      "time": "2026-12-19T02:06:24",
+      "tool": "save_source",
+      "reason": "미국 시장에서 아젤라익산이 브라이트닝 성분으로 언급된 두 번째 3등급 출처를 저장하기 위해",
+      "args_summary": "ingredient=azelaic acid, aliases=[\"아젤라익산\", \"azelaic acid\"], country=US, url=https://www.whowhatwear.com/beauty/skin/best-brightening-serums, title=Best Brightening Serums 2026: 7 Top Picks for Radiant Skin - Who What Wear, date=2026-06-30, source_name=Who What Wear, grade=3, kbeauty_context=no",
+      "result_summary": "저장 s14",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 43,
+      "time": "2026-12-19T02:06:24",
+      "tool": "save_source",
+      "reason": "미국 시장에서 나이아신아마이드가 브라이트닝 성분으로 언급된 세 번째 3등급 출처를 저장하기 위해",
+      "args_summary": "ingredient=niacinamide, aliases=[\"나이아신아마이드\", \"niacinamide\"], country=US, url=https://www.whowhatwear.com/beauty/skin/best-brightening-serums, title=Best Brightening Serums 2026: 7 Top Picks for Radiant Skin - Who What Wear, date=2026-06-30, source_name=Who What Wear, grade=3, kbeauty_context=no",
+      "result_summary": "저장 s15",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 44,
+      "time": "2026-12-19T02:06:24",
+      "tool": "save_source",
+      "reason": "미국 시장에서 트라넥사믹산이 브라이트닝 성분으로 언급된 두 번째 3등급 출처를 저장하기 위해",
+      "args_summary": "ingredient=tranexamic acid, aliases=[\"트라넥사믹산\", \"TXA\", \"트라넥삼산\", \"tranexamic acid\"], country=US, url=https://www.whowhatwear.com/beauty/skin/best-brightening-serums, title=Best Brightening Serums 2026: 7 Top Picks for Radiant Skin - Who What Wear, date=2026-06-30, source_name=Who What Wear, grade=3, kbeauty_context=no",
+      "result_summary": "저장 s16",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 45,
+      "time": "2026-12-19T02:06:28",
+      "tool": "compare_trends",
+      "reason": "모든 출처 저장 후 성분별 트렌드 인정 기준 충족 여부를 최종 확인하기 위해",
+      "args_summary": "",
+      "result_summary": "kojic acid: 미국 1·한국 2·R25 충족, tranexamic acid: 미국 2·한국 2·R25 미충족, azelaic acid: 미국 1·한국 2·R25 미충족, niacinamide: 미국 2·한국 2·R25 미충족",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 46,
+      "time": "2026-12-19T02:06:48",
+      "tool": "search_news",
+      "reason": "미국 1~2등급 매체에서 트라넥사믹산 브라이트닝 트렌드 출처를 찾기 위해",
+      "args_summary": "query=tranexamic acid brightening dark spots skincare 2026, country=US, grade_1_2_only=true, target_ingredients=[\"tranexamic acid\"]",
+      "result_summary": "검색 결과 5건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 47,
+      "time": "2026-12-19T02:06:51",
+      "tool": "search_news",
+      "reason": "미국 1~2등급 매체에서 아젤라익산 브라이트닝 트렌드 출처를 찾기 위해",
+      "args_summary": "query=azelaic acid hyperpigmentation brightening skincare trend 2026, country=US, grade_1_2_only=true, target_ingredients=[\"azelaic acid\"]",
+      "result_summary": "검색 결과 1건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 48,
+      "time": "2026-12-19T02:06:55",
+      "tool": "search_news",
+      "reason": "미국 1~2등급 매체에서 나이아신아마이드 브라이트닝 트렌드 출처를 찾기 위해",
+      "args_summary": "query=niacinamide brightening skin tone skincare trend 2026, country=US, grade_1_2_only=true, target_ingredients=[\"niacinamide\"]",
+      "result_summary": "검색 결과 3건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 49,
+      "time": "2026-12-19T02:07:17",
+      "tool": "read_page",
+      "reason": "미국 2등급 매체 BeautyMatter에서 niacinamide 언급과 게시일, K-뷰티 연결 여부를 확인하기 위해",
+      "args_summary": "url=https://beautymatter.com/articles/the-skincare-products-rewriting-the-rulebook",
+      "result_summary": "본문 443자, 잘림 False, 게시일 None",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 50,
+      "time": "2026-12-19T02:07:17",
+      "tool": "read_page",
+      "reason": "미국 매체 cosmeticsandtoiletries에서 azelaic acid 언급과 게시일을 확인하기 위해",
+      "args_summary": "url=https://www.cosmeticsandtoiletries.com/research/literature-data/article/22976294",
+      "result_summary": "읽기 실패 (HTTPError)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 51,
+      "time": "2026-12-19T02:07:32",
+      "tool": "search_news",
+      "reason": "미국 주요 뷰티 매체에서 트라넥사믹산 브라이트닝 트렌드 출처를 찾기 위해",
+      "args_summary": "query=tranexamic acid skincare brightening Allure Vogue Byrdie 2026, country=US, target_ingredients=[\"tranexamic acid\"]",
+      "result_summary": "검색 결과 5건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 52,
+      "time": "2026-12-19T02:07:34",
+      "tool": "search_news",
+      "reason": "미국 주요 뷰티 매체에서 아젤라익산 브라이트닝 트렌드 출처를 찾기 위해",
+      "args_summary": "query=azelaic acid brightening skincare Allure Vogue Byrdie 2026, country=US, target_ingredients=[\"azelaic acid\"]",
+      "result_summary": "검색 결과 5건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 53,
+      "time": "2026-12-19T02:07:38",
+      "tool": "search_news",
+      "reason": "미국 주요 뷰티 매체에서 나이아신아마이드 브라이트닝 트렌드 출처를 찾기 위해",
+      "args_summary": "query=niacinamide brightening skincare Allure Vogue Byrdie 2026, country=US, target_ingredients=[\"niacinamide\"]",
+      "result_summary": "검색 결과 5건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 54,
+      "time": "2026-12-19T02:07:46",
+      "tool": "read_page",
+      "reason": "미국 Bustle 기사 본문에서 트라넥사믹산·아젤라익산·니아신아마이드 언급과 게시일, K-뷰티 연결 여부를 확인하기 위해",
+      "args_summary": "url=https://www.bustle.com/beauty/november-2026-best-beauty-launches",
+      "result_summary": "본문 4000자, 잘림 True, 게시일 2026-12-01",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 55,
+      "time": "2026-12-19T02:07:49",
+      "tool": "read_page",
+      "reason": "미국 Cosmetics Business 기사 본문에서 브라이트닝 성분 트렌드와 게시일, K-뷰티 연결 여부를 확인하기 위해",
+      "args_summary": "url=https://cosmeticsbusiness.com/cosmetics-business-picks-5-beauty-trends-that-defi",
+      "result_summary": "본문 4000자, 잘림 True, 게시일 None",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 56,
+      "time": "2026-12-19T02:07:51",
+      "tool": "read_page",
+      "reason": "미국 Who What Wear 니아신아마이드 가이드 본문에서 성분 언급과 게시일을 확인하기 위해",
+      "args_summary": "url=https://www.whowhatwear.com/beauty/skin/best-niacinamide-serums-guide",
+      "result_summary": "본문 4000자, 잘림 True, 게시일 2026-11-25",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 57,
+      "time": "2026-12-19T02:08:14",
+      "tool": "save_source",
+      "reason": "미국 시장에서 나이아신아마이드가 브라이트닝 성분으로 언급된 출처를 저장하기 위해",
+      "args_summary": "ingredient=niacinamide, aliases=[\"나이아신아마이드\", \"niacinamide\"], country=US, url=https://www.whowhatwear.com/beauty/skin/best-niacinamide-serums-guide, title=Your Complete Guide to Niacinamide Serums in 2026, Per Derms | Who What Wear, date=2026-11-25, source_name=Who What Wear, grade=3, kbeauty_context=no",
+      "result_summary": "저장 안 함 (check_source를 통과하지 않은 출처는 저장하지 않음)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 58,
+      "time": "2026-12-19T02:08:23",
+      "tool": "search_news",
+      "reason": "미국 주요 뷰티 1~2등급 매체에서 트라넥사믹산 트렌드 출처를 찾기 위해",
+      "args_summary": "query=tranexamic acid skincare trend 2026 site:allure.com OR site:byrdie.com OR site:v, country=US, target_ingredients=[\"tranexamic acid\"]",
+      "result_summary": "검색 결과 0건",
+      "plan_changed": true,
+      "plan_change_trigger": "직전 저장 거부 (check_source를 통과하지 않은 출처)"
+    },
+    {
+      "seq": 59,
+      "time": "2026-12-19T02:08:33",
+      "tool": "search_news",
+      "reason": "미국 주요 뷰티 1~2등급 매체에서 아젤라익산 트렌드 출처를 찾기 위해",
+      "args_summary": "query=azelaic acid skincare trend 2026 site:allure.com OR site:byrdie.com OR site:vogu, country=US, target_ingredients=[\"azelaic acid\"]",
+      "result_summary": "검색 결과 0건",
+      "plan_changed": true,
+      "plan_change_trigger": "직전 검색 결과 0건"
+    },
+    {
+      "seq": 60,
+      "time": "2026-12-19T02:08:39",
+      "tool": "check_source",
+      "reason": "미국 니아신아마이드 가이드 기사로 출처 등급 판정을 위해",
+      "args_summary": "url=https://www.whowhatwear.com/beauty/skin/best-niacinamide-serums-guide, date=2026-11-25, source_name=Who What Wear",
+      "result_summary": "통과 (등급 3, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 61,
+      "time": "2026-12-19T02:08:52",
+      "tool": "save_source",
+      "reason": "미국 시장에서 나이아신아마이드가 브라이트닝 성분으로 언급된 출처를 저장하기 위해",
+      "args_summary": "ingredient=niacinamide, aliases=[\"나이아신아마이드\", \"niacinamide\"], country=US, url=https://www.whowhatwear.com/beauty/skin/best-niacinamide-serums-guide, title=Your Complete Guide to Niacinamide Serums in 2026, Per Derms | Who What Wear, date=2026-11-25, source_name=Who What Wear, grade=3, kbeauty_context=no",
+      "result_summary": "저장 s17",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 62,
+      "time": "2026-12-19T02:10:08",
+      "tool": "compare_trends",
+      "reason": "최종 트렌드 인정 현황을 확인하고 조사 완료 여부를 판단하기 위해",
+      "args_summary": "",
+      "result_summary": "kojic acid: 미국 1·한국 2·R25 충족, tranexamic acid: 미국 2·한국 2·R25 미충족, azelaic acid: 미국 1·한국 2·R25 미충족, niacinamide: 미국 2·한국 2·R25 미충족",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 63,
+      "time": "2026-12-19T02:10:37",
+      "tool": "search_news",
+      "reason": "미국 1~2등급 뷰티 매체에서 브라이트닝 성분 트렌드 출처를 찾기 위해",
+      "args_summary": "query=kojic acid tranexamic acid azelaic acid niacinamide brightening skincare trend 2, country=US, grade_1_2_only=true, target_ingredients=[\"kojic acid\", \"tranexamic acid\", \"azelaic acid\", \"niacinamide\"]",
+      "result_summary": "검색 결과 5건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 64,
+      "time": "2026-12-19T02:10:53",
+      "tool": "read_page",
+      "reason": "미국 Cosmetics Business 아젤라익산 수요 기사 본문에서 성분 언급과 게시일, K-뷰티 연결 여부를 확인하기 위해",
+      "args_summary": "url=https://cosmeticsbusiness.com/what-drives-the-rising-demand-for-cosmetic-grade",
+      "result_summary": "본문 4000자, 잘림 True, 게시일 None",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 65,
+      "time": "2026-12-19T02:10:54",
+      "tool": "read_page",
+      "reason": "미국 Cosmetics Business 아젤라익산 주목 기사 본문에서 성분 언급과 게시일, K-뷰티 연결 여부를 확인하기 위해",
+      "args_summary": "url=https://cosmeticsbusiness.com/azelaic-acid-gains-traction-as-azeco-cosmeceutical",
+      "result_summary": "본문 1765자, 잘림 False, 게시일 None",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 66,
+      "time": "2026-12-19T02:11:02",
+      "tool": "check_source",
+      "reason": "미국 Cosmetics Business 아젤라익산 기사로 출처 등급 판정을 위해",
+      "args_summary": "url=https://cosmeticsbusiness.com/what-drives-the-rising-demand-for-cosmetic-grade, date=2026-01-22, source_name=Cosmetics Business",
+      "result_summary": "통과 (등급 2, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 67,
+      "time": "2026-12-19T02:11:02",
+      "tool": "check_source",
+      "reason": "미국 Cosmetics Business 아젤라익산 기사로 출처 등급 판정을 위해",
+      "args_summary": "url=https://cosmeticsbusiness.com/azelaic-acid-gains-traction-as-azeco-cosmeceutical, date=2026-05-05, source_name=Cosmetics Business",
+      "result_summary": "통과 (등급 2, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 68,
+      "time": "2026-12-19T02:11:18",
+      "tool": "save_source",
+      "reason": "미국 시장에서 아젤라익산이 브라이트닝/톤 관리 성분으로 언급된 2등급 출처를 저장하기 위해",
+      "args_summary": "ingredient=azelaic acid, aliases=[\"아젤라익산\", \"azelaic acid\"], country=US, url=https://cosmeticsbusiness.com/what-drives-the-rising-demand-for-cosmetic-grade, title=What drives the rising demand for cosmetic grade Azelaic Acid? - Cosmetics Busin, date=2026-01-22, source_name=Cosmetics Business, grade=2, kbeauty_context=no",
+      "result_summary": "저장 s18",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 69,
+      "time": "2026-12-19T02:11:18",
+      "tool": "save_source",
+      "reason": "미국 시장에서 아젤라익산이 브라이트닝/톤 관리 성분으로 언급된 두 번째 2등급 출처를 저장하기 위해",
+      "args_summary": "ingredient=azelaic acid, aliases=[\"아젤라익산\", \"azelaic acid\"], country=US, url=https://cosmeticsbusiness.com/azelaic-acid-gains-traction-as-azeco-cosmeceutical, title=Azelaic acid gains traction as Azeco Cosmeceuticals showcases Azepur99 at NYSCC , date=2026-05-05, source_name=Cosmetics Business, grade=2, kbeauty_context=no",
+      "result_summary": "저장 s19",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 70,
+      "time": "2026-12-19T02:11:22",
+      "tool": "compare_trends",
+      "reason": "최종 트렌드 인정 기준 충족 여부를 확인하기 위해",
+      "args_summary": "",
+      "result_summary": "kojic acid: 미국 1·한국 2·R25 충족, tranexamic acid: 미국 2·한국 2·R25 미충족, azelaic acid: 미국 2·한국 2·R25 충족, niacinamide: 미국 2·한국 2·R25 미충족",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "s1",
+      "ingredient": "kojic acid",
+      "country": "US",
+      "url": "https://beautymatter.com/articles/whats-hot-in-beauty-ingredients",
+      "title": "A Global Guide to Trending Skincare Ingredients | BeautyMatter",
+      "date": "2026-12-15",
+      "date_source": "page_body",
+      "source_name": "BeautyMatter",
+      "grade": 2,
+      "summary": "미국·유럽·동남아시아 차름(Charm) 데이터와 민텔(Mintel) 인사이트를 바탕으로 2026년 7월 기준 주요 트렌드 성분으로 PDRN, 코직산, 콜라겐, 로즈메리, 강황을 제시하는 미국 시장 성분 트렌드 가이드 기사다.",
+      "source_origin": "us_local",
+      "kbeauty_context": "unable_to_verify",
+      "kbeauty_context_note": "read_page 본문에는 메뉴·관련 기사 링크만 표시되고 코직산 관련 본문 내용이 잘려 나와 K-뷰티 연결 여부를 본문에서 직접 확인할 수 없었다. 검색 요약에 코직산이 톱 성분으로 언급돼 있다."
+    },
+    {
+      "source_id": "s2",
+      "ingredient": "kojic acid",
+      "country": "KR",
+      "url": "https://biz.chosun.com/distribution/fashion-beauty/2026/09/07/XDPAW2CPV5CRFBSC7EYOYD2H3Q",
+      "title": "‘연어 주사’ PDRN 다음은… 차세대 성분 띄우는 K뷰티 - 조선비즈",
+      "date": "2026-09-07",
+      "date_source": "page_body",
+      "source_name": "조선비즈",
+      "grade": 3,
+      "summary": "PDRN에 이어 K뷰티 차세대 성분으로 트라넥삼산(TXA), 아젤라익산, PDLLA가 주목받으며, 코직산은 멜라닌 생성을 억제해 기미·잡티를 개선하는 성분으로 아모레퍼시픽 IR 자료에서 차기 트렌드로 꼽혔다.",
+      "source_origin": null,
+      "kbeauty_context": null,
+      "kbeauty_context_note": null
+    },
+    {
+      "source_id": "s3",
+      "ingredient": "kojic acid",
+      "country": "KR",
+      "url": "https://www.sisajournal-e.com/news/articleView.html?idxno=423873",
+      "title": "PDRN 다음은 블루펩타이드·아젤라익산···K뷰티, '성분 경쟁' 본격화 < 유통 < 기업 < 기사본문 - 시사저널e",
+      "date": "2026-09-22",
+      "date_source": "page_body",
+      "source_name": "시사저널e",
+      "grade": 3,
+      "summary": "국내 화장품 브랜드들이 아젤라익산과 트라넥삼산(TXA) 라인업을 확대하고 있으며, 업계는 어성초 유래 쿼세틴, 아이소쿼세틴, 코직산 등을 차세대 고기능성 성분으로 주목하고 있다.",
+      "source_origin": null,
+      "kbeauty_context": null,
+      "kbeauty_context_note": null
+    },
+    {
+      "source_id": "s4",
+      "ingredient": "tranexamic acid",
+      "country": "KR",
+      "url": "https://biz.chosun.com/distribution/fashion-beauty/2026/09/07/XDPAW2CPV5CRFBSC7EYOYD2H3Q",
+      "title": "‘연어 주사’ PDRN 다음은… 차세대 성분 띄우는 K뷰티 - 조선비즈",
+      "date": "2026-09-07",
+      "date_source": "page_body",
+      "source_name": "조선비즈",
+      "grade": 3,
+      "summary": "TXA는 기미·색소침착 개선에 쓰이는 성분으로 의약품에서 화장품 원료로 주목받으며, 메디큐브·아누아·셀리맥스·구달·차앤박 등이 TXA 제품을 내놓고 아모레퍼시픽 아마존 검색 데이터에서 TXA 관련 검색량이 전년 대비 121.7% 증가했다.",
+      "source_origin": null,
+      "kbeauty_context": null,
+      "kbeauty_context_note": null
+    },
+    {
+      "source_id": "s5",
+      "ingredient": "tranexamic acid",
+      "country": "KR",
+      "url": "https://www.sisajournal-e.com/news/articleView.html?idxno=423873",
+      "title": "PDRN 다음은 블루펩타이드·아젤라익산···K뷰티, '성분 경쟁' 본격화 < 유통 < 기업 < 기사본문 - 시사저널e",
+      "date": "2026-09-22",
+      "date_source": "page_body",
+      "source_name": "시사저널e",
+      "grade": 3,
+      "summary": "아누아·셀리맥스·구달 등 국내 브랜드가 TXA 제품을 잇따라 출시했으며, TXA는 피부 색소침착 관리 화장품 원료로 주목받고 있다.",
+      "source_origin": null,
+      "kbeauty_context": null,
+      "kbeauty_context_note": null
+    },
+    {
+      "source_id": "s6",
+      "ingredient": "azelaic acid",
+      "country": "KR",
+      "url": "https://biz.chosun.com/distribution/fashion-beauty/2026/09/07/XDPAW2CPV5CRFBSC7EYOYD2H3Q",
+      "title": "‘연어 주사’ PDRN 다음은… 차세대 성분 띄우는 K뷰티 - 조선비즈",
+      "date": "2026-09-07",
+      "date_source": "page_body",
+      "source_name": "조선비즈",
+      "grade": 3,
+      "summary": "아젤라익산은 피지·트러블 관리와 피부톤 개선에 쓰이며, 아누아·스킨1004 등이 아젤라익산 제품을 선보였고 아모레퍼시픽 아마존 검색 데이터에서 아젤라익산 관련 검색량이 전년 대비 228% 증가했다.",
+      "source_origin": null,
+      "kbeauty_context": null,
+      "kbeauty_context_note": null
+    },
+    {
+      "source_id": "s7",
+      "ingredient": "azelaic acid",
+      "country": "KR",
+      "url": "https://www.sisajournal-e.com/news/articleView.html?idxno=423873",
+      "title": "PDRN 다음은 블루펩타이드·아젤라익산···K뷰티, '성분 경쟁' 본격화 < 유통 < 기업 < 기사본문 - 시사저널e",
+      "date": "2026-09-22",
+      "date_source": "page_body",
+      "source_name": "시사저널e",
+      "grade": 3,
+      "summary": "아누아·스킨1004가 아젤라익산 기반 제품을 내놓으며 K뷰티 성분 경쟁이 가속화하고 있으며, 아젤라익산은 피지·트러블 관리와 피부톤 개선에 활용되는 성분이다.",
+      "source_origin": null,
+      "kbeauty_context": null,
+      "kbeauty_context_note": null
+    },
+    {
+      "source_id": "s8",
+      "ingredient": "niacinamide",
+      "country": "KR",
+      "url": "https://biz.chosun.com/distribution/fashion-beauty/2026/09/07/XDPAW2CPV5CRFBSC7EYOYD2H3Q",
+      "title": "‘연어 주사’ PDRN 다음은… 차세대 성분 띄우는 K뷰티 - 조선비즈",
+      "date": "2026-09-07",
+      "date_source": "page_body",
+      "source_name": "조선비즈",
+      "grade": 3,
+      "summary": "아누아가 TXA와 나이아신아마이드를 담은 세럼·패드를 판매 중이며, 나이아신아마이드는 미백·톤 개선 성분으로 한국 브라이트닝 시장에 포함돼 있다.",
+      "source_origin": null,
+      "kbeauty_context": null,
+      "kbeauty_context_note": null
+    },
+    {
+      "source_id": "s9",
+      "ingredient": "niacinamide",
+      "country": "KR",
+      "url": "https://www.sisajournal-e.com/news/articleView.html?idxno=423873",
+      "title": "PDRN 다음은 블루펩타이드·아젤라익산···K뷰티, '성분 경쟁' 본격화 < 유통 < 기업 < 기사본문 - 시사저널e",
+      "date": "2026-09-22",
+      "date_source": "page_body",
+      "source_name": "시사저널e",
+      "grade": 3,
+      "summary": "아누아가 '나이아신아마이드 10 TXA 4 다크 스팟 코렉팅 세럼', '나이아신아마이드 5 TXA 브라이트닝 패드' 등을 판매 중이다.",
+      "source_origin": null,
+      "kbeauty_context": null,
+      "kbeauty_context_note": null
+    },
+    {
+      "source_id": "s10",
+      "ingredient": "niacinamide",
+      "country": "US",
+      "url": "https://www.cosmopolitan.com/style-beauty/beauty/g71293490/best-brightening-face-serums",
+      "title": "12 Best Brightening Serums for Fading (and Preventing) Hyperpigmentation - Cosmopolitan",
+      "date": "2026-06-17",
+      "date_source": "page_body",
+      "source_name": "Cosmopolitan",
+      "grade": 3,
+      "summary": "미국 피부과 전문의가 밝기 개선 성분으로 비타민 C와 나이아신아마이드를 추천하며, SkinBetter 세럼에 나이아신아마이드와 트라넥사믹산이 포함된다고 소개하는 2026년 6월 기사다.",
+      "source_origin": "us_local",
+      "kbeauty_context": "no",
+      "kbeauty_context_note": "본문을 충분히 읽었고, 나이아신아마이드나 트라넥사믹산을 한국 또는 K-뷰티와 직접 연결하는 내용은 없었다."
+    },
+    {
+      "source_id": "s11",
+      "ingredient": "tranexamic acid",
+      "country": "US",
+      "url": "https://www.cosmopolitan.com/style-beauty/beauty/g71293490/best-brightening-face-serums",
+      "title": "12 Best Brightening Serums for Fading (and Preventing) Hyperpigmentation - Cosmopolitan",
+      "date": "2026-06-17",
+      "date_source": "page_body",
+      "source_name": "Cosmopolitan",
+      "grade": 3,
+      "summary": "미국 피부과 전문의가 밝기 개선 성분으로 비타민 C와 나이아신아마이드를 추천하며, SkinBetter 세럼에 나이아신아마이드와 트라넥사믹산이 포함된다고 소개하는 2026년 6월 기사다.",
+      "source_origin": "us_local",
+      "kbeauty_context": "no",
+      "kbeauty_context_note": "본문을 충분히 읽었고, 나이아신아마이드나 트라넥사믹산을 한국 또는 K-뷰티와 직접 연결하는 내용은 없었다."
+    },
+    {
+      "source_id": "s12",
+      "ingredient": "azelaic acid",
+      "country": "US",
+      "url": "https://www.whowhatwear.com/beauty/skin/best-products-for-hyperpigmentation",
+      "title": "Trying to Fade Dark Spots? These Are the Only 13 Products Worth Your Attention - Who What Wear",
+      "date": "2026-08-10",
+      "date_source": "page_body",
+      "source_name": "Who What Wear",
+      "grade": 3,
+      "summary": "미국 피부과 전문가들이 색소침착 치료 성분으로 비타민 C, 나이아신아마이드, 아젤라익산을 추천하는 2026년 8월 기사다.",
+      "source_origin": "us_local",
+      "kbeauty_context": "no",
+      "kbeauty_context_note": "본문을 충분히 읽었고, 아젤라익산을 한국 또는 K-뷰티와 직접 연결하는 내용은 없었다."
+    },
+    {
+      "source_id": "s13",
+      "ingredient": "niacinamide",
+      "country": "US",
+      "url": "https://www.whowhatwear.com/beauty/skin/best-products-for-hyperpigmentation",
+      "title": "Trying to Fade Dark Spots? These Are the Only 13 Products Worth Your Attention - Who What Wear",
+      "date": "2026-08-10",
+      "date_source": "page_body",
+      "source_name": "Who What Wear",
+      "grade": 3,
+      "summary": "미국 피부과 전문가들이 색소침착 치료 성분으로 비타민 C, 나이아신아마이드, 아젤라익산을 추천하는 2026년 8월 기사다.",
+      "source_origin": "us_local",
+      "kbeauty_context": "no",
+      "kbeauty_context_note": "본문을 충분히 읽었고, 나이아신아마이드를 한국 또는 K-뷰티와 직접 연결하는 내용은 없었다."
+    },
+    {
+      "source_id": "s14",
+      "ingredient": "azelaic acid",
+      "country": "US",
+      "url": "https://www.whowhatwear.com/beauty/skin/best-brightening-serums",
+      "title": "Best Brightening Serums 2026: 7 Top Picks for Radiant Skin - Who What Wear",
+      "date": "2026-06-30",
+      "date_source": "page_body",
+      "source_name": "Who What Wear",
+      "grade": 3,
+      "summary": "미국 전문가들이 브라이트닝 세럼 성분으로 비타민 C와 더불어 트라넥사믹산, 나이아신아마이드, 아젤라익산을 새로운 선호 성분으로 소개하는 2026년 6월 기사다.",
+      "source_origin": "us_local",
+      "kbeauty_context": "no",
+      "kbeauty_context_note": "본문을 충분히 읽었고, 해당 성분들을 한국 또는 K-뷰티와 직접 연결하는 내용은 없었다."
+    },
+    {
+      "source_id": "s15",
+      "ingredient": "niacinamide",
+      "country": "US",
+      "url": "https://www.whowhatwear.com/beauty/skin/best-brightening-serums",
+      "title": "Best Brightening Serums 2026: 7 Top Picks for Radiant Skin - Who What Wear",
+      "date": "2026-06-30",
+      "date_source": "page_body",
+      "source_name": "Who What Wear",
+      "grade": 3,
+      "summary": "미국 전문가들이 브라이트닝 세럼 성분으로 비타민 C와 더불어 트라넥사믹산, 나이아신아마이드, 아젤라익산을 새로운 선호 성분으로 소개하는 2026년 6월 기사다.",
+      "source_origin": "us_local",
+      "kbeauty_context": "no",
+      "kbeauty_context_note": "본문을 충분히 읽었고, 해당 성분들을 한국 또는 K-뷰티와 직접 연결하는 내용은 없었다."
+    },
+    {
+      "source_id": "s16",
+      "ingredient": "tranexamic acid",
+      "country": "US",
+      "url": "https://www.whowhatwear.com/beauty/skin/best-brightening-serums",
+      "title": "Best Brightening Serums 2026: 7 Top Picks for Radiant Skin - Who What Wear",
+      "date": "2026-06-30",
+      "date_source": "page_body",
+      "source_name": "Who What Wear",
+      "grade": 3,
+      "summary": "미국 전문가들이 브라이트닝 세럼 성분으로 비타민 C와 더불어 트라넥사믹산, 나이아신아마이드, 아젤라익산을 새로운 선호 성분으로 소개하는 2026년 6월 기사다.",
+      "source_origin": "us_local",
+      "kbeauty_context": "no",
+      "kbeauty_context_note": "본문을 충분히 읽었고, 해당 성분들을 한국 또는 K-뷰티와 직접 연결하는 내용은 없었다."
+    },
+    {
+      "source_id": "s17",
+      "ingredient": "niacinamide",
+      "country": "US",
+      "url": "https://www.whowhatwear.com/beauty/skin/best-niacinamide-serums-guide",
+      "title": "Your Complete Guide to Niacinamide Serums in 2026, Per Derms | Who What Wear",
+      "date": "2026-11-25",
+      "date_source": "page_body",
+      "source_name": "Who What Wear",
+      "grade": 3,
+      "summary": "미국 피부과 전문의들이 나이아신아마이드를 피부 장벽 강화, 유분 조절, 발진 진정, 피부 톤 균일화, 하이퍼피그멘테이션 개선 성분으로 소개하는 2026년 11월 기사다.",
+      "source_origin": "us_local",
+      "kbeauty_context": "no",
+      "kbeauty_context_note": "본문을 충분히 읽었고, 나이아신아마이드를 한국 또는 K-뷰티와 직접 연결하는 내용은 없었다."
+    },
+    {
+      "source_id": "s18",
+      "ingredient": "azelaic acid",
+      "country": "US",
+      "url": "https://cosmeticsbusiness.com/what-drives-the-rising-demand-for-cosmetic-grade",
+      "title": "What drives the rising demand for cosmetic grade Azelaic Acid? - Cosmetics Business",
+      "date": "2026-01-22",
+      "date_source": "search_result",
+      "source_name": "Cosmetics Business",
+      "grade": 2,
+      "summary": "미국 화장품 업계 매체가 아젤라익산을 색소침착·피부톤 고르지 않음·홍조·여드름 피부 등에 다기능 활성 성분으로 소개하며, 프리미엄 더마코스메틱 시장에서 수요가 증가하는 2026년 1월 기사다.",
+      "source_origin": "us_local",
+      "kbeauty_context": "no",
+      "kbeauty_context_note": "본문을 충분히 읽었고, 아젤라익산을 한국 또는 K-뷰티와 직접 연결하는 내용은 없었다."
+    },
+    {
+      "source_id": "s19",
+      "ingredient": "azelaic acid",
+      "country": "US",
+      "url": "https://cosmeticsbusiness.com/azelaic-acid-gains-traction-as-azeco-cosmeceuticals-showcases",
+      "title": "Azelaic acid gains traction as Azeco Cosmeceuticals showcases Azepur99 at NYSCC Suppliers' Day - Cosmetics Business",
+      "date": "2026-05-05",
+      "date_source": "search_result",
+      "source_name": "Cosmetics Business",
+      "grade": 2,
+      "summary": "미국 화장품 원료 매체가 NYSCC Suppliers' Day 2026에서 고순도 아젤라익산 원료가 소개되며 불균일한 피부톤 개선 성분으로 주목받고 있다고 보도하는 2026년 5월 기사다.",
+      "source_origin": "us_local",
+      "kbeauty_context": "no",
+      "kbeauty_context_note": "본문을 충분히 읽었고, 아젤라익산을 한국 또는 K-뷰티와 직접 연결하는 내용은 없었다."
+    }
+  ],
+  "ingredient_cards": [
+    {
+      "ingredient": "kojic acid",
+      "us_count": 1,
+      "kr_count": 2,
+      "r25_met": true,
+      "category": "근거 부족",
+      "insufficient_reason": "시장 비교 근거 부족",
+      "kr_data_shortage": false,
+      "interpretation_note": null,
+      "kbeauty_context": null,
+      "kbeauty_flag_reason": null,
+      "status_vs_past": "continuing",
+      "description": {
+        "text": "설명 확인 안 됨",
+        "source_ids": []
+      },
+      "source_ids": [
+        "s1",
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "ingredient": "tranexamic acid",
+      "us_count": 2,
+      "kr_count": 2,
+      "r25_met": false,
+      "category": "근거 부족",
+      "insufficient_reason": "R25 미충족",
+      "kr_data_shortage": false,
+      "interpretation_note": null,
+      "kbeauty_context": null,
+      "kbeauty_flag_reason": null,
+      "status_vs_past": "continuing",
+      "description": {
+        "text": "설명 확인 안 됨",
+        "source_ids": []
+      },
+      "source_ids": [
+        "s4",
+        "s5",
+        "s11",
+        "s16"
+      ]
+    },
+    {
+      "ingredient": "azelaic acid",
+      "us_count": 2,
+      "kr_count": 2,
+      "r25_met": true,
+      "category": "양쪽 모두 유명한 성분",
+      "insufficient_reason": null,
+      "kr_data_shortage": false,
+      "interpretation_note": "조사 자료에서 양국 모두 확인된다는 뜻이며, 소비자 인지도나 판매량을 입증하지 않는다.",
+      "kbeauty_context": "no",
+      "kbeauty_flag_reason": null,
+      "status_vs_past": "continuing",
+      "description": {
+        "text": "아젤라익산은 피지·트러블 관리와 피부톤 개선, 색소침착 및 불균일한 피부톤 관리에 활용되는 다기능 성분으로 소개됩니다.",
+        "source_ids": [
+          "s6",
+          "s7",
+          "s12",
+          "s14",
+          "s18",
+          "s19"
+        ]
+      },
+      "source_ids": [
+        "s6",
+        "s7",
+        "s12",
+        "s14",
+        "s18",
+        "s19"
+      ]
+    },
+    {
+      "ingredient": "niacinamide",
+      "us_count": 2,
+      "kr_count": 2,
+      "r25_met": false,
+      "category": "근거 부족",
+      "insufficient_reason": "R25 미충족",
+      "kr_data_shortage": false,
+      "interpretation_note": null,
+      "kbeauty_context": null,
+      "kbeauty_flag_reason": null,
+      "status_vs_past": "continuing",
+      "description": {
+        "text": "설명 확인 안 됨",
+        "source_ids": []
+      },
+      "source_ids": [
+        "s8",
+        "s9",
+        "s10",
+        "s13",
+        "s15",
+        "s17"
+      ]
+    }
+  ],
+  "content_ideas": [
+    {
+      "ingredient": "azelaic acid",
+      "category": "양쪽 모두 유명한 성분",
+      "direction": "같이 쓰면 좋은 조합, 제품 고르는 법 등 새로운 관점",
+      "titles": [
+        "아젤라익산, 비타민C·나이아신아마이드와 같이 쓰면?",
+        "아젤라익산 제품 고르는 팁 (고순도 원료 확인)",
+        "한국·미국 아젤라익산 인기 차이점"
+      ],
+      "hook": "아젤라익산 단독으로만 쓰고 계신가요?",
+      "audience": "피지·트러블 관리와 피부톤 개선에 관심 있는 분들",
+      "kr_us_difference": "한국은 아누아·스킨1004 등 K뷰티 브랜드 제품 출시와 검색량 228% 증가, 미국은 비타민C·나이아신아마이드·트라넥사믹산과 함께 브라이트닝·다기능 성분으로 소개",
+      "why_now": "한국에서 아젤라익산 관련 검색량이 전년 대비 228% 늘었고, 미국에서도 2026년 기사에서 새로운 선호 성분과 고순도 원료로 주목받고 있어요",
+      "evidence_source_ids": [
+        "s6",
+        "s7",
+        "s12",
+        "s14",
+        "s18",
+        "s19"
+      ],
+      "idea_id": "2026-12-19T02-00-24_T4_3_azelaic acid",
+      "validation": {
+        "passed": true,
+        "rewrites": 0,
+        "failed_items": []
+      }
+    }
+  ],
+  "rejected_ideas": [],
+  "comparison": {
+    "common": [
+      {
+        "text": "azelaic acid: 미국 출처 2곳, 한국 출처 2곳에서 확인",
+        "source_ids": [
+          "s6",
+          "s7",
+          "s12",
+          "s14",
+          "s18",
+          "s19"
+        ]
+      }
+    ],
+    "differences": [
+      {
+        "text": "azelaic acid: 한국은 아누아·스킨1004 등 K뷰티 브랜드 제품 출시와 검색량 228% 증가, 미국은 비타민C·나이아신아마이드·트라넥사믹산과 함께 브라이트닝·다기능 성분으로 소개",
+        "source_ids": [
+          "s6",
+          "s7",
+          "s12",
+          "s14",
+          "s18",
+          "s19"
+        ]
+      }
+    ]
+  },
+  "errors": []
+}

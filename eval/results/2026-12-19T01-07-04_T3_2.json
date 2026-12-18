@@ -1,0 +1,1172 @@
+{
+  "schema_version": 1,
+  "run_id": "2026-12-19T01-07-04_T3_2",
+  "topic_id": "T3",
+  "topic": "안티에이징 및 피부 탄력 성분 트렌드",
+  "run_number": 2,
+  "started_at": "2026-12-19T01:07:04",
+  "finished_at": "2026-12-19T01:17:50",
+  "models": {
+    "main": "nvidia/nemotron-3.5-super-vl:free",
+    "used": [
+      "nvidia/nemotron-3.5-super-vl:free"
+    ]
+  },
+  "limits": {
+    "max_ingredients": 5,
+    "max_searches": 30,
+    "max_tool_calls": 70
+  },
+  "measurements": {
+    "tool_calls": 70,
+    "searches": 22,
+    "duration_sec": 646.2,
+    "insufficient_count": 2,
+    "stop_reason": "limit_reached",
+    "wording_false_positive_count": null
+  },
+  "trace": [
+    {
+      "seq": 1,
+      "time": "2026-12-19T01:07:10",
+      "tool": "search_news",
+      "reason": "미국 시장의 안티에이징 및 탄력 성분 트렌드를 넓게 탐색하기 위한 최초 검색",
+      "args_summary": "query=anti-aging skincare ingredient trends 2025 2026 elasticity, country=US",
+      "result_summary": "검색 결과 5건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 2,
+      "time": "2026-12-19T01:07:11",
+      "tool": "search_news",
+      "reason": "한국 시장의 안티에이징 및 탄력 성분 트렌드를 넓게 탐색하기 위한 최초 검색",
+      "args_summary": "query=안티에이징 피부 탄력 성분 트렌드 2025 2026, country=KR",
+      "result_summary": "검색 결과 5건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 3,
+      "time": "2026-12-19T01:07:31",
+      "tool": "search_news",
+      "reason": "미국 시장에서 2026년 안티에이징 탄력 성분 트렌드를 더 구체적으로 탐색하기 위한 추가 검색",
+      "args_summary": "query=skincare ingredient trends 2026 anti-aging elasticity firmness United States, country=US",
+      "result_summary": "검색 결과 5건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 4,
+      "time": "2026-12-19T01:07:32",
+      "tool": "search_news",
+      "reason": "한국 시장에서 저속노화 및 탄력 관련 성분 트렌드를 더 구체적으로 탐색하기 위한 추가 검색",
+      "args_summary": "query=저속노화 탄력 성분 화장품 2026 트렌드 한국, country=KR",
+      "result_summary": "검색 결과 5건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 5,
+      "time": "2026-12-19T01:07:54",
+      "tool": "search_news",
+      "reason": "미국 시장에서 NAD+가 안티에이징 성분 트렌드로 언급되는지 확인",
+      "args_summary": "query=NAD+ skincare anti-aging 2025 2026 United States, country=US, target_ingredients=[\"NAD+\"]",
+      "result_summary": "검색 결과 5건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 6,
+      "time": "2026-12-19T01:07:56",
+      "tool": "search_news",
+      "reason": "한국 시장에서 NAD+가 안티에이징 성분 트렌드로 언급되는지 확인",
+      "args_summary": "query=NAD+ 안티에이징 스킨케어 2025 2026, country=KR, target_ingredients=[\"NAD+\"]",
+      "result_summary": "검색 결과 5건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 7,
+      "time": "2026-12-19T01:08:00",
+      "tool": "search_news",
+      "reason": "미국 시장에서 peptide가 안티에이징 및 탄력 성분 트렌드로 언급되는지 확인",
+      "args_summary": "query=peptide skincare anti-aging elasticity 2025 2026 United States, country=US, target_ingredients=[\"Peptide\"]",
+      "result_summary": "검색 결과 5건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 8,
+      "time": "2026-12-19T01:08:03",
+      "tool": "search_news",
+      "reason": "한국 시장에서 펩타이드가 안티에이징 및 탄력 성분 트렌드로 언급되는지 확인",
+      "args_summary": "query=펩타이드 안티에이징 탄력 스킨케어 2025 2026, country=KR, target_ingredients=[\"Peptide\"]",
+      "result_summary": "검색 결과 5건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 9,
+      "time": "2026-12-19T01:08:09",
+      "tool": "search_news",
+      "reason": "미국 시장에서 exosome이 안티에이징 성분 트렌드로 언급되는지 확인",
+      "args_summary": "query=exosome skincare anti-aging 2025 2026 United States, country=US, target_ingredients=[\"Exosome\"]",
+      "result_summary": "검색 결과 5건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 10,
+      "time": "2026-12-19T01:08:10",
+      "tool": "search_news",
+      "reason": "한국 시장에서 엑소좀이 안티에이징 성분 트렌드로 언급되는지 확인",
+      "args_summary": "query=엑소좀 안티에이징 스킨케어 2025 2026, country=KR, target_ingredients=[\"Exosome\"]",
+      "result_summary": "검색 결과 5건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 11,
+      "time": "2026-12-19T01:08:17",
+      "tool": "search_news",
+      "reason": "미국 시장에서 collagen이 안티에이징 및 탄력 성분 트렌드로 언급되는지 확인",
+      "args_summary": "query=collagen skincare anti-aging elasticity 2025 2026 United States, country=US, target_ingredients=[\"Collagen\"]",
+      "result_summary": "검색 결과 3건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 12,
+      "time": "2026-12-19T01:08:18",
+      "tool": "search_news",
+      "reason": "한국 시장에서 콜라겐이 안티에이징 및 탄력 성분 트렌드로 언급되는지 확인",
+      "args_summary": "query=콜라겐 안티에이징 탄력 스킨케어 2025 2026, country=KR, target_ingredients=[\"Collagen\"]",
+      "result_summary": "검색 결과 5건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 13,
+      "time": "2026-12-19T01:08:25",
+      "tool": "search_news",
+      "reason": "미국 시장에서 NMN이 안티에이징 성분 트렌드로 언급되는지 확인",
+      "args_summary": "query=NMN skincare anti-aging 2025 2026 United States, country=US, target_ingredients=[\"NMN\"]",
+      "result_summary": "검색 결과 5건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 14,
+      "time": "2026-12-19T01:08:26",
+      "tool": "search_news",
+      "reason": "한국 시장에서 NMN이 안티에이징 성분 트렌드로 언급되는지 확인",
+      "args_summary": "query=NMN 안티에이징 스킨케어 2025 2026, country=KR, target_ingredients=[\"NMN\"]",
+      "result_summary": "검색 결과 5건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 15,
+      "time": "2026-12-19T01:08:53",
+      "tool": "check_source",
+      "reason": "미국 Exosome 출처 검증 - 1~2등급 매체 가능성",
+      "args_summary": "url=https://www.nationalgeographic.com/health/article/what-are-exosomes-skincare, date=2025-10-03, source_name=National Geographic",
+      "result_summary": "제외 (등급 3, 12개월 초과 자료 (2025-10-03))",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 16,
+      "time": "2026-12-19T01:08:53",
+      "tool": "check_source",
+      "reason": "미국 Peptide 출처 검증 - 학술 저널 1등급 가능성",
+      "args_summary": "url=https://www.frontiersin.org/journals/pharmacology/articles/10.3389/fphar.2026.20, date=2026-12-17, source_name=Frontiers in Pharmacology",
+      "result_summary": "통과 (등급 3, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 17,
+      "time": "2026-12-19T01:08:53",
+      "tool": "check_source",
+      "reason": "미국 NAD+ 출처 검증 - 1~2등급 매체 가능성",
+      "args_summary": "url=https://theconversation.com/can-supplements-containing-nmn-nad-and-resveratrol-r, date=2026-05-20, source_name=The Conversation",
+      "result_summary": "통과 (등급 3, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 18,
+      "time": "2026-12-19T01:08:53",
+      "tool": "check_source",
+      "reason": "미국 Exosome 출처 검증 - 피부과 전문 매체 1~2등급 가능성",
+      "args_summary": "url=https://www.dermatologytimes.com/view/social-media-mythbusters-exosomes-in-skin-, date=2026-08-22, source_name=Dermatology Times",
+      "result_summary": "통과 (등급 3, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 19,
+      "time": "2026-12-19T01:08:53",
+      "tool": "check_source",
+      "reason": "한국 NAD+ 출처 검증 - 패션·뷰티 매체 2등급 가능성",
+      "args_summary": "url=https://www.elle.co.kr/article/1904833, date=2026-06-23, source_name=ELLE Korea",
+      "result_summary": "통과 (등급 3, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 20,
+      "time": "2026-12-19T01:08:53",
+      "tool": "check_source",
+      "reason": "한국 Peptide/Exosome/NAD+ 출처 검증 - 리테일 트렌드 매체 2등급 가능성",
+      "args_summary": "url=https://retailtalk.co.kr/Trend?bmode=view&idx=173443001, date=2026-09-01, source_name=Retail Talk",
+      "result_summary": "통과 (등급 3, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 21,
+      "time": "2026-12-19T01:09:03",
+      "tool": "search_news",
+      "reason": "미국 1~2등급 매체에서 안티에이징 성분 트렌드 검색",
+      "args_summary": "query=anti-aging skincare ingredient trends 2026 peptide collagen NAD exosome, country=US, grade_1_2_only=true, target_ingredients=[\"NAD+\", \"Peptide\", \"Exosome\", \"Collagen\", \"NMN\"]",
+      "result_summary": "검색 결과 2건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 22,
+      "time": "2026-12-19T01:09:06",
+      "tool": "search_news",
+      "reason": "한국 1~2등급 매체에서 안티에이징 성분 트렌드 검색",
+      "args_summary": "query=안티에이징 피부 탄력 성분 트렌드 2026, country=KR, grade_1_2_only=true, target_ingredients=[\"NAD+\", \"Peptide\", \"Exosome\", \"Collagen\", \"NMN\"]",
+      "result_summary": "검색 결과 2건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 23,
+      "time": "2026-12-19T01:09:13",
+      "tool": "check_source",
+      "reason": "미국 GCI collagen 출처 검증 - 1~2등급 매체",
+      "args_summary": "url=https://www.gcimagazine.com/brands-products/ingestibles-supplements/news/2295330, date=2026-01-22, source_name=Global Cosmetic Industry",
+      "result_summary": "통과 (등급 2, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 24,
+      "time": "2026-12-19T01:09:13",
+      "tool": "check_source",
+      "reason": "미국 GCI peptide/collagen 출처 검증 - 1~2등급 매체",
+      "args_summary": "url=https://www.gcimagazine.com/ingredients/skin-care/article/22971328/the-skin-care, date=2026-09-09, source_name=Global Cosmetic Industry",
+      "result_summary": "통과 (등급 2, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 25,
+      "time": "2026-12-19T01:09:13",
+      "tool": "check_source",
+      "reason": "한국 cosinkorea 출처 검증 - 날짜 확인 필요",
+      "args_summary": "url=https://www.cosinkorea.com/news/article.html?no=34206, date=null, source_name=CosinKorea",
+      "result_summary": "날짜 확인 필요 (등급 2, 게시일 없음 — read_page로 확인 필요)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 26,
+      "time": "2026-12-19T01:09:13",
+      "tool": "check_source",
+      "reason": "한국 cosmorning 출처 검증 - 2026-12-14, 1~2등급 매체 가능성",
+      "args_summary": "url=https://www.cosmorning.com/news/article.html?no=54174, date=2026-12-14, source_name=Cosmorning",
+      "result_summary": "통과 (등급 2, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 27,
+      "time": "2026-12-19T01:09:25",
+      "tool": "read_page",
+      "reason": "미국 GCI collagen 출처 본문 읽기 - kbeauty_context 판단 및 성분명 확인",
+      "args_summary": "url=https://www.gcimagazine.com/brands-products/ingestibles-supplements/news/2295330",
+      "result_summary": "읽기 실패 (HTTPError)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 28,
+      "time": "2026-12-19T01:09:25",
+      "tool": "read_page",
+      "reason": "미국 GCI peptide/collagen 출처 본문 읽기 - kbeauty_context 판단 및 성분명 확인",
+      "args_summary": "url=https://www.gcimagazine.com/ingredients/skin-care/article/22971328/the-skin-care",
+      "result_summary": "읽기 실패 (HTTPError)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 29,
+      "time": "2026-12-19T01:09:25",
+      "tool": "read_page",
+      "reason": "한국 cosmorning 출처 본문 읽기 - 성분명 확인",
+      "args_summary": "url=https://www.cosmorning.com/news/article.html?no=54174",
+      "result_summary": "본문 2889자, 잘림 False, 게시일 2026-12-14",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 30,
+      "time": "2026-12-19T01:09:26",
+      "tool": "read_page",
+      "reason": "한국 cosinkorea 출처 본문 읽기 - 게시일 및 성분명 확인",
+      "args_summary": "url=https://www.cosinkorea.com/news/article.html?no=34206",
+      "result_summary": "본문 4000자, 잘림 True, 게시일 2020-01-28",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 31,
+      "time": "2026-12-19T01:10:35",
+      "tool": "read_page",
+      "reason": "미국 NAD+ 출처 본문 읽기 - 성분명 확인 및 kbeauty_context 판단",
+      "args_summary": "url=https://theconversation.com/can-supplements-containing-nmn-nad-and-resveratrol-r",
+      "result_summary": "본문 4000자, 잘림 True, 게시일 None",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 32,
+      "time": "2026-12-19T01:10:37",
+      "tool": "read_page",
+      "reason": "미국 Peptide 출처 본문 읽기 - 성분명 확인 및 kbeauty_context 판단",
+      "args_summary": "url=https://www.frontiersin.org/journals/pharmacology/articles/10.3389/fphar.2026.20",
+      "result_summary": "본문 4000자, 잘림 True, 게시일 2026-12-17",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 33,
+      "time": "2026-12-19T01:10:38",
+      "tool": "read_page",
+      "reason": "미국 Exosome 출처 본문 읽기 - 성분명 확인 및 kbeauty_context 판단",
+      "args_summary": "url=https://www.dermatologytimes.com/view/social-media-mythbusters-exosomes-in-skin-",
+      "result_summary": "본문 1948자, 잘림 False, 게시일 2026-08-22",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 34,
+      "time": "2026-12-19T01:10:40",
+      "tool": "read_page",
+      "reason": "미국 NMN 출처 본문 읽기 - 성분명 확인 및 kbeauty_context 판단",
+      "args_summary": "url=https://fortune.com/article/best-nmn-supplements",
+      "result_summary": "본문 4000자, 잘림 True, 게시일 2026-10-16",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 35,
+      "time": "2026-12-19T01:10:42",
+      "tool": "read_page",
+      "reason": "한국 NAD+ 출처 본문 읽기 - 성분명 확인",
+      "args_summary": "url=https://www.elle.co.kr/article/1904833",
+      "result_summary": "본문 4000자, 잘림 True, 게시일 2026-06-23",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 36,
+      "time": "2026-12-19T01:10:43",
+      "tool": "read_page",
+      "reason": "한국 NAD/NMN/펩타이드 출처 본문 읽기 - 성분명 확인",
+      "args_summary": "url=https://retailtalk.co.kr/Trend?bmode=view&idx=173443001",
+      "result_summary": "본문 4000자, 잘림 True, 게시일 2026-09-02",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 37,
+      "time": "2026-12-19T01:11:27",
+      "tool": "search_news",
+      "reason": "한국 1~2등급 매체에서 안티에이징 성분 트렌드 검색 (후보 5개 성분 포함)",
+      "args_summary": "query=안티에이징 스킨케어 성분 트렌드 NAD 펩타이드 엑소좀 콜라겐 NMN 2026, country=KR, grade_1_2_only=true, target_ingredients=[\"NAD+\", \"Peptide\", \"Exosome\", \"Collagen\", \"NMN\"]",
+      "result_summary": "검색 결과 5건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 38,
+      "time": "2026-12-19T01:11:30",
+      "tool": "search_news",
+      "reason": "미국 1~2등급 매체에서 안티에이징 성분 트렌드 검색 (후보 5개 성분 포함)",
+      "args_summary": "query=anti-aging skincare ingredient trends 2026 peptide collagen NAD exosome NMN, country=US, grade_1_2_only=true, target_ingredients=[\"NAD+\", \"Peptide\", \"Exosome\", \"Collagen\", \"NMN\"]",
+      "result_summary": "검색 결과 1건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 39,
+      "time": "2026-12-19T01:11:41",
+      "tool": "check_source",
+      "reason": "미국 NAD+ 출처 검증 - 1~2등급 매체",
+      "args_summary": "url=https://www.cosmeticsdesign.com/Article/2026/03/17/waterless-topical-nad-inside-, date=2026-03-17, source_name=Cosmetics Design North America",
+      "result_summary": "통과 (등급 2, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 40,
+      "time": "2026-12-19T01:11:53",
+      "tool": "read_page",
+      "reason": "미국 Cosmetics Design NAD+ 출처 본문 읽기 - kbeauty_context 판단",
+      "args_summary": "url=https://www.cosmeticsdesign.com/Article/2026/03/17/waterless-topical-nad-inside-",
+      "result_summary": "읽기 실패 (HTTPError)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 41,
+      "time": "2026-12-19T01:11:56",
+      "tool": "search_news",
+      "reason": "한국 1~2등급 매체에서 PDRN 트렌드 검색",
+      "args_summary": "query=PDRN 안티에이징 스킨케어 트렌드 2026 한국, country=KR, grade_1_2_only=true, target_ingredients=[\"PDRN\"]",
+      "result_summary": "검색 결과 2건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 42,
+      "time": "2026-12-19T01:12:57",
+      "tool": "save_source",
+      "reason": "미국 NAD+ 출처 저장 - 본문 읽음, K-뷰티 연결 없음",
+      "args_summary": "ingredient=NAD+, aliases=[\"NAD\", \"니코틴아마이드 아데닌 다이뉴클레오타이드\", \"nicotinamide adenine dinucleotide\"], country=US, url=https://theconversation.com/can-supplements-containing-nmn-nad-and-resveratrol-r, title=Can supplements containing NMN, NAD+ and resveratrol really slow ageing? Here's , date=2026-05-20, source_name=The Conversation, grade=3, kbeauty_context=no",
+      "result_summary": "저장 s1",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 43,
+      "time": "2026-12-19T01:12:57",
+      "tool": "save_source",
+      "reason": "미국 NAD+ 출처 저장 - grade 2, 본문 읽기 불가로 unable_to_verify",
+      "args_summary": "ingredient=NAD+, aliases=[\"NAD\", \"니코틴아마이드 아데닌 다이뉴클레오타이드\", \"nicotinamide adenine dinucleotide\"], country=US, url=https://www.cosmeticsdesign.com/Article/2026/03/17/waterless-topical-nad-inside-, title=Waterless topical NAD+: inside Niagen's innovative NanoCloud launch, date=2026-03-17, source_name=Cosmetics Design North America, grade=2, kbeauty_context=unable_to_verify",
+      "result_summary": "저장 s2",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 44,
+      "time": "2026-12-19T01:12:57",
+      "tool": "save_source",
+      "reason": "미국 Peptide 출처 저장 - 본문 읽음, K-뷰티 연결 없음",
+      "args_summary": "ingredient=Peptide, aliases=[\"펩타이드\", \"peptide\"], country=US, url=https://www.frontiersin.org/journals/pharmacology/articles/10.3389/fphar.2026.20, title=Antimicrobial peptides as multifunctional agents in dermocosmetics, date=2026-12-17, source_name=Frontiers in Pharmacology, grade=3, kbeauty_context=no",
+      "result_summary": "저장 s3",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 45,
+      "time": "2026-12-19T01:12:57",
+      "tool": "save_source",
+      "reason": "미국 Exosome 출처 저장 - 본문 읽음, K-뷰티 연결 없음",
+      "args_summary": "ingredient=Exosome, aliases=[\"엑소좀\", \"exosome\"], country=US, url=https://www.dermatologytimes.com/view/social-media-mythbusters-exosomes-in-skin-, title=Social Media Mythbusters: Exosomes in Skin Care, date=2026-08-22, source_name=Dermatology Times, grade=3, kbeauty_context=no",
+      "result_summary": "저장 s4",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 46,
+      "time": "2026-12-19T01:12:57",
+      "tool": "save_source",
+      "reason": "미국 NMN 출처 저장 - 본문 읽음, K-뷰티 연결 없음",
+      "args_summary": "ingredient=NMN, aliases=[\"니코틴아마이드 모노뉴클레오타이드\", \"nicotinamide mononucleotide\"], country=US, url=https://fortune.com/article/best-nmn-supplements, title=The 9 Best NMN Supplements of 2026: Expert Approved, date=2026-10-16, source_name=Fortune, grade=3, kbeauty_context=no",
+      "result_summary": "저장 안 함 (check_source를 통과하지 않은 출처는 저장하지 않음)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 47,
+      "time": "2026-12-19T01:12:57",
+      "tool": "save_source",
+      "reason": "미국 Collagen 출처 저장 - grade 2, 본문 읽기 불가로 unable_to_verify",
+      "args_summary": "ingredient=Collagen, aliases=[\"콜라겐\", \"collagen\"], country=US, url=https://www.gcimagazine.com/brands-products/ingestibles-supplements/news/2295330, title=Beauty's What's On the Inside: Ingestible Beauty Takeaways for 2026, date=2026-01-22, source_name=Global Cosmetic Industry, grade=2, kbeauty_context=unable_to_verify",
+      "result_summary": "저장 s5",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 48,
+      "time": "2026-12-19T01:12:57",
+      "tool": "save_source",
+      "reason": "미국 Collagen 출처 저장 - grade 2, 본문 읽기 불가로 unable_to_verify",
+      "args_summary": "ingredient=Collagen, aliases=[\"콜라겐\", \"collagen\"], country=US, url=https://www.gcimagazine.com/ingredients/skin-care/article/22971328/the-skin-care, title=The Skin Care Toolbox: Next-Gen Ingredients and Concept Products for Longevity, , date=2026-09-09, source_name=Global Cosmetic Industry, grade=2, kbeauty_context=unable_to_verify",
+      "result_summary": "저장 s6",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 49,
+      "time": "2026-12-19T01:12:57",
+      "tool": "save_source",
+      "reason": "한국 NAD+ 출처 저장 - ELLE Korea, 본문 읽음",
+      "args_summary": "ingredient=NAD+, aliases=[\"NAD\", \"엔에이디\", \"니코틴아마이드 아데닌 다이뉴클레오타이드\"], country=KR, url=https://www.elle.co.kr/article/1904833, title=K뷰티가 주목하는 차세대 안티에이징 성분, '엔에이디(NAD)', date=2026-06-23, source_name=ELLE Korea, grade=3, kbeauty_context=null",
+      "result_summary": "저장 s7",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 50,
+      "time": "2026-12-19T01:12:57",
+      "tool": "save_source",
+      "reason": "한국 NAD+/NMN 출처 저장 - Retail Talk, 본문 읽음",
+      "args_summary": "ingredient=NAD+, aliases=[\"NAD\", \"엔에이디\", \"니코틴아마이드 아데닌 다이뉴클레오타이드\"], country=KR, url=https://retailtalk.co.kr/Trend?bmode=view&idx=173443001, title=2026 K-뷰티 트렌드 : Trend, date=2026-09-01, source_name=Retail Talk, grade=3, kbeauty_context=null",
+      "result_summary": "저장 s8",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 51,
+      "time": "2026-12-19T01:12:57",
+      "tool": "save_source",
+      "reason": "한국 Collagen 출처 저장 - Retail Talk, 본문 읽음",
+      "args_summary": "ingredient=Collagen, aliases=[\"콜라겐\", \"collagen\"], country=KR, url=https://retailtalk.co.kr/Trend?bmode=view&idx=173443001, title=2026 K-뷰티 트렌드 : Trend, date=2026-09-01, source_name=Retail Talk, grade=3, kbeauty_context=null",
+      "result_summary": "저장 s9",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 52,
+      "time": "2026-12-19T01:12:57",
+      "tool": "save_source",
+      "reason": "한국 NMN 출처 저장 - Retail Talk, 본문 읽음",
+      "args_summary": "ingredient=NMN, aliases=[\"니코틴아마이드 모노뉴클레오타이드\", \"nicotinamide mononucleotide\"], country=KR, url=https://retailtalk.co.kr/Trend?bmode=view&idx=173443001, title=2026 K-뷰티 트렌드 : Trend, date=2026-09-01, source_name=Retail Talk, grade=3, kbeauty_context=null",
+      "result_summary": "저장 s10",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 53,
+      "time": "2026-12-19T01:12:57",
+      "tool": "save_source",
+      "reason": "한국 Peptide 출처 저장 - Retail Talk, 본문 읽음",
+      "args_summary": "ingredient=Peptide, aliases=[\"펩타이드\", \"peptide\"], country=KR, url=https://retailtalk.co.kr/Trend?bmode=view&idx=173443001, title=2026 K-뷰티 트렌드 : Trend, date=2026-09-01, source_name=Retail Talk, grade=3, kbeauty_context=null",
+      "result_summary": "저장 안 함 (이 링크의 검색 요약이나 읽은 본문에 성분 이름(peptide)이 없음. 본문을 안 읽었으면 read_page로 확인하고, 기사에 다른 이름으로 나오면 aliases에 적는다)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 54,
+      "time": "2026-12-19T01:12:57",
+      "tool": "save_source",
+      "reason": "한국 Exosome 출처 저장 - Retail Talk, 본문 읽음 (엑소좀 직접 언급 여부 확인 필요)",
+      "args_summary": "ingredient=Exosome, aliases=[\"엑소좀\", \"exosome\"], country=KR, url=https://retailtalk.co.kr/Trend?bmode=view&idx=173443001, title=2026 K-뷰티 트렌드 : Trend, date=2026-09-01, source_name=Retail Talk, grade=3, kbeauty_context=null",
+      "result_summary": "저장 안 함 (이 링크의 검색 요약이나 읽은 본문에 성분 이름(엑소좀)이 없음. 본문을 안 읽었으면 read_page로 확인하고, 기사에 다른 이름으로 나오면 aliases에 적는다)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 55,
+      "time": "2026-12-19T01:13:12",
+      "tool": "compare_trends",
+      "reason": "현재 저장된 출처를 성분별·나라별로 집계하여 트렌드 인정 기준 충족 여부 확인",
+      "args_summary": "",
+      "result_summary": "NAD+: 미국 2·한국 2·R25 충족, peptide: 미국 1·한국 0·R25 미충족, 엑소좀: 미국 1·한국 0·R25 미충족, collagen: 미국 1·한국 1·R25 충족, NMN: 미국 0·한국 1·R25 미충족",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 56,
+      "time": "2026-12-19T01:13:12",
+      "tool": "check_source",
+      "reason": "미국 NMN 출처 검증 - 저장 실패 원인 확인",
+      "args_summary": "url=https://fortune.com/article/best-nmn-supplements, date=2026-10-16, source_name=Fortune",
+      "result_summary": "통과 (등급 3, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 57,
+      "time": "2026-12-19T01:13:16",
+      "tool": "search_news",
+      "reason": "한국 1~2등급 매체에서 안티에이징 성분 트렌드 추가 검색",
+      "args_summary": "query=안티에이징 스킨케어 성분 트렌드 2026 NAD 펩타이드 엑소좀 콜라겐 NMN, country=KR, grade_1_2_only=true, target_ingredients=[\"NAD+\", \"Peptide\", \"Exosome\", \"Collagen\", \"NMN\"]",
+      "result_summary": "검색 결과 1건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 58,
+      "time": "2026-12-19T01:13:34",
+      "tool": "save_source",
+      "reason": "미국 NMN 출처 저장 재시도 - check_source 통과(grade 3), 본문에 NMN 명시 확인됨",
+      "args_summary": "ingredient=NMN, aliases=[\"니코틴아마이드 모노뉴클레오타이드\", \"nicotinamide mononucleotide\"], country=US, url=https://fortune.com/article/best-nmn-supplements, title=The 9 Best NMN Supplements of 2026: Expert Approved, date=2026-10-16, source_name=Fortune, grade=3, kbeauty_context=no",
+      "result_summary": "저장 s11",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 59,
+      "time": "2026-12-19T01:13:38",
+      "tool": "search_news",
+      "reason": "미국 1~2등급 매체에서 peptide 안티에이징 트렌드 추가 검색",
+      "args_summary": "query=peptide anti-aging skincare 2026 United States trend, country=US, grade_1_2_only=true, target_ingredients=[\"Peptide\"]",
+      "result_summary": "검색 결과 5건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 60,
+      "time": "2026-12-19T01:13:43",
+      "tool": "search_news",
+      "reason": "미국 1~2등급 매체에서 exosome 안티에이징 트렌드 추가 검색",
+      "args_summary": "query=exosome anti-aging skincare 2026 United States trend, country=US, grade_1_2_only=true, target_ingredients=[\"Exosome\"]",
+      "result_summary": "검색 결과 5건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 61,
+      "time": "2026-12-19T01:14:11",
+      "tool": "check_source",
+      "reason": "미국 WWD 안티에이징 트렌드 출처 검증 - 1~2등급 매체",
+      "args_summary": "url=https://wwd.com/beauty-industry-news/beauty-features/inside-aesthetic-trends-202, date=2026-01-06, source_name=WWD",
+      "result_summary": "통과 (등급 2, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 62,
+      "time": "2026-12-19T01:14:11",
+      "tool": "check_source",
+      "reason": "미국 WWD peptide 출처 검증 - Rhode 제품에 peptide 언급",
+      "args_summary": "url=https://wwd.com/pop-culture/new-fashion-releases/hailey-bieber-rhode-launch-1238, date=2026-02-03, source_name=WWD",
+      "result_summary": "통과 (등급 2, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 63,
+      "time": "2026-12-19T01:14:11",
+      "tool": "check_source",
+      "reason": "미국 WWD peptide 출처 검증 - Metacine 제품에 peptide 언급",
+      "args_summary": "url=https://wwd.com/beauty-industry-news/skin-care/dr-diamonds-metacine-eye-launch-1, date=2026-04-07, source_name=WWD",
+      "result_summary": "통과 (등급 2, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 64,
+      "time": "2026-12-19T01:14:11",
+      "tool": "check_source",
+      "reason": "미국 WWD PDRN/exosome 출처 검증 - 피부 재생 트렌드 기사",
+      "args_summary": "url=https://wwd.com/beauty-industry-news/beauty-features/skin-regenerative-beauty-tr, date=2026-04-21, source_name=WWD",
+      "result_summary": "통과 (등급 2, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 65,
+      "time": "2026-12-19T01:14:18",
+      "tool": "read_page",
+      "reason": "미국 WWD peptide 출처 본문 읽기 - peptide 언급 확인 및 kbeauty_context 판단",
+      "args_summary": "url=https://wwd.com/pop-culture/new-fashion-releases/hailey-bieber-rhode-launch-1238",
+      "result_summary": "본문 4000자, 잘림 True, 게시일 2026-02-03",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 66,
+      "time": "2026-12-19T01:14:20",
+      "tool": "read_page",
+      "reason": "미국 WWD peptide 출처 본문 읽기 - peptide 언급 확인 및 kbeauty_context 판단",
+      "args_summary": "url=https://wwd.com/beauty-industry-news/skin-care/dr-diamonds-metacine-eye-launch-1",
+      "result_summary": "본문 4000자, 잘림 True, 게시일 2026-04-07",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 67,
+      "time": "2026-12-19T01:14:20",
+      "tool": "read_page",
+      "reason": "미국 WWD exosome/PDRN 출처 본문 읽기 - exosome 언급 확인 및 kbeauty_context 판단",
+      "args_summary": "url=https://wwd.com/beauty-industry-news/beauty-features/skin-regenerative-beauty-tr",
+      "result_summary": "본문 4000자, 잘림 True, 게시일 2026-04-21",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 68,
+      "time": "2026-12-19T01:14:21",
+      "tool": "read_page",
+      "reason": "미국 WWD 안티에이징 트렌드 본문 읽기 - 성분 언급 확인 및 kbeauty_context 판단",
+      "args_summary": "url=https://wwd.com/beauty-industry-news/beauty-features/inside-aesthetic-trends-202",
+      "result_summary": "본문 4000자, 잘림 True, 게시일 2026-01-06",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 69,
+      "time": "2026-12-19T01:14:49",
+      "tool": "save_source",
+      "reason": "미국 peptide 출처 저장 - WWD grade 2, 본문에 peptide 명시 확인, K-뷰티 연결 없음",
+      "args_summary": "ingredient=peptide, aliases=[\"펩타이드\", \"peptide\"], country=US, url=https://wwd.com/pop-culture/new-fashion-releases/hailey-bieber-rhode-launch-1238, title=Hailey Bieber's Rhode Launches Two New Products, date=2026-02-03, source_name=WWD, grade=2, kbeauty_context=no",
+      "result_summary": "저장 s12",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 70,
+      "time": "2026-12-19T01:14:49",
+      "tool": "save_source",
+      "reason": "미국 exosome 출처 저장 - WWD grade 2, 본문에 exosomes 명시 확인, K-뷰티 연결 없음",
+      "args_summary": "ingredient=exosome, aliases=[\"엑소좀\", \"exosome\"], country=US, url=https://wwd.com/beauty-industry-news/beauty-features/skin-regenerative-beauty-tr, title=Skin Renewal: Exploring Cutting-edge Regenerative Aesthetic Treatments, date=2026-04-21, source_name=WWD, grade=2, kbeauty_context=no",
+      "result_summary": "저장 s13",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "s1",
+      "ingredient": "NAD+",
+      "country": "US",
+      "url": "https://theconversation.com/can-supplements-containing-nmn-nad-and-resveratrol-really-slow-ageing-heres-what-the-evidence-says-282524",
+      "title": "Can supplements containing NMN, NAD+ and resveratrol really slow ageing? Here's what the evidence says",
+      "date": "2026-05-20",
+      "date_source": "search_result",
+      "source_name": "The Conversation",
+      "grade": 3,
+      "summary": "NAD+가 보충제와 국소 스킨케어 제품에서 안티에이징 성분으로 주목받고 있으며, NAD+ 수치가 나이에 따라 감소하고 이를 보완하려는 시도가 확산되고 있음을 설명",
+      "source_origin": "us_local",
+      "kbeauty_context": "no",
+      "kbeauty_context_note": "본문은 NAD+를 보충제와 일반 스킨케어 크림/세럼에서 다룰 뿐, 한국 또는 K-뷰티와의 직접 연결은 없음"
+    },
+    {
+      "source_id": "s2",
+      "ingredient": "NAD+",
+      "country": "US",
+      "url": "https://www.cosmeticsdesign.com/Article/2026/03/17/waterless-topical-nad-inside-niagens-nanocloud-launch/",
+      "title": "Waterless topical NAD+: inside Niagen's innovative NanoCloud launch",
+      "date": "2026-03-17",
+      "date_source": "search_result",
+      "source_name": "Cosmetics Design North America",
+      "grade": 2,
+      "summary": "NAD+ 전구체인 니코틴아마이드 리보사이드(NR)를 함유한 파우더 기반의 국소 NAD+ 스킨케어 제품 출시로, NAD+ 스킨케어 시장이 성장 중임을示す",
+      "source_origin": "us_local",
+      "kbeauty_context": "unable_to_verify",
+      "kbeauty_context_note": "본문 읽기 실패(HTTPError)로 K-뷰티 연결 여부를 확인할 수 없음"
+    },
+    {
+      "source_id": "s3",
+      "ingredient": "peptide",
+      "country": "US",
+      "url": "https://www.frontiersin.org/journals/pharmacology/articles/10.3389/fphar.2026.2021251/full",
+      "title": "Antimicrobial peptides as multifunctional agents in dermocosmetics",
+      "date": "2026-12-17",
+      "date_source": "page_body",
+      "source_name": "Frontiers in Pharmacology",
+      "grade": 3,
+      "summary": "항균 펩타이드(AMP)가 다기능 더모코스메틱 성분으로 주목받으며, 항노화 및 피부 재생 효과를 포함해 피부 건강 개선에 사용됨",
+      "source_origin": "us_local",
+      "kbeauty_context": "no",
+      "kbeauty_context_note": "본문은 이탈리아 연구진의 더모코스메틱 리뷰로, 한국 또는 K-뷰티와의 직접 연결은 없음"
+    },
+    {
+      "source_id": "s4",
+      "ingredient": "엑소좀",
+      "country": "US",
+      "url": "https://www.dermatologytimes.com/view/social-media-mythbusters-exosomes-in-skin-care",
+      "title": "Social Media Mythbusters: Exosomes in Skin Care",
+      "date": "2026-08-22",
+      "date_source": "page_body",
+      "source_name": "Dermatology Times",
+      "grade": 3,
+      "summary": "엑소좀 소포가 피부 재생과 모발에 관련된 메커니즘을 지지하지만, 미국 FDA 승인된 피부과/미용 엑소좀 제품은 없다는 점을 설명",
+      "source_origin": "us_local",
+      "kbeauty_context": "no",
+      "kbeauty_context_note": "본문은 미국 피부과 매체의 엑소좀 스킨케어 기사로, 한국 또는 K-뷰티와의 직접 연결은 없음"
+    },
+    {
+      "source_id": "s5",
+      "ingredient": "collagen",
+      "country": "US",
+      "url": "https://www.gcimagazine.com/brands-products/ingestibles-supplements/news/22953308/beautys-whats-on-the-inside-ingestible-beauty-takeaways-for-2026",
+      "title": "Beauty's What's On the Inside: Ingestible Beauty Takeaways for 2026",
+      "date": "2026-01-22",
+      "date_source": "search_result",
+      "source_name": "Global Cosmetic Industry",
+      "grade": 2,
+      "summary": "바이오디자인드 콜라겐 폴리펩타이드(PrimaColl)가 섭취 및 국소 적용 모두 가능한 미용 성분으로 출시되며 콜라겐 기반 안티에이징 시장을 재정의하고 있음",
+      "source_origin": "us_local",
+      "kbeauty_context": "unable_to_verify",
+      "kbeauty_context_note": "본문 읽기 실패(HTTPError)로 K-뷰티 연결 여부를 확인할 수 없음"
+    },
+    {
+      "source_id": "s6",
+      "ingredient": "collagen",
+      "country": "US",
+      "url": "https://www.gcimagazine.com/ingredients/skin-care/article/22971328/the-skin-care-toolbox-nextgen-ingredients-and-concept-products-for-longevity-barrier-health-beyond",
+      "title": "The Skin Care Toolbox: Next-Gen Ingredients and Concept Products for Longevity, Barrier Health & Beyond",
+      "date": "2026-09-09",
+      "date_source": "search_result",
+      "source_name": "Global Cosmetic Industry",
+      "grade": 2,
+      "summary": "발효 유래 펩타이드와 바이오엔지니어링 콜라겐 조각이 성숙 피부의 콜라겐 네트워크를 강화하고 탄력을 복구하는 데 사용됨",
+      "source_origin": "us_local",
+      "kbeauty_context": "unable_to_verify",
+      "kbeauty_context_note": "본문 읽기 실패(HTTPError)로 K-뷰티 연결 여부를 확인할 수 없음"
+    },
+    {
+      "source_id": "s7",
+      "ingredient": "NAD+",
+      "country": "KR",
+      "url": "https://www.elle.co.kr/article/1904833",
+      "title": "K뷰티가 주목하는 차세대 안티에이징 성분, '엔에이디(NAD)'",
+      "date": "2026-06-23",
+      "date_source": "page_body",
+      "source_name": "ELLE Korea",
+      "grade": 3,
+      "summary": "NAD가 K뷰티의 차세대 안티에이징 성분으로 주목받으며, 스킨 롱제비티와 세포 에너지 생성 관점에서 피부 탄력과 장벽을 강화한다고 소개",
+      "source_origin": null,
+      "kbeauty_context": null,
+      "kbeauty_context_note": null
+    },
+    {
+      "source_id": "s8",
+      "ingredient": "NAD+",
+      "country": "KR",
+      "url": "https://retailtalk.co.kr/Trend?bmode=view&idx=173443001",
+      "title": "2026 K-뷰티 트렌드 : Trend",
+      "date": "2026-09-02",
+      "date_source": "page_body",
+      "source_name": "Retail Talk",
+      "grade": 3,
+      "summary": "2026년 상반기 올리브영에서 NAD 관련 제품이 32%, NMN 관련 제품이 171% 증가했으며, 세포 간 신호 전달과 관련된 롱제비티 성분들이 주목받고 있음",
+      "source_origin": null,
+      "kbeauty_context": null,
+      "kbeauty_context_note": null
+    },
+    {
+      "source_id": "s9",
+      "ingredient": "collagen",
+      "country": "KR",
+      "url": "https://retailtalk.co.kr/Trend?bmode=view&idx=173443001",
+      "title": "2026 K-뷰티 트렌드 : Trend",
+      "date": "2026-09-02",
+      "date_source": "page_body",
+      "source_name": "Retail Talk",
+      "grade": 3,
+      "summary": "탄력 관리 영역에서 콜라겐과 엘라스틴이 주목받으며, 하이드롤라이즈드엘라스틴에 대한 관심이 높아지고 있음",
+      "source_origin": null,
+      "kbeauty_context": null,
+      "kbeauty_context_note": null
+    },
+    {
+      "source_id": "s10",
+      "ingredient": "NMN",
+      "country": "KR",
+      "url": "https://retailtalk.co.kr/Trend?bmode=view&idx=173443001",
+      "title": "2026 K-뷰티 트렌드 : Trend",
+      "date": "2026-09-02",
+      "date_source": "page_body",
+      "source_name": "Retail Talk",
+      "grade": 3,
+      "summary": "2026년 상반기 올리브영에서 NMN 관련 제품이 171% 증가했으며, 세포 에너지 생성에 필요한 원료로 주목받고 있음",
+      "source_origin": null,
+      "kbeauty_context": null,
+      "kbeauty_context_note": null
+    },
+    {
+      "source_id": "s11",
+      "ingredient": "NMN",
+      "country": "US",
+      "url": "https://fortune.com/article/best-nmn-supplements",
+      "title": "The 9 Best NMN Supplements of 2026: Expert Approved",
+      "date": "2026-10-16",
+      "date_source": "page_body",
+      "source_name": "Fortune",
+      "grade": 3,
+      "summary": "NMN 보충제가 안티에이징 및 장수 목적의 인기 보충제로 부상했으며, 2026년 기준 전문가 추천 제품들이 소개됨",
+      "source_origin": "us_local",
+      "kbeauty_context": "no",
+      "kbeauty_context_note": "본문은 NMN 보충제 리뷰로, 한국 또는 K-뷰티와의 직접 연결은 없음"
+    },
+    {
+      "source_id": "s12",
+      "ingredient": "peptide",
+      "country": "US",
+      "url": "https://wwd.com/pop-culture/new-fashion-releases/hailey-bieber-rhode-launch-1238536546/",
+      "title": "Hailey Bieber's Rhode Launches Two New Products",
+      "date": "2026-02-03",
+      "date_source": "page_body",
+      "source_name": "WWD",
+      "grade": 2,
+      "summary": "Rhode 브랜드의 신제품에 펩타이드가 함유된 페이셜 마스크와 립 마스크가 출시되며, 미국 스킨케어 시장에서 펩타이드 기반 안티에이징 제품이 주목받고 있음",
+      "source_origin": "us_local",
+      "kbeauty_context": "no",
+      "kbeauty_context_note": "본문은 미국 브랜드 Rhode의 제품 출시 기사로, 한국 또는 K-뷰티와의 직접 연결은 없음"
+    },
+    {
+      "source_id": "s13",
+      "ingredient": "엑소좀",
+      "country": "US",
+      "url": "https://wwd.com/beauty-industry-news/beauty-features/skin-regenerative-beauty-treatments-spring-2026-1238688257/",
+      "title": "Skin Renewal: Exploring Cutting-edge Regenerative Aesthetic Treatments",
+      "date": "2026-04-21",
+      "date_source": "page_body",
+      "source_name": "WWD",
+      "grade": 2,
+      "summary": "재생 미용 치료에서 엑소좀, 펩타이드, 성장인자 등이 포함된 시크레툼 세럼이 피부 재생과 탄력 개선에 사용되며, 미국 안티에이징 시술 트렌드로 부상하고 있음",
+      "source_origin": "us_local",
+      "kbeauty_context": "no",
+      "kbeauty_context_note": "본문은 미국 성형외과·피부과 시술 기사로, 한국 또는 K-뷰티와의 직접 연결은 없음"
+    }
+  ],
+  "ingredient_cards": [
+    {
+      "ingredient": "NAD+",
+      "us_count": 2,
+      "kr_count": 2,
+      "r25_met": true,
+      "category": "양쪽 모두 유명한 성분",
+      "insufficient_reason": null,
+      "kr_data_shortage": false,
+      "interpretation_note": "조사 자료에서 양국 모두 확인된다는 뜻이며, 소비자 인지도나 판매량을 입증하지 않는다.",
+      "kbeauty_context": "unable_to_verify",
+      "kbeauty_flag_reason": "본문 확인 불가",
+      "status_vs_past": "continuing",
+      "description": {
+        "text": "NAD+는 나이에 따라 수치가 감소하는 성분으로, 보충제 및 국소 스킨케어 제품에서 안티에이징 성분으로 주목받고 있습니다. 세포 에너지 생성, 피부 탄력·장벽, 세포 간 신호 전달 관련 롱제비티 관점에서 K뷰티 차세대 성분으로 소개되며 관심을 받고 있습니다.",
+        "source_ids": [
+          "s1",
+          "s7",
+          "s8"
+        ]
+      },
+      "source_ids": [
+        "s1",
+        "s2",
+        "s7",
+        "s8"
+      ]
+    },
+    {
+      "ingredient": "peptide",
+      "us_count": 2,
+      "kr_count": 0,
+      "r25_met": true,
+      "category": "미국에서 먼저 뜨는 성분",
+      "insufficient_reason": null,
+      "kr_data_shortage": true,
+      "interpretation_note": "조사한 자료 안에서 미국 출처는 충분하고 한국 출처는 적었다는 뜻이다. 한국 시장에서 관심이 없다거나 미국에서 먼저 유행했다고 단정하지 않는다.",
+      "kbeauty_context": null,
+      "kbeauty_flag_reason": null,
+      "status_vs_past": "continuing",
+      "description": {
+        "text": "펩타이드는 더모코스메틱 성분으로 주목받으며, 페이셜 마스크와 립 마스크 등 스킨케어 제품에 사용되고 있다.",
+        "source_ids": [
+          "s3",
+          "s12"
+        ]
+      },
+      "source_ids": [
+        "s3",
+        "s12"
+      ]
+    },
+    {
+      "ingredient": "엑소좀",
+      "us_count": 2,
+      "kr_count": 0,
+      "r25_met": true,
+      "category": "미국에서 먼저 뜨는 성분",
+      "insufficient_reason": null,
+      "kr_data_shortage": true,
+      "interpretation_note": "조사한 자료 안에서 미국 출처는 충분하고 한국 출처는 적었다는 뜻이다. 한국 시장에서 관심이 없다거나 미국에서 먼저 유행했다고 단정하지 않는다.",
+      "kbeauty_context": null,
+      "kbeauty_flag_reason": null,
+      "status_vs_past": "continuing",
+      "description": {
+        "text": "엑소좀 소포가 피부 및 모발 관련 메커니즘을 지지한다는 언급이 있으나, 미국 FDA 승인된 피부과·미용 엑소좀 제품은 없는 것으로 나타납니다. 미용 시술에서 펩타이드, 성장인자 등과 함께 포함된 세럼이 사용되는 추세입니다.",
+        "source_ids": [
+          "s4",
+          "s13"
+        ]
+      },
+      "source_ids": [
+        "s4",
+        "s13"
+      ]
+    },
+    {
+      "ingredient": "collagen",
+      "us_count": 1,
+      "kr_count": 1,
+      "r25_met": true,
+      "category": "근거 부족",
+      "insufficient_reason": "시장 비교 근거 부족",
+      "kr_data_shortage": true,
+      "interpretation_note": null,
+      "kbeauty_context": null,
+      "kbeauty_flag_reason": null,
+      "status_vs_past": "continuing",
+      "description": {
+        "text": "설명 확인 안 됨",
+        "source_ids": []
+      },
+      "source_ids": [
+        "s5",
+        "s6",
+        "s9"
+      ]
+    },
+    {
+      "ingredient": "NMN",
+      "us_count": 1,
+      "kr_count": 1,
+      "r25_met": false,
+      "category": "근거 부족",
+      "insufficient_reason": "R25 미충족",
+      "kr_data_shortage": true,
+      "interpretation_note": null,
+      "kbeauty_context": null,
+      "kbeauty_flag_reason": null,
+      "status_vs_past": "new",
+      "description": {
+        "text": "설명 확인 안 됨",
+        "source_ids": []
+      },
+      "source_ids": [
+        "s10",
+        "s11"
+      ]
+    }
+  ],
+  "content_ideas": [
+    {
+      "ingredient": "NAD+",
+      "category": "양쪽 모두 유명한 성분",
+      "direction": "같이 쓰면 좋은 조합, 제품 고르는 법 등 새로운 관점",
+      "titles": [
+        "NAD+ 단독보다 조합이 중요하다? 제품 고르는 법",
+        "올리브영 NAD 32%·NMN 171% 증가, 차이는?",
+        "미국 vs 한국 NAD+ 스킨케어, 뭘 골라야 할까"
+      ],
+      "hook": "NAD+ 하나만 바르고 계신가요? 조합과 제형, 고르는 법부터 확인하세요",
+      "audience": "탄력과 장벽에 관심 있는 20~40대, 스킨 롱제비티 성분을 찾는 소비자",
+      "kr_us_difference": "한국은 올리브영 NAD 관련 제품 32%, NMN 171% 증가로 세포 에너지·롱제비티 관점에서 주목 (s7,s8). 미국은 보충제와 국소 스킨케어에서 NAD+ 감소 보완 시도가 확산되고, NR 전구체 파우더 제품이 출시되며 시장 성장 중 (s1,s2).",
+      "why_now": "2026년 상반기 올리브영 NAD 관련 제품 32%, NMN 관련 제품 171% 증가 (s8). 미국에서도 국소 NAD+ 스킨케어 제품 출시로 시장 성장 중 (s2).",
+      "evidence_source_ids": [
+        "s1",
+        "s2",
+        "s7",
+        "s8"
+      ],
+      "idea_id": "2026-12-19T01-07-04_T3_2_NAD+",
+      "validation": {
+        "passed": true,
+        "rewrites": 0,
+        "failed_items": []
+      }
+    },
+    {
+      "ingredient": "엑소좀",
+      "category": "미국에서 먼저 뜨는 성분",
+      "direction": "곧 한국에도 올 성분 미리 알기",
+      "titles": [
+        "엑소좀, 한국 오기 전에 알아두기",
+        "미국 먼저 뜨는 성분, 엑소좀 뭐길래?",
+        "곧 한국에도 올 성분 미리 알기"
+      ],
+      "hook": "미국 안티에이징 시술에서 떠오르는 엑소좀, 한국에 오기 전에 미리 알아두자.",
+      "audience": "새 성분 트렌드를 빠르게 알고 싶은 뷰티 관심자",
+      "kr_us_difference": "미국에서는 엑소좀·펩타이드·성장인자 세럼이 안티에이징 시술 트렌드로 주목받지만, FDA 승인 엑소좀 화장품은 없음. 한국은 아직 관심 초기 단계.",
+      "why_now": "미국에서 이미 시술 트렌드로 거론되고 있고, 한국에서도 곧 소개될 가능성이 있어 미리 알아두기 좋음.",
+      "evidence_source_ids": [
+        "s4",
+        "s13"
+      ],
+      "idea_id": "2026-12-19T01-07-04_T3_2_엑소좀",
+      "validation": {
+        "passed": true,
+        "rewrites": 0,
+        "failed_items": []
+      }
+    }
+  ],
+  "rejected_ideas": [
+    {
+      "ingredient": "peptide",
+      "category": "미국에서 먼저 뜨는 성분",
+      "direction": "곧 한국에도 올 성분 미리 알기",
+      "titles": [
+        "펩타이드, 한국에도 곧 온다?",
+        "미국서 먼저 뜨는 펩타이드 성분"
+      ],
+      "hook": "미국 스킨케어에서 이미 주목받는 펩타이드, 한국에도 곧 올까요?",
+      "audience": "새로운 스킨케어 성분에 관심 있는 20~30대",
+      "kr_us_difference": "미국은 Rhode 등 브랜드에서 펩타이드 마스크 제품을 이미 선보이며 안티에이징 시장에서 주목받고 있는 반면, 한국에서는 아직 성분 소개 단계로 인식될 수 있음",
+      "why_now": "미국 스킨케어 시장에서 펩타이드 기반 제품 출시 소식이 나오며 한국 도입 시기가 가까워지고 있음",
+      "evidence_source_ids": [
+        "s3",
+        "s12"
+      ],
+      "idea_id": "2026-12-19T01-07-04_T3_2_peptide",
+      "validation": {
+        "passed": false,
+        "rewrites": 2,
+        "failed_items": [
+          "이전 아이디어와 중복 (성분·방향 같음)"
+        ]
+      }
+    }
+  ],
+  "comparison": {
+    "common": [
+      {
+        "text": "NAD+: 미국 출처 2곳, 한국 출처 2곳에서 확인",
+        "source_ids": [
+          "s1",
+          "s2",
+          "s7",
+          "s8"
+        ]
+      }
+    ],
+    "differences": [
+      {
+        "text": "peptide: 미국 출처 2곳, 한국 출처 0곳에서 확인 (한국 자료 부족) — 미국에서 먼저 뜨는 성분",
+        "source_ids": [
+          "s3",
+          "s12"
+        ]
+      },
+      {
+        "text": "엑소좀: 미국 출처 2곳, 한국 출처 0곳에서 확인 (한국 자료 부족) — 미국에서 먼저 뜨는 성분",
+        "source_ids": [
+          "s4",
+          "s13"
+        ]
+      },
+      {
+        "text": "NAD+: 한국은 올리브영 NAD 관련 제품 32%, NMN 171% 증가로 세포 에너지·롱제비티 관점에서 주목 (s7,s8). 미국은 보충제와 국소 스킨케어에서 NAD+ 감소 보완 시도가 확산되고, NR 전구체 파우더 제품이 출시되며 시장 성장 중 (s1,s2).",
+        "source_ids": [
+          "s1",
+          "s2",
+          "s7",
+          "s8"
+        ]
+      },
+      {
+        "text": "엑소좀: 미국에서는 엑소좀·펩타이드·성장인자 세럼이 안티에이징 시술 트렌드로 주목받지만, FDA 승인 엑소좀 화장품은 없음. 한국은 아직 관심 초기 단계.",
+        "source_ids": [
+          "s4",
+          "s13"
+        ]
+      }
+    ]
+  },
+  "errors": []
+}

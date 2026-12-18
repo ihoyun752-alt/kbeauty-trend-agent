@@ -336,6 +336,11 @@
 12/8 Tavily 접근 확인 후 확정했다. Glossy와 GCI는 날짜·본문을 가져오지
 못하는 경우가 많다.
 
+12/19 보완: 실행 결과 관찰 결과, 2등급 정의(화장품 업계 전문 매체)에
+맞는 매체가 목록에서 빠져 있어 추가함. R25 기준은 바꾸지 않음
+(Cosmetics Business, Premium Beauty News, Cosmetics & Toiletries,
+Personal Care Insights, BeautyMatter, THE K BEAUTY SCIENCE).
+
 -   **R39.** 출처 등급 목록과 제외 목록은 `rules/` 폴더에 파일로
     관리하고 `check_source` 도구가 검사한다.
     -   도메인은 정확히 같거나 하위 도메인(.이 앞에 붙은 경우)일 때만

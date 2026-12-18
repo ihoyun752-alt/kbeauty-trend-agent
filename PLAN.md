@@ -247,6 +247,8 @@
 - KOTRA 자료의 저장 제한(R46)은 나라 판정과 관계없이 그대로 적용한다.
 - 미국·한국 외 시장을 다룬 기사는 근거로 쓰지 않는다 (R40 제외 대상).
 - `rules/source_grades.json`에 없고 제외 대상이 아닌 언론 기사는 3등급으로 본다.
+- 12/19 보완: 실행 결과 관찰 결과, 2등급 정의(화장품 업계 전문 매체)에 맞는 매체가 목록에서 빠져 있어 추가함. R25 기준은 바꾸지 않음 (Cosmetics Business, Premium Beauty News, Cosmetics & Toiletries, Personal Care Insights, BeautyMatter, THE K BEAUTY SCIENCE).
+- 같은 매체의 영어판이라도 한국 시장을 다룬 기사는 한국 출처(KR)다 (12/19, 시스템 프롬프트에 추가).
 
 **출처 날짜 기준 (확정)**
 - 기준은 **게시일**이다. 수정일만 있는 출처는 근거로 세지 않는다.

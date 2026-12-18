@@ -64,6 +64,54 @@
       "origin": "us_local",
       "article_pattern": "/(article|news)/\\d+/",
       "note": "Tavily에서 날짜·본문 없음, 12/8 확인"
+    },
+    {
+      "name": "Cosmetics Business",
+      "domain": "cosmeticsbusiness.com",
+      "grade": 2,
+      "origin": "us_local",
+      "article_pattern": "^https?://[^/]+/[^/?#]+(?:-[^/?#]+){3,}",
+      "note": "뷰티 업계 종사자용 업계지(규제·시장·제형). 12/19 추가, 1·2차 실행 결과에서 확인"
+    },
+    {
+      "name": "Premium Beauty News",
+      "domain": "premiumbeautynews.com",
+      "grade": 2,
+      "origin": "us_local",
+      "article_pattern": "/[^/]+,\\d+/?$",
+      "note": "화장품 업계 종사자용 업계지(시장·규제·원료·포장). 12/19 추가, 1·2차 실행 결과에서 확인"
+    },
+    {
+      "name": "Cosmetics & Toiletries",
+      "domain": "cosmeticsandtoiletries.com",
+      "grade": 2,
+      "origin": "us_local",
+      "article_pattern": "/(article|news)/\\d+/",
+      "note": "화장품 제형·원료 연구개발 전문지. 12/19 추가, 1·2차 실행 결과에서 확인"
+    },
+    {
+      "name": "Personal Care Insights",
+      "domain": "personalcareinsights.com",
+      "grade": 2,
+      "origin": "us_local",
+      "article_pattern": "/news/[^/?#]+\\.html",
+      "note": "화장품·퍼스널케어 원료·제품 개발·규제 업계지. 12/19 추가, 1·2차 실행 결과에서 확인"
+    },
+    {
+      "name": "BeautyMatter",
+      "domain": "beautymatter.com",
+      "grade": 2,
+      "origin": "us_local",
+      "article_pattern": "/articles/[^/?#]+",
+      "note": "뷰티 업계 비즈니스 전문 매체. 12/19 추가, 1·2차 실행 결과에서 확인"
+    },
+    {
+      "name": "THE K BEAUTY SCIENCE",
+      "domain": "thekbs.co.kr",
+      "grade": 2,
+      "origin": "kr_publisher",
+      "article_pattern": "/news/articleView\\.html\\?idxno=\\d+",
+      "note": "화장품 연구개발 전문 월간지. 12/19 추가, 1·2차 실행 결과에서 확인"
     }
   ]
 }

@@ -12,6 +12,7 @@ import html
 import json
 import os
 import re
+import unicodedata
 from datetime import date, datetime, timedelta
 from email.utils import parsedate_to_datetime
 from pathlib import Path
@@ -302,6 +303,30 @@ def check_source(url, date, source_name, today=None):
     return {"status": STATUS_PASS, "passed": True, "reason": "규칙 통과", "grade": grade}
 
 
+# ---------- 성분 이름 비교 ----------
+
+def name_key(name):
+    """같은 성분 이름인지 비교하는 열쇠: 대소문자·공백·하이픈과 영어 복수형 s를 무시한다 (Ceramides = ceramide)."""
+    key = re.sub(r"[\s\-]+", "", unicodedata.normalize("NFKC", str(name or "")).casefold())
+    return key[:-1] if key.isascii() and len(key) > 3 and key.endswith("s") else key
+
+
+def mentions_ingredient(text, names):
+    """names 중 하나라도 text에 실제로 나오는가.
+    한글 이름은 띄어쓰기를 지우고 비교하고, 영어 이름은 다른 단어의 일부(peptide ↔ polypeptide)는 세지 않는다."""
+    text = unicodedata.normalize("NFKC", text or "").casefold()
+    for name in names:
+        key = name_key(name)
+        if not key:
+            continue
+        if not key.isascii():
+            if key in re.sub(r"[\s\-]+", "", text):
+                return True
+        elif re.search(rf"(?<![a-z0-9]){r'[\s-]*'.join(map(re.escape, key))}(?:s|es)?(?![a-z0-9])", text):
+            return True
+    return False
+
+
 # ---------- 도구 4: save_source ----------
 
 def _source_origin(country, url, title):
@@ -327,6 +352,7 @@ def save_source(
     summary,
     kbeauty_context=None,
     kbeauty_context_note=None,
+    aliases=None,
     state=None,
 ):
     """통과한 출처를 저장 가능 항목만 저장한다 (R21, R45, R46, R53).
@@ -335,12 +361,22 @@ def save_source(
     - source_origin은 코드가 판정한다. 한국 시장 출처는 K-뷰티 맥락 두 항목과 origin이 null.
     - 같은 실행에서 read_page로 읽지 않은 URL의 kbeauty_context가 yes나 no면 unable_to_verify로 바꾼다
       (yes·no는 본문 확인이 필요하다, PLAN.md 4.1). 읽은 URL 목록은 state["read_urls"].
+    - 성분 이름이나 aliases(같은 성분의 다른 이름)가 그 URL의 검색 요약이나 읽은 본문에 실제로 있어야 저장한다
+      (state["url_texts"]. 실행 중에만 쓰고 파일에는 저장하지 않는다, R45).
     state는 execute_tool이 넘기는 내부 인자이며 LLM에게 주는 도구 설명에는 넣지 않는다.
     반환: {saved, source_id, source, reason}."""
     state = state if state is not None else {}
     seen = state.get("seen_urls", {})
     if url not in seen:
         return {"saved": False, "source_id": None, "source": None, "reason": "같은 실행의 검색·읽기 결과에 없던 링크"}
+    if "url_texts" in state and not mentions_ingredient(state["url_texts"].get(url), [ingredient, *(aliases or [])]):
+        return {
+            "saved": False,
+            "source_id": None,
+            "source": None,
+            "reason": f"이 링크의 검색 요약이나 읽은 본문에 성분 이름({ingredient})이 없음. "
+            "본문을 안 읽었으면 read_page로 확인하고, 기사에 다른 이름으로 나오면 aliases에 적는다",
+        }
 
     is_us = country == "US"
     saved_list = state.setdefault("saved_sources", [])
@@ -392,6 +428,8 @@ def _past_ingredients(past_records):
     names = set()
     for run in (past_records or {}).get("runs", []):
         for card in run.get("ingredient_cards", []):
+            if card.get("us_count") == 0 and card.get("kr_count") == 0:  # 근거 출처가 0곳이던 이름은 언급된 성분으로 보지 않는다
+                continue
             names.add(card.get("ingredient"))
     return names
 
@@ -430,13 +468,23 @@ def _squeeze(text):
     return re.sub(r"\s+", "", text or "")
 
 
+def _phrases_in(text, rule_name):
+    """rules/ 목록의 표현 중 text에 있는 것. 띄어쓰기를 지우고 비교한다."""
+    squeezed = _squeeze(text)
+    return [phrase for phrase in load_rule(rule_name) if _squeeze(phrase) in squeezed]
+
+
 def check_wording(text):
     """콘텐츠 문구와 성분 설명에 금지 표현이 있는지 검사한다 (R23, R47).
     띄어쓰기를 지우고 비교한다(예: 피부 재생 = 피부재생). SNS 유행어는 목록에 없으므로 통과한다 (R48).
     반환: {passed, found}."""
-    squeezed = _squeeze(text)
-    found = [phrase for phrase in load_rule("prohibited_phrases.txt") if _squeeze(phrase) in squeezed]
+    found = _phrases_in(text, "prohibited_phrases.txt")
     return {"passed": not found, "found": found}
+
+
+def find_common_expressions(text):
+    """흔한 콘텐츠 표현(PLAN.md D4)을 찾는다. 내부 보조 함수이며 LLM 도구가 아니다."""
+    return _phrases_in(text, "common_expressions.txt")
 
 
 # ---------- 도구 설명 (LLM에게 주는 것. 내부 인자는 넣지 않는다) ----------
@@ -497,7 +545,12 @@ TOOL_SCHEMAS = [
             "parameters": {
                 "type": "object",
                 "properties": {
-                    "ingredient": {"type": "string", "description": "성분 이름"},
+                    "ingredient": {"type": "string", "description": "성분 이름. 상표명이 아니라 소비자가 아는 이름"},
+                    "aliases": {
+                        "type": "array",
+                        "items": {"type": "string"},
+                        "description": "같은 성분의 다른 이름(영어·한국어 표기, 예: 스피큘이면 spicule). 다른 성분이나 넓은 분류 이름은 적지 않는다",
+                    },
                     "country": {"type": "string", "enum": ["US", "KR"], "description": "기사가 다루는 시장"},
                     "url": {"type": "string", "description": "출처 링크 (같은 실행의 검색·읽기 결과에 있던 링크만 저장된다)"},
                     "title": {"type": "string", "description": "기사 제목"},

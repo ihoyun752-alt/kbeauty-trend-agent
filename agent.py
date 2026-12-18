@@ -1,7 +1,7 @@
 """에이전트 반복 구조 (PLAN.md 3.3, REQUIREMENTS.md 2장).
 
 - 매 반복마다 LLM이 도구 설명을 보고 다음 도구를 고른다. 검색·읽기·검사·저장의 순서와 횟수는 코드가 정하지 않는다.
-- 코드가 하는 일: 도구 실행, 한도 관리(성분 5 / 검색 20 / 도구 70), 멈춤 판단(R34), 규칙 검사,
+- 코드가 하는 일: 도구 실행, 한도 관리(성분 5 / 검색 30 / 도구 70), 멈춤 판단(R34), 규칙 검사,
   분류(classify_ingredient), 방향(pick_direction), 콘텐츠 검사(validate_content_idea).
 - 도구를 고른 이유는 LLM이 도구 인자 "reason"으로 직접 적는다. 코드는 이유를 지어내지 않는다.
 - plan_changed는 코드가 직전 관찰(제외된 출처, 한쪽 나라 자료 없음 등)을 보고 기록한다.
@@ -25,7 +25,7 @@ RESULTS_DIR = ROOT / "eval" / "results"
 
 # 잠정 한도 (PLAN.md 4.2)
 MAX_INGREDIENTS = 5
-MAX_SEARCHES = 20
+MAX_SEARCHES = 30       # 12/19 조정: 20 → 30
 MAX_TOOL_CALLS = 70     # 12/18 조정: 50 → 70
 MAX_NUDGES = 3          # LLM이 도구 없이 멈추려 할 때 다시 안내하는 최대 횟수
 MAX_REWRITES = 2        # 콘텐츠 문구 다시 쓰기 최대 횟수
@@ -74,11 +74,13 @@ SYSTEM_PROMPT = """너는 미국과 한국의 스킨케어 성분 트렌드를 �
 [행동 방식]
 - 매번 관찰(검색 결과, 읽은 본문, 검사 결과, 남은 한도)을 보고 다음에 쓸 도구를 스스로 고른다. 정해진 순서는 없다.
 - 도구를 부를 때마다 reason 인자에 "왜 지금 이 도구를 고르는지"를 직전 관찰을 근거로 한 줄로 적는다.
-- 후보 성분은 최대 5개다. 검색 결과에 실제로 나온 성분만 후보로 삼는다.
+- 후보 성분은 최대 5개다. 검색 결과에 실제로 나온 성분만 후보로 삼는다. 출처를 저장한 성분만 후보로 센다.
+- 후보 성분은 원료 회사의 상표명이 아니라 소비자가 아는 성분 이름으로 고른다(예: PDRN, 스피큘, 세라마이드).
+- 같은 성분은 실행 내내 한 이름으로 적고, 영어·한국어 표기처럼 다른 이름은 save_source의 aliases에 적는다(예: 스피큘 ↔ spicule).
 - search_news를 부를 때 target_ingredients에 이 검색으로 확인하려는 후보 성분을 적는다(처음 넓게 탐색할 때는 빈 목록).
 - 후보 성분마다 미국(영어 검색어)과 한국(한국어 검색어)을 각각 한 번 이상 검색한다.
 - 1~2등급 출처가 부족하면 search_news의 grade_1_2_only를 true로 해서 1~2등급 매체 안에서만 검색할 수 있다. 쓸지 말지는 네가 정한다.
-- 출처는 check_source를 통과한 것만 save_source로 저장한다. "날짜 확인 필요"가 나오면 read_page로 본문의 게시일을 확인할 수 있다. 제외된 출처는 버리고 다른 자료를 찾는다.
+- 출처는 check_source를 통과한 것만 save_source로 저장한다. 성분 이름(또는 aliases)이 그 기사의 검색 요약이나 read_page 본문에 실제로 나와야 저장된다. "날짜 확인 필요"가 나오면 read_page로 본문의 게시일을 확인할 수 있다. 제외된 출처는 버리고 다른 자료를 찾는다.
 - 트렌드로 인정되려면 성분마다 서로 다른 출처 2곳 이상, 그중 1곳 이상은 1~2등급이어야 한다. 부족하면 더 찾는다.
 - 할 일이 끝났다고 판단하면 도구를 부르지 말고 "조사 완료"라고만 답한다. 멈출지는 프로그램이 최종 판단한다.
 
@@ -319,6 +321,9 @@ def validate_content_idea(idea, evidence, past_ideas):
         found = tools.check_wording(text)["found"]
         if found:
             failed.append(f"금지 표현: {', '.join(found)}")
+        common = tools.find_common_expressions(text)
+        if common:
+            failed.append(f"흔한 표현: {', '.join(common)}")
         for word in EXPERIENCE_WORDS:
             if word in text:
                 failed.append(f"구매 경험 표현: {word}")
@@ -433,7 +438,7 @@ def write_content_idea(ingredient, category, direction, evidence, memos, done_to
 
 def _agent_tool_schemas():
     """tools.TOOL_SCHEMAS를 복사해 모든 도구에 reason(고른 이유)을, search_news에 target_ingredients를 더한다.
-    이 두 인자는 기록용이며 도구 함수에는 넘기지 않는다."""
+    이 두 인자는 기록용이며 도구 함수에는 넘기지 않는다. target_ingredients는 R34 검색 확인에만 쓰고 후보 자리를 차지하지 않는다."""
     schemas = copy.deepcopy(tools.TOOL_SCHEMAS)
     for schema in schemas:
         params = schema["function"]["parameters"]
@@ -456,9 +461,11 @@ def new_state(topic, memory):
         "topic": topic,
         "memory": memory,
         "seen_urls": {},
+        "url_texts": {},  # URL별 검색 요약·읽은 본문 (성분 이름 확인용, 저장하지 않음)
         "saved_sources": [],
         "checked": {},
-        "candidates": [],
+        "candidates": [],  # 출처를 저장한 성분만
+        "aliases": {},     # 후보 성분 → 같은 성분의 다른 이름
         "searched": {},
         "tool_calls": 0,
         "searches": 0,
@@ -469,17 +476,32 @@ def new_state(topic, memory):
     }
 
 
-def _register_candidate(state, ingredient):
-    ingredient = (ingredient or "").strip()
-    if not ingredient:
-        return False
-    if ingredient in state["candidates"]:
-        return True
-    if len(state["candidates"]) >= MAX_INGREDIENTS:
-        return False
-    state["candidates"].append(ingredient)
-    state["searched"].setdefault(ingredient, {"US": False, "KR": False})
-    return True
+def _clean_aliases(value):
+    items = [value] if isinstance(value, str) else (value or [])
+    return [str(a).strip() for a in items if str(a).strip()]
+
+
+def _candidate_names(state, ingredient):
+    """후보 성분과 그 다른 이름들의 비교 열쇠."""
+    return {tools.name_key(n) for n in (ingredient, *state.get("aliases", {}).get(ingredient, []))}
+
+
+def _resolve_ingredient(state, ingredient, aliases):
+    """같은 성분이 두 이름으로 나뉘지 않게, 이번 후보나 지난 기록에 이미 있으면 그 이름을 쓴다."""
+    keys = {tools.name_key(n) for n in (ingredient, *aliases)}
+    for candidate in state["candidates"]:
+        if keys & _candidate_names(state, candidate):
+            return candidate
+    for past in sorted(tools._past_ingredients(state["memory"])):
+        if tools.name_key(past) in keys:
+            return past
+    return ingredient
+
+
+def _searched_in(state, ingredient, country):
+    """이 후보를(다른 이름 포함) 그 나라에서 검색한 적이 있는가."""
+    names = _candidate_names(state, ingredient)
+    return any(done.get(country) for name, done in state["searched"].items() if tools.name_key(name) in names)
 
 
 def _trends(state):
@@ -586,27 +608,29 @@ def execute_tool(name, args, reason, state):
     return result
 
 
+def _add_url_text(state, url, text):
+    state["url_texts"][url] = f"{state['url_texts'].get(url, '')}\n{text or ''}"
+
+
 def _run_tool(name, args, targets, state, observation):
     if name == "search_news":
         state["searches"] += 1
-        rejected = [t for t in targets if not _register_candidate(state, t)]
-        for t in targets:
-            if t in state["searched"]:
-                state["searched"][t][args.get("country")] = True
+        for t in targets:  # 검색했다는 기록만 남긴다. 후보 자리는 출처를 저장할 때 차지한다
+            state["searched"].setdefault(t, {"US": False, "KR": False})[args.get("country")] = True
         results = tools.search_news(args["query"], args["country"], grade_1_2_only=bool(args.get("grade_1_2_only")))
         for item in results:
+            if item.get("url"):
+                _add_url_text(state, item["url"], item.get("snippet"))
             if item.get("url") and item["url"] not in state["seen_urls"]:
                 state["seen_urls"][item["url"]] = {"date": item.get("date"), "date_source": "search_result" if item.get("date") else None}
         observation["count"] = len(results)
-        out = {"results": results}
-        if rejected:
-            out["note"] = f"후보 성분 한도({MAX_INGREDIENTS}개) 초과로 후보에 넣지 않음: {rejected}"
-        return out
+        return {"results": results}
 
     if name == "read_page":
         page = tools.read_page(args["url"])
         if not page.get("error"):
             state["read_urls"].add(args["url"])
+            _add_url_text(state, args["url"], page.get("text"))
         if page.get("published_date"):
             state["seen_urls"][args["url"]] = {"date": page["published_date"], "date_source": "page_body"}
         elif not page.get("error"):
@@ -628,11 +652,18 @@ def _run_tool(name, args, targets, state, observation):
         if not checked or checked["status"] != tools.STATUS_PASS:
             observation.update(saved=False, reason="check_source를 통과하지 않은 출처")
             return {"saved": False, "source_id": None, "reason": "check_source를 통과하지 않은 출처는 저장하지 않음"}
-        if not _register_candidate(state, args.get("ingredient")):
+        aliases = _clean_aliases(args.get("aliases"))
+        given = (args.get("ingredient") or "").strip()
+        if not given:
+            observation.update(saved=False, reason="성분 이름 없음")
+            return {"saved": False, "source_id": None, "reason": "성분 이름이 비어 있음"}
+        ingredient = _resolve_ingredient(state, given, aliases)
+        is_new = ingredient not in state["candidates"]
+        if is_new and len(state["candidates"]) >= MAX_INGREDIENTS:
             observation.update(saved=False, reason="후보 성분 한도 초과")
             return {"saved": False, "source_id": None, "reason": f"후보 성분 한도({MAX_INGREDIENTS}개) 초과"}
         out = tools.save_source(
-            ingredient=args["ingredient"].strip(),
+            ingredient=ingredient,
             country=args["country"],
             url=url,
             title=args.get("title", ""),
@@ -642,10 +673,16 @@ def _run_tool(name, args, targets, state, observation):
             summary=args.get("summary", ""),
             kbeauty_context=args.get("kbeauty_context"),
             kbeauty_context_note=args.get("kbeauty_context_note"),
+            aliases=[given, *aliases],
             state=state,
         )
+        if out["saved"]:
+            if is_new:
+                state["candidates"].append(ingredient)
+            known = state["aliases"].setdefault(ingredient, [])
+            known += [n for n in (given, *aliases) if n != ingredient and n not in known]
         observation.update(saved=out["saved"], reason=out.get("reason"))
-        return {"saved": out["saved"], "source_id": out["source_id"], "reason": out.get("reason")}
+        return {"saved": out["saved"], "source_id": out["source_id"], "ingredient": ingredient, "reason": out.get("reason")}
 
     if name == "compare_trends":
         return {"trends": _trends(state)}
@@ -663,9 +700,8 @@ def _r34_status(state):
     trends = _trends(state)
     missing = []
     for ingredient in state["candidates"]:
-        searched = state["searched"].get(ingredient, {})
         for country in ("US", "KR"):
-            if not searched.get(country):
+            if not _searched_in(state, ingredient, country):
                 missing.append(f"{ingredient}: {country} 검색 안 함")
         if not trends.get(ingredient, {}).get("r25_met"):
             missing.append(f"{ingredient}: R25 미충족")
@@ -710,7 +746,7 @@ def _stop_reason(state):
 # ---------- 한 번 실행 ----------
 
 def _memory_brief(memory):
-    past = sorted({c["ingredient"] for run in memory["runs"] for c in run.get("ingredient_cards", [])})
+    past = sorted(tools._past_ingredients(memory))
     memos = [m["memo"] for m in memory["memos"]][:10]
     return (
         f"지난 기록의 성분: {past or '없음'}\n"

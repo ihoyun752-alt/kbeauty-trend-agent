@@ -1,4 +1,4 @@
-"""12/19 추가 동작 테스트: 후보 3개 조건(R34), 한국 출시 단정 표현(R32), 바뀐 방향 이름(R28). API를 부르지 않는다."""
+"""12/19 추가 동작 테스트: 미국 출처 2곳 이상인 후보 3개 조건(R34), 한국 출시 단정 표현(R32), 바뀐 방향 이름(R28). API를 부르지 않는다."""
 
 import json
 
@@ -12,17 +12,18 @@ NEW_DIRECTION = "미국에서 먼저 주목받는 성분 미리 보기"
 EVIDENCE = [{"source_id": "s1", "ingredient": "성분A", "country": "US", "summary": "테스트"}]
 
 
-def _state(agent, count):
-    """R34를 채운 후보 count개."""
+def _state(agent, count, us_sources=2):
+    """R25와 나라별 검색을 채운 후보 count개. 미국 출처는 성분마다 us_sources곳."""
     state = agent.new_state("테스트 주제", EMPTY_MEMORY)
     for n in range(count):
         name = f"성분{n}"
         state["candidates"].append(name)
         state["searched"][name] = {"US": True, "KR": True}
-        for country, grade, host in (("US", 2, "a.example.com"), ("KR", 3, "b.example.kr")):
+        us = [("US", 2, "a.example-one.com"), ("US", 3, "c.example-two.com")][:us_sources]
+        for country, grade, host in (*us, ("KR", 3, "b.example.kr")):
             state["saved_sources"].append({
                 "ingredient": name, "country": country, "grade": grade, "date": "2026-10-01",
-                "url": f"https://{host}/{n}", "title": f"{country} {n}"})
+                "url": f"https://{host}/{n}", "title": f"{host} {n}"})
     return state
 
 
@@ -33,6 +34,15 @@ def test_r34_checked_only_with_three_candidates(count, stops):
     assert agent._r34_status(state)[0] is True
     assert agent.should_stop(state) is stops
     assert agent._stop_reason(state) == ("r34_met" if stops else "llm_stopped")
+
+
+def test_three_candidates_with_one_us_source_do_not_stop():
+    """4차 T3: 세 후보가 R25를 채워도 미국 출처가 1곳씩이면 멈추지 않는다."""
+    agent = import_app("agent")
+    state = _state(agent, 3, us_sources=1)
+    assert agent._r34_status(state)[0] is True
+    assert agent.should_stop(state) is False
+    assert "미국 출처" in agent._research_complete(state)[1]
 
 
 def test_limits_stop_even_with_few_candidates():

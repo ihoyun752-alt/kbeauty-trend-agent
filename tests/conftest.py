@@ -20,6 +20,7 @@ import pytest
 ROOT = Path(__file__).resolve().parent.parent
 FIXTURES = ROOT / "tests" / "fixtures"
 RESULTS_DIR = ROOT / "eval" / "results"
+FINAL_BATCH = "final"  # 12/19 요구사항 변경: 최종 평가는 최종 코드로 실행한 묶음만 대상 (PLAN.md 1장)
 RULES = ROOT / "rules"
 MEMORY = ROOT / "memory"
 
@@ -87,11 +88,12 @@ def _result_files():
 
 @pytest.fixture
 def results():
-    """eval/results/의 실행 결과 목록. 없으면 '미실행'으로 건너뛴다."""
-    files = _result_files()
-    if not files:
-        pytest.skip("미실행: eval/results/에 실행 결과 파일이 없음")
-    return [json.loads(f.read_text(encoding="utf-8")) for f in files]
+    """eval/results/의 final 묶음 실행 결과 목록. 없으면 '미실행'으로 건너뛴다."""
+    loaded = [json.loads(f.read_text(encoding="utf-8")) for f in _result_files()]
+    final = [r for r in loaded if r.get("batch") == FINAL_BATCH]
+    if not final:
+        pytest.skip("미실행: eval/results/에 final 묶음 실행 결과가 없음")
+    return final
 
 
 @pytest.fixture

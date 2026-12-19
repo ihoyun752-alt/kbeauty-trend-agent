@@ -25,7 +25,7 @@ RESULTS_DIR = ROOT / "eval" / "results"
 
 # 잠정 한도 (PLAN.md 4.2)
 MAX_INGREDIENTS = 5
-MIN_CANDIDATES = 3      # 저장된 후보가 이만큼 있어야 R34 멈춤 조건을 확인한다 (12/19 추가)
+MIN_CANDIDATES = 3      # 미국 출처 2곳 이상인 저장된 후보가 이만큼 있어야 R34 멈춤 조건을 확인한다 (12/19)
 MAX_SEARCHES = 30       # 12/19 조정: 20 → 30
 MAX_TOOL_CALLS = 70     # 12/18 조정: 50 → 70
 MAX_NUDGES = 3          # LLM이 도구 없이 멈추려 할 때 다시 안내하는 최대 횟수
@@ -80,7 +80,7 @@ SYSTEM_PROMPT = """너는 미국과 한국의 스킨케어 성분 트렌드를 �
 [행동 방식]
 - 매번 관찰(검색 결과, 읽은 본문, 검사 결과, 남은 한도)을 보고 다음에 쓸 도구를 스스로 고른다. 정해진 순서는 없다.
 - 도구를 부를 때마다 reason 인자에 "왜 지금 이 도구를 고르는지"를 직전 관찰을 근거로 한 줄로 적는다.
-- 후보 성분은 최대 5개다. 검색 결과에 실제로 나온 성분만 후보로 삼는다. 출처를 저장한 성분만 후보로 세며, 저장된 후보가 3개 이상이어야 조사를 마칠 수 있다.
+- 후보 성분은 최대 5개다. 검색 결과에 실제로 나온 성분만 후보로 삼는다. 출처를 저장한 성분만 후보로 세며, 미국 출처가 서로 다른 2곳 이상인 후보가 3개 이상이어야 조사를 마칠 수 있다.
 - 후보 성분은 원료 회사의 상표명이 아니라 소비자가 아는 성분 이름으로 고른다(예: PDRN, 스피큘, 세라마이드).
 - 같은 성분은 실행 내내 한 이름으로 적고, 영어·한국어 표기처럼 다른 이름은 save_source의 aliases에 적는다(예: 스피큘 ↔ spicule).
 - search_news를 부를 때 target_ingredients에 이 검색으로 확인하려는 후보 성분을 적는다(처음 넓게 탐색할 때는 빈 목록).
@@ -721,16 +721,21 @@ def _r34_status(state):
 
 
 def _research_complete(state):
-    """저장된 후보가 MIN_CANDIDATES개 이상일 때만 R34를 확인한다. 반환: (충족 여부, 부족한 점)."""
-    count = len(state["candidates"])
-    if count < MIN_CANDIDATES:
-        return False, f"출처를 저장한 후보 성분이 {count}개 ({MIN_CANDIDATES}개 이상 필요)"
+    """미국 출처 2곳 이상인 저장된 후보가 MIN_CANDIDATES개 이상일 때만 R34를 확인한다. 반환: (충족 여부, 부족한 점).
+    미국 출처가 2곳보다 적으면 분류가 '근거 부족'이 되기 때문이다 (PLAN.md 4.1 순서 2)."""
+    need = THRESHOLDS["many"]
+    trends = _trends(state)
+    us_counts = {name: trends.get(name, {}).get("us_count", 0) for name in state["candidates"]}
+    ready = sum(count >= need for count in us_counts.values())
+    if ready < MIN_CANDIDATES:
+        detail = ", ".join(f"{name} {count}곳" for name, count in us_counts.items()) or "저장된 후보 없음"
+        return False, f"미국 출처 {need}곳 이상인 후보가 {ready}개 ({MIN_CANDIDATES}개 이상 필요. 현재 미국 출처: {detail})"
     return _r34_status(state)
 
 
 def should_stop(state):
     """멈추는 조건 (R34): 후보 성분마다 미국·한국 각 1번 이상 검색 + 각 성분 R25 충족, 또는 한도 도달.
-    R34 조건은 저장된 후보 성분이 MIN_CANDIDATES개 이상일 때만 확인한다 (한도 도달은 후보 수와 관계없이 멈춤).
+    R34 조건은 미국 출처 2곳 이상인 저장된 후보가 MIN_CANDIDATES개 이상일 때만 확인한다 (한도 도달은 후보 수와 관계없이 멈춤).
     검색 바로 다음에는 멈추지 않는다(grace_rounds > 0). 마지막 검색 결과를 검사·저장할 기회를 한 번 준다.
     도구 호출 한도(MAX_TOOL_CALLS)에 닿으면 더 할 수 있는 일이 없으므로 바로 멈춘다."""
     if state["tool_calls"] >= MAX_TOOL_CALLS:
@@ -892,8 +897,8 @@ def _comparison(cards, ideas, sources):
     return {"common": common, "differences": differences}
 
 
-def run_agent(topic, run_number=1, memory_dir=MEMORY_DIR, results_dir=RESULTS_DIR, save=True):
-    """한 번 실행 흐름 전체 (REQUIREMENTS.md 2.7). 결과는 PLAN.md 3.8 형식."""
+def run_agent(topic, run_number=1, memory_dir=MEMORY_DIR, results_dir=RESULTS_DIR, save=True, batch=None):
+    """한 번 실행 흐름 전체 (REQUIREMENTS.md 2.7). 결과는 PLAN.md 3.8 형식. batch는 실행 묶음 이름(예: final)."""
     started = datetime.now()
     clock = time.monotonic()
     memory = load_memory(memory_dir)
@@ -936,6 +941,7 @@ def run_agent(topic, run_number=1, memory_dir=MEMORY_DIR, results_dir=RESULTS_DI
         "topic_id": TOPIC_IDS.get(topic, "custom"),
         "topic": topic,
         "run_number": run_number,
+        "batch": batch,
         "started_at": started.isoformat(timespec="seconds"),
         "finished_at": datetime.now().isoformat(timespec="seconds"),
         "models": {"main": model_api.MAIN_MODEL, "used": sorted(used_models)},

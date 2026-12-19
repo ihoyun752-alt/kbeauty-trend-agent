@@ -52,6 +52,11 @@ businesswire.com
 globenewswire.com
 newswire.co.kr
 
+# 12/19 4차 실행에서 확인: 쇼핑몰·업체 블로그
+lepandabeaute.com
+netmeds.com
+selfnamed.com
+
 # 기업 뉴스룸
 oliveyoung.com
 
@@ -63,3 +68,4 @@ oliveyoung.com
 /shopping/
 /dp/
 /newsroom/
+/press-releases/

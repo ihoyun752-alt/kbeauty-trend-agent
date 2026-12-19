@@ -2,7 +2,10 @@
 
 실행:
   python eval/run_eval.py run --repeats 1        # 주제 5개 실행 (실제 API 사용)
-  python eval/run_eval.py summary                # 저장된 결과로 AC1~5 정리 (API 사용 안 함)
+  python eval/run_eval.py run --batch final      # 실행 묶음 이름을 붙여 실행
+  python eval/run_eval.py summary --batch final  # 그 묶음만으로 AC1~5 정리 (API 사용 안 함)
+
+최종 평가는 최종 코드로 실행한 "final" 묶음만 대상으로 한다 (PLAN.md 1장).
 """
 
 import argparse
@@ -32,14 +35,14 @@ AC4_SAMPLE, AC4_PASS = 20, 18
 
 # ---------- 실행 ----------
 
-def _next_run_number(topic):
-    """같은 주제의 저장된 결과 다음 번호."""
+def _next_run_number(topic, batch=None):
+    """같은 묶음에서 같은 주제의 저장된 결과 다음 번호."""
     topic_id = agent.TOPIC_IDS.get(topic, "custom")
-    numbers = [r["run_number"] for r in _load_results(RESULTS_DIR) if r["topic_id"] == topic_id]
+    numbers = [r["run_number"] for r in _load_results(RESULTS_DIR) if r["topic_id"] == topic_id and r.get("batch") == batch]
     return max(numbers, default=0) + 1
 
 
-def run_topics(topics, repeats=2):
+def run_topics(topics, repeats=2, batch=None):
     """주제마다 repeats번 실행하고 결과 파일 경로 목록을 돌려준다.
     기록장(memory/)을 함께 쓰므로 차례로 실행한다. 한 실행이 실패해도 다음 주제로 넘어간다."""
     paths = []
@@ -48,7 +51,7 @@ def run_topics(topics, repeats=2):
             label = agent.TOPIC_IDS.get(topic, "custom")
             print(f"[{datetime.now():%H:%M:%S}] {label} 시작: {topic}", flush=True)
             try:
-                result = agent.run_agent(topic, run_number=_next_run_number(topic), results_dir=RESULTS_DIR)
+                result = agent.run_agent(topic, run_number=_next_run_number(topic, batch), results_dir=RESULTS_DIR, batch=batch)
             except Exception:
                 print(f"[{datetime.now():%H:%M:%S}] {label} 실행 실패", flush=True)
                 traceback.print_exc()
@@ -65,8 +68,10 @@ def run_topics(topics, repeats=2):
 
 # ---------- 인수 기준 정리 ----------
 
-def _load_results(results_dir):
-    return [json.loads(p.read_text(encoding="utf-8")) for p in sorted(Path(results_dir).glob("*.json"))]
+def _load_results(results_dir, batch=None):
+    """저장된 결과를 읽는다. batch를 주면 그 묶음 이름의 결과만 돌려준다."""
+    results = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(Path(results_dir).glob("*.json"))]
+    return results if batch is None else [r for r in results if r.get("batch") == batch]
 
 
 def _fixture(name):
@@ -198,12 +203,14 @@ def _summarize_ac5(results):
     return {"status": FAILED if problems else PASSED, "checked": checked, "problem_count": len(problems), "problems": problems}
 
 
-def summarize_acceptance(results_dir=RESULTS_DIR):
+def summarize_acceptance(results_dir=RESULTS_DIR, batch=None):
     """AC1~5의 상태(통과/실패/미실행, AC4는 표본 부족 포함)와 숫자를 돌려준다.
-    결과 파일이 없는 기준은 통과가 아니라 '미실행'이다."""
-    results = _load_results(results_dir)
+    결과 파일이 없는 기준은 통과가 아니라 '미실행'이다.
+    batch를 주면 그 실행 묶음의 결과만 채점한다 (최종 평가는 "final")."""
+    results = _load_results(results_dir, batch)
     missing = {"status": NOT_RUN, "reason": "실행 결과 파일 없음"}
     return {
+        "batch": batch,
         "result_files": len(results),
         "AC1": _summarize_ac1(),
         "AC2": _summarize_ac2(results) if results else missing,
@@ -218,15 +225,17 @@ def main(argv=None):
     commands = parser.add_subparsers(dest="command", required=True)
     run = commands.add_parser("run", help="테스트 주제 5개 실행 (실제 API 사용)")
     run.add_argument("--repeats", type=int, default=2)
-    commands.add_parser("summary", help="저장된 결과로 AC1~5 정리")
+    run.add_argument("--batch", help="실행 묶음 이름 (예: final)")
+    summary = commands.add_parser("summary", help="저장된 결과로 AC1~5 정리")
+    summary.add_argument("--batch", help="이 묶음의 결과만 채점 (예: final). 없으면 저장된 결과 전체")
     options = parser.parse_args(argv)
     if options.command == "run":
-        paths = run_topics(TOPICS, options.repeats)
+        paths = run_topics(TOPICS, options.repeats, options.batch)
         print(f"결과 파일 {len(paths)}/{len(TOPICS) * options.repeats}개")
         for path in paths:
             print(path)
         return 0 if len(paths) == len(TOPICS) * options.repeats else 1
-    print(json.dumps(summarize_acceptance(), ensure_ascii=False, indent=2))
+    print(json.dumps(summarize_acceptance(batch=options.batch), ensure_ascii=False, indent=2))
     return 0
 
 

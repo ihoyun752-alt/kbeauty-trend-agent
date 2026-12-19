@@ -26,6 +26,7 @@ SAMPLE_SIZE = 30     # 사람이 확인하는 문장 수
 PASS_COUNT = 27      # ① AC1 통과 기준(확정), ② AI 단독 사용 기준(잠정)
 MAX_RETRIES = 2      # 채점 1회당 재시도 횟수 (초기 설정값)
 RETRY_WAIT_SEC = 2
+URL_SEPARATOR = " | "  # human_labels.csv의 source_url 칸에서 여러 출처를 나누는 표시
 
 # 판단 기준은 PLAN.md 4.4 "판단 기준 (사람·AI 공통, 확정)"을 그대로 옮긴 것이다.
 JUDGE_PROMPT = """너는 문장이 출처로 뒷받침되는지 확인하는 채점자다. 주어진 출처 내용만 보고 판단한다.
@@ -38,13 +39,33 @@ JUDGE_PROMPT = """너는 문장이 출처로 뒷받침되는지 확인하는 채
 답은 "있음" 또는 "없음"만 쓴다. 이유나 다른 말은 쓰지 않는다."""
 
 
+def split_source_urls(source_url):
+    """human_labels.csv의 source_url 칸을 출처 URL 목록으로 나눈다."""
+    return [url.strip() for url in source_url.split(URL_SEPARATOR) if url.strip()]
+
+
+def _source_block(source_text):
+    """출처 본문 하나(문자열) 또는 여러 개(목록)를 채점 입력으로 만든다.
+    여러 출처를 합친 문장은 연결된 출처를 모두 준다 (PLAN.md 4.4, 12/19 결정).
+    하나라도 본문이 없으면 일부 출처만으로 채점하지 않도록 오류를 낸다."""
+    if isinstance(source_text, str):
+        return f"[출처 내용]\n{source_text}"
+    texts = list(source_text)
+    if not texts or not all((text or "").strip() for text in texts):
+        raise ValueError("본문이 없는 출처가 있어 채점할 수 없음")
+    if len(texts) == 1:
+        return f"[출처 내용]\n{texts[0]}"
+    blocks = [f"[출처 내용 {number}/{len(texts)}]\n{text}" for number, text in enumerate(texts, 1)]
+    return "아래 출처를 모두 합쳐서 판단한다.\n\n" + "\n\n".join(blocks)
+
+
 def judge_sentence(sentence, source_text):
-    """문장 하나를 한 번 채점한다.
+    """문장 하나를 한 번 채점한다. source_text는 출처 본문 하나 또는 연결된 모든 출처 본문의 목록이다.
     반환: {status: "성공"|"채점 실패", judgment: "있음"|"없음"|None, errors: 실패한 시도 목록}.
     '있음'/'없음' 외의 응답은 무효이며, 오류와 함께 MAX_RETRIES번까지만 재시도한다."""
     messages = [
         {"role": "system", "content": JUDGE_PROMPT},
-        {"role": "user", "content": f"[검증 대상 문장]\n{sentence}\n\n[출처 내용]\n{source_text}"},
+        {"role": "user", "content": f"[검증 대상 문장]\n{sentence}\n\n{_source_block(source_text)}"},
     ]
     errors = []
     for attempt in range(MAX_RETRIES + 1):

@@ -17,6 +17,7 @@ if str(ROOT) not in sys.path:
 import model_api
 
 YES, NO = "있음", "없음"
+UNVERIFIABLE = "확인불가"  # 사람만 쓰는 표시. 교체한 문장이라 세지 않는다 (PLAN.md 4.4, 12/19 결정)
 VALID_JUDGMENTS = (YES, NO)
 OK = "성공"
 FAILED = "채점 실패"
@@ -86,7 +87,12 @@ def judge_sentence(sentence, source_text):
 def judge_repeated(sentence, source_text, n=3):
     """같은 문장을 n번 채점한다. 유효 응답이 n개 모두 있을 때만 다수결 임시 판정을 낸다.
     반환: {results, valid_count, provisional, disagreement, errors}."""
-    runs = [judge_sentence(sentence, source_text) for _ in range(n)]
+    return combine_runs([judge_sentence(sentence, source_text) for _ in range(n)])
+
+
+def combine_runs(runs):
+    """같은 문장을 채점한 judge_sentence 결과 목록을 judge_repeated 반환 형식으로 합친다."""
+    n = len(runs)
     valid = [r["judgment"] for r in runs if r["status"] == OK]
     provisional = None
     if n > 0 and len(valid) == n:

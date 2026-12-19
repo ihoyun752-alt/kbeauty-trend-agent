@@ -78,16 +78,25 @@ def _fixture(name):
     return json.loads((FIXTURES / name).read_text(encoding="utf-8"))
 
 
+def load_human_labels(path):
+    """사람 확인 파일을 읽기만 한다. 반환: (판단한 줄, 확인불가 줄 수).
+    빈 줄과 "확인불가"(교체한 문장)는 판단한 줄에 넣지 않는다 (PLAN.md 4.4, 12/19 판단 시작 전 결정).
+    number는 안내 파일의 문장 번호와 같은 CSV 줄 순서다."""
+    with Path(path).open(encoding="utf-8-sig", newline="") as f:
+        rows = list(csv.DictReader(line for line in f if not line.startswith("#")))
+    rows = [{**r, "number": n, "judgment": (r.get("judgment") or "").strip()} for n, r in enumerate(rows, 1)]
+    judged = [r for r in rows if r["judgment"] not in ("", judge.UNVERIFIABLE)]
+    return judged, sum(r["judgment"] == judge.UNVERIFIABLE for r in rows)
+
+
 def _summarize_ac1():
     if not HUMAN_LABELS.exists():
         return {"status": NOT_RUN, "reason": "eval/human_labels.csv 없음"}
-    with HUMAN_LABELS.open(encoding="utf-8-sig", newline="") as f:
-        rows = list(csv.DictReader(line for line in f if not line.startswith("#")))
-    judged = [r for r in rows if (r.get("judgment") or "").strip()]
+    judged, unverifiable = load_human_labels(HUMAN_LABELS)
     if len(judged) < judge.SAMPLE_SIZE:
-        return {"status": NOT_RUN, "reason": f"사람 확인 {len(judged)}/{judge.SAMPLE_SIZE}개"}
+        return {"status": NOT_RUN, "reason": f"사람 확인 {len(judged)}/{judge.SAMPLE_SIZE}개", "unverifiable": unverifiable}
     score = judge.score_ac1(judged)
-    return {"status": PASSED if score["passed"] else FAILED, **score}
+    return {"status": PASSED if score["passed"] else FAILED, **score, "unverifiable": unverifiable}
 
 
 def _summarize_ac2(results):

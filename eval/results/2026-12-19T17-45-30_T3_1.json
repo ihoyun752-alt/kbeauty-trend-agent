@@ -1,0 +1,1000 @@
+{
+  "schema_version": 1,
+  "run_id": "2026-12-19T17-45-30_T3_1",
+  "topic_id": "T3",
+  "topic": "안티에이징 및 피부 탄력 성분 트렌드",
+  "run_number": 1,
+  "batch": "final",
+  "started_at": "2026-12-19T17:45:30",
+  "finished_at": "2026-12-19T17:58:53",
+  "models": {
+    "main": "nvidia/nemotron-3.5-super-vl:free",
+    "used": [
+      "nvidia/nemotron-3.5-super-vl:free"
+    ]
+  },
+  "limits": {
+    "max_ingredients": 5,
+    "max_searches": 30,
+    "max_tool_calls": 70
+  },
+  "measurements": {
+    "tool_calls": 61,
+    "searches": 24,
+    "duration_sec": 802.4,
+    "insufficient_count": 0,
+    "stop_reason": "r34_met",
+    "wording_false_positive_count": null
+  },
+  "trace": [
+    {
+      "seq": 1,
+      "time": "2026-12-19T17:45:43",
+      "tool": "search_news",
+      "reason": "광범위하게 미국 안티에이징·탄력 성분 트렌드를 탐색해 후보 성분을 찾기 위해",
+      "args_summary": "query=anti-aging skincare ingredient trends 2025 2026 elasticity, country=US",
+      "result_summary": "검색 결과 1건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 2,
+      "time": "2026-12-19T17:45:48",
+      "tool": "search_news",
+      "reason": "광범위하게 한국 안티에이징·탄력 성분 트렌드를 탐색해 후보 성분을 찾기 위해",
+      "args_summary": "query=안티에이징 피부 탄력 성분 트렌드 2025 2026 화장품, country=KR",
+      "result_summary": "검색 결과 2건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 3,
+      "time": "2026-12-19T17:46:19",
+      "tool": "search_news",
+      "reason": "미국 안티에이징·탄력 성분 트렌드 후보를 더 폭넓게 찾기 위해",
+      "args_summary": "query=skincare ingredient trends 2026 anti-aging elasticity dermatologist, country=US",
+      "result_summary": "검색 결과 5건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 4,
+      "time": "2026-12-19T17:46:23",
+      "tool": "search_news",
+      "reason": "PDRN이 미국에서 K-뷰티 성분으로 트렌드인지 확인하기 위해",
+      "args_summary": "query=PDRN skincare trend USA 2025 2026, country=US, target_ingredients=[\"PDRN\"]",
+      "result_summary": "검색 결과 3건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 5,
+      "time": "2026-12-19T17:46:29",
+      "tool": "search_news",
+      "reason": "한국에서 스피큘이 안티에이징·탄력 성분으로 트렌드인지 확인하기 위해",
+      "args_summary": "query=스피큘 화장품 트렌드 2025 2026 안티에이징, country=KR, target_ingredients=[\"스피큘\"]",
+      "result_summary": "검색 결과 5건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 6,
+      "time": "2026-12-19T17:46:33",
+      "tool": "search_news",
+      "reason": "한국에서 엑소좀이 안티에이징 성분으로 트렌드인지 확인하기 위해",
+      "args_summary": "query=엑소좀 화장품 트렌드 2025 2026 안티에이징, country=KR, target_ingredients=[\"엑소좀\"]",
+      "result_summary": "검색 결과 2건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 7,
+      "time": "2026-12-19T17:46:56",
+      "tool": "search_news",
+      "reason": "PDRN이 한국에서 안티에이징 성분으로 트렌드인지 확인하기 위해",
+      "args_summary": "query=PDRN 화장품 트렌드 2025 2026 안티에이징, country=KR, target_ingredients=[\"PDRN\"]",
+      "result_summary": "검색 결과 1건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 8,
+      "time": "2026-12-19T17:47:02",
+      "tool": "search_news",
+      "reason": "엑소좀이 미국에서 안티에이징 성분으로 트렌드인지 확인하기 위해",
+      "args_summary": "query=exosomes skincare trend USA 2025 2026 anti-aging, country=US, target_ingredients=[\"엑소좀\"]",
+      "result_summary": "검색 결과 1건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 9,
+      "time": "2026-12-19T17:47:08",
+      "tool": "search_news",
+      "reason": "스피큘이 미국에서 안티에이징 성분으로 트렌드인지 확인하기 위해",
+      "args_summary": "query=spicule skincare trend USA 2025 2026 anti-aging, country=US, target_ingredients=[\"스피큘\"]",
+      "result_summary": "검색 결과 2건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 10,
+      "time": "2026-12-19T17:47:13",
+      "tool": "search_news",
+      "reason": "펩타이드가 미국에서 안티에이징·탄력 성분으로 트렌드인지 확인하기 위해",
+      "args_summary": "query=peptide skincare trend USA 2025 2026 anti-aging elasticity, country=US, target_ingredients=[\"펩타이드\"]",
+      "result_summary": "검색 결과 5건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 11,
+      "time": "2026-12-19T17:47:18",
+      "tool": "search_news",
+      "reason": "펩타이드가 한국에서 안티에이징·탄력 성분으로 트렌드인지 확인하기 위해",
+      "args_summary": "query=펩타이드 화장품 트렌드 2025 2026 안티에이징 탄력, country=KR, target_ingredients=[\"펩타이드\"]",
+      "result_summary": "검색 결과 5건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 12,
+      "time": "2026-12-19T17:47:42",
+      "tool": "check_source",
+      "reason": "미국 PDRN 트렌드 출처 검증 (Google 2026 트렌딩 검색어 기사)",
+      "args_summary": "url=https://cosmeticsbusiness.com/google-2026-trending-beauty-search-terms-sleepmaxx, date=2026-12-09, source_name=Cosmetics Business",
+      "result_summary": "통과 (등급 2, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 13,
+      "time": "2026-12-19T17:47:42",
+      "tool": "check_source",
+      "reason": "미국 엑소좀 트렌드 출처 검증 (한국과 연결 명시된 기사)",
+      "args_summary": "url=https://www.nbcnews.com/select/shopping/exosomes-skin-care-rcna206299, date=2026-09-10, source_name=NBC News",
+      "result_summary": "제외 (등급 None, 쇼핑 주소 패턴 /shopping/ (항상 제외))",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 14,
+      "time": "2026-12-19T17:47:42",
+      "tool": "check_source",
+      "reason": "미국 펩타이드 트렌드 출처 검증 (2026년 펩타이드 부활 기사)",
+      "args_summary": "url=https://cosmeticsbusiness.com/peptides-have-become-beautys-buzzy-ingredient-once, date=2026-05-18, source_name=Cosmetics Business",
+      "result_summary": "통과 (등급 2, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 15,
+      "time": "2026-12-19T17:47:42",
+      "tool": "check_source",
+      "reason": "미국 구리 펩타이드 트렌드 출처 검증 (안티에이징·탄력 효능 언급)",
+      "args_summary": "url=https://www.npr.org/2026/09/07/nx-s1-5955552/copper-peptides-skin-aging-health-s, date=2026-09-07, source_name=NPR",
+      "result_summary": "통과 (등급 3, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 16,
+      "time": "2026-12-19T17:47:59",
+      "tool": "read_page",
+      "reason": "PDRN 기사 본문에서 K-뷰티 연결 여부와 세부 내용을 확인하기 위해",
+      "args_summary": "url=https://cosmeticsbusiness.com/google-2026-trending-beauty-search-terms-sleepmaxx",
+      "result_summary": "본문 2048자, 잘림 False, 게시일 None",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 17,
+      "time": "2026-12-19T17:48:01",
+      "tool": "read_page",
+      "reason": "펩타이드 기사 본문에서 K-뷰티 연결 여부와 세부 내용을 확인하기 위해",
+      "args_summary": "url=https://cosmeticsbusiness.com/peptides-have-become-beautys-buzzy-ingredient-once",
+      "result_summary": "본문 1667자, 잘림 False, 게시일 None",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 18,
+      "time": "2026-12-19T17:48:03",
+      "tool": "read_page",
+      "reason": "구리 펩타이드 기사 본문에서 K-뷰티 연결 여부와 세부 내용을 확인하기 위해",
+      "args_summary": "url=https://www.npr.org/2026/09/07/nx-s1-5955552/copper-peptides-skin-aging-health-s",
+      "result_summary": "본문 4000자, 잘림 True, 게시일 2026-09-07",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 19,
+      "time": "2026-12-19T17:48:03",
+      "tool": "check_source",
+      "reason": "한국 PDRN 트렌드 출처 검증 (2026 K-뷰티 트렌드 기사)",
+      "args_summary": "url=https://retailtalk.co.kr/Trend?bmode=view&idx=173443001, date=2026-09-01, source_name=Retail Talk",
+      "result_summary": "통과 (등급 3, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 20,
+      "time": "2026-12-19T17:48:03",
+      "tool": "check_source",
+      "reason": "한국 펩타이드 트렌드 출처 검증 (블루 펩타이드 탄력 기사)",
+      "args_summary": "url=https://www.sisajournal-e.com/news/articleView.html?idxno=423873, date=2026-09-22, source_name=시사저널e",
+      "result_summary": "통과 (등급 3, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 21,
+      "time": "2026-12-19T17:48:23",
+      "tool": "read_page",
+      "reason": "한국 PDRN 트렌드 본문에서 세부 내용과 출처 신뢰성을 확인하기 위해",
+      "args_summary": "url=https://retailtalk.co.kr/Trend?bmode=view&idx=173443001",
+      "result_summary": "본문 4000자, 잘림 True, 게시일 2026-09-02",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 22,
+      "time": "2026-12-19T17:48:25",
+      "tool": "read_page",
+      "reason": "한국 펩타이드 트렌드 본문에서 세부 내용과 출처 신뢰성을 확인하기 위해",
+      "args_summary": "url=https://www.sisajournal-e.com/news/articleView.html?idxno=423873",
+      "result_summary": "본문 4000자, 잘림 True, 게시일 2026-09-22",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 23,
+      "time": "2026-12-19T17:48:30",
+      "tool": "search_news",
+      "reason": "미국에서 PDRN이 K-뷰티 성분으로 트렌드인지 추가 출처를 찾기 위해",
+      "args_summary": "query=PDRN K-beauty US skincare trend 2026 amazon, country=US, target_ingredients=[\"PDRN\"]",
+      "result_summary": "검색 결과 4건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 24,
+      "time": "2026-12-19T17:48:35",
+      "tool": "search_news",
+      "reason": "미국 엑소좀 안티에이징 트렌드 추가 출처를 찾기 위해 (NBC 제외된 후)",
+      "args_summary": "query=exosomes skincare anti-aging trend 2026 USA dermatologist, country=US, target_ingredients=[\"엑소좀\"]",
+      "result_summary": "검색 결과 4건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 25,
+      "time": "2026-12-19T17:48:41",
+      "tool": "search_news",
+      "reason": "한국 엑소좀 안티에이징 트렌드 추가 출처를 찾기 위해",
+      "args_summary": "query=엑소좀 화장품 안티에이징 트렌드 2026 미국 K뷰티, country=KR, target_ingredients=[\"엑소좀\"]",
+      "result_summary": "검색 결과 3건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 26,
+      "time": "2026-12-19T17:49:24",
+      "tool": "save_source",
+      "reason": "미국 PDRN 트렌드 출처 저장, K-뷰티 연결 yes",
+      "args_summary": "ingredient=PDRN, aliases=[\"폴리데옥시리보뉴클레오타이드\", \"polydeoxyribonucleotide\"], country=US, url=https://cosmeticsbusiness.com/google-2026-trending-beauty-search-terms-sleepmaxx, title=Google's 2026 trending beauty search terms: sleepmaxxing, PDRN and copper peptid, date=2026-12-09, source_name=Cosmetics Business, grade=2, kbeauty_context=yes",
+      "result_summary": "저장 s1",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 27,
+      "time": "2026-12-19T17:49:24",
+      "tool": "save_source",
+      "reason": "미국 펩타이드 트렌드 출처 저장, K-뷰티 연결 no",
+      "args_summary": "ingredient=펩타이드, aliases=[\"peptide\", \"펩타이드\"], country=US, url=https://cosmeticsbusiness.com/peptides-have-become-beautys-buzzy-ingredient-once, title=Peptides have become beauty's buzzy ingredient once again. Here's why…, date=2026-05-18, source_name=Cosmetics Business, grade=2, kbeauty_context=no",
+      "result_summary": "저장 s2",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 28,
+      "time": "2026-12-19T17:49:24",
+      "tool": "save_source",
+      "reason": "미국 구리 펩타이드 트렌드 출처 저장, K-뷰티 연결 no",
+      "args_summary": "ingredient=펩타이드, aliases=[\"peptide\", \"펩타이드\", \"구리트라이펩타이드-1\", \"GHK-Cu\"], country=US, url=https://www.npr.org/2026/09/07/nx-s1-5955552/copper-peptides-skin-aging-health-s, title=The copper peptide trend has gone from creams to injections — ahead of the scien, date=2026-09-07, source_name=NPR, grade=3, kbeauty_context=no",
+      "result_summary": "저장 s3",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 29,
+      "time": "2026-12-19T17:49:24",
+      "tool": "save_source",
+      "reason": "한국 PDRN 트렌드 출처 저장",
+      "args_summary": "ingredient=PDRN, aliases=[\"폴리데옥시리보뉴클레오타이드\", \"polydeoxyribonucleotide\"], country=KR, url=https://retailtalk.co.kr/Trend?bmode=view&idx=173443001, title=2026 K-뷰티 트렌드 : Trend, date=2026-09-01, source_name=Retail Talk, grade=3, kbeauty_context=null",
+      "result_summary": "저장 s4",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 30,
+      "time": "2026-12-19T17:49:24",
+      "tool": "save_source",
+      "reason": "한국 펩타이드 트렌드 출처 저장",
+      "args_summary": "ingredient=펩타이드, aliases=[\"peptide\", \"펩타이드\", \"구리트라이펩타이드-1\", \"GHK-Cu\", \"블루펩타이드\"], country=KR, url=https://www.sisajournal-e.com/news/articleView.html?idxno=423873, title=PDRN 다음은 블루펩타이드·아젤라익산···K뷰티, '성분 경쟁' 본격화, date=2026-09-22, source_name=시사저널e, grade=3, kbeauty_context=null",
+      "result_summary": "저장 s5",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 31,
+      "time": "2026-12-19T17:49:43",
+      "tool": "check_source",
+      "reason": "미국 엑소좀 트렌드 출처 검증 (피부과 전문 매체)",
+      "args_summary": "url=https://www.dermatologytimes.com/view/social-media-mythbusters-exosomes-in-skin-, date=2026-08-22, source_name=Dermatology Times",
+      "result_summary": "통과 (등급 3, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 32,
+      "time": "2026-12-19T17:49:48",
+      "tool": "search_news",
+      "reason": "한국 엑소좀 안티에이징 트렌드 전용 출처를 찾기 위해",
+      "args_summary": "query=엑소좀 화장품 안티에이징 2026 트렌드 국내, country=KR, target_ingredients=[\"엑소좀\"]",
+      "result_summary": "검색 결과 1건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 33,
+      "time": "2026-12-19T17:49:53",
+      "tool": "search_news",
+      "reason": "미국 엑소좀 안티에이징 트렌드 추가 출처를 더 찾기 위해",
+      "args_summary": "query=exosomes skin care anti-aging trend 2026 USA brand launch, country=US, target_ingredients=[\"엑소좀\"]",
+      "result_summary": "검색 결과 2건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 34,
+      "time": "2026-12-19T17:50:04",
+      "tool": "read_page",
+      "reason": "엑소좀 미국 출처 본문에서 K-뷰티 연결 여부와 세부 내용을 확인하기 위해",
+      "args_summary": "url=https://www.dermatologytimes.com/view/social-media-mythbusters-exosomes-in-skin-",
+      "result_summary": "본문 1946자, 잘림 False, 게시일 2026-08-22",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 35,
+      "time": "2026-12-19T17:50:06",
+      "tool": "read_page",
+      "reason": "미국 엑소좀·PDRN·펩타이드 안티에이징 트렌드 본문에서 K-뷰티 연결 여부와 세부 내용을 확인하기 위해",
+      "args_summary": "url=https://www.newbeauty.com/view/longevity-skin-care-brands-nb100-2026",
+      "result_summary": "본문 4000자, 잘림 True, 게시일 2026-12-10",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 36,
+      "time": "2026-12-19T17:50:08",
+      "tool": "read_page",
+      "reason": "미국 Cosmetics Business K-뷰티 트렌드 리포트 본문에서 PDRN·엑소좀·펩타이드 연결 여부와 세부 내용을 확인하기 위해",
+      "args_summary": "url=https://cosmeticsbusiness.com/cosmetics-business-reveals-the-top-5-k-beauty-1",
+      "result_summary": "본문 4000자, 잘림 True, 게시일 None",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 37,
+      "time": "2026-12-19T17:50:27",
+      "tool": "check_source",
+      "reason": "미국 엑소좀·PDRN·펩타이드 트렌드 출처 검증 (NewBeauty NB100 2026)",
+      "args_summary": "url=https://www.newbeauty.com/view/longevity-skin-care-brands-nb100-2026, date=2026-12-10, source_name=NewBeauty",
+      "result_summary": "통과 (등급 3, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 38,
+      "time": "2026-12-19T17:50:27",
+      "tool": "check_source",
+      "reason": "미국 K-뷰티 트렌드 리포트 출처 검증 (PDRN·엑소좀·펩타이드 K-뷰티 연결)",
+      "args_summary": "url=https://cosmeticsbusiness.com/cosmetics-business-reveals-the-top-5-k-beauty-1, date=2026-08-04, source_name=Cosmetics Business",
+      "result_summary": "통과 (등급 2, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 39,
+      "time": "2026-12-19T17:50:32",
+      "tool": "search_news",
+      "reason": "한국 엑소좀 안티에이징 트렌드 추가 출처를 찾기 위해",
+      "args_summary": "query=엑소좀 앰플 세럼 안티에이징 2026 한국 화장품 브랜드, country=KR, target_ingredients=[\"엑소좀\"]",
+      "result_summary": "검색 결과 2건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 40,
+      "time": "2026-12-19T17:50:47",
+      "tool": "search_news",
+      "reason": "한국 엑소좀 안티에이징 트렌드 추가 출처를 찾기 위해",
+      "args_summary": "query=엑소좀 화장품 안티에이징 2026 트렌드 국내 뷰티, country=KR, target_ingredients=[\"엑소좀\"]",
+      "result_summary": "검색 결과 3건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 41,
+      "time": "2026-12-19T17:50:52",
+      "tool": "search_news",
+      "reason": "미국 엑소좀 안티에이징 트렌드 추가 출처를 찾기 위해",
+      "args_summary": "query=exosomes skincare anti-aging 2026 USA trend report beauty, country=US, target_ingredients=[\"엑소좀\"]",
+      "result_summary": "검색 결과 2건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 42,
+      "time": "2026-12-19T17:50:57",
+      "tool": "search_news",
+      "reason": "한국 엑소좀 피부 재생·탄력 트렌드 추가 출처를 찾기 위해",
+      "args_summary": "query=엑소좀 피부 재생 탄력 안티에이징 2026 화장품, country=KR, target_ingredients=[\"엑소좀\"]",
+      "result_summary": "검색 결과 4건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 43,
+      "time": "2026-12-19T17:51:06",
+      "tool": "check_source",
+      "reason": "한국 엑소좀 트렌드 출처 검증 (뷰티 성분 15가지 기사)",
+      "args_summary": "url=https://www.wkorea.com/2026/02/08/%EB%98%91%EB%98%91%ED%95%B4-%EC%86%8C%EB%B9%84, date=2026-02-08, source_name=W Korea",
+      "result_summary": "통과 (등급 3, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 44,
+      "time": "2026-12-19T17:51:06",
+      "tool": "check_source",
+      "reason": "미국 엑소좀 트렌드 출처 검증 (스킨케어 혁신 보고서)",
+      "args_summary": "url=https://www.mintel.com/insights/beauty-and-personal-care/next-era-skincare-innov, date=2026-06-25, source_name=Mintel",
+      "result_summary": "통과 (등급 3, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 45,
+      "time": "2026-12-19T17:51:16",
+      "tool": "compare_trends",
+      "reason": "현재 저장된 출처 현황과 트렌드 인정 기준 충족 여부를 확인하기 위해",
+      "args_summary": "",
+      "result_summary": "PDRN: 미국 1·한국 1·R25 충족, 펩타이드: 미국 2·한국 1·R25 충족",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 46,
+      "time": "2026-12-19T17:51:33",
+      "tool": "save_source",
+      "reason": "미국 PDRN 트렌드 2번째 출처 저장, K-뷰티 연결 yes",
+      "args_summary": "ingredient=PDRN, aliases=[\"폴리데옥시리보뉴클레오타이드\", \"polydeoxyribonucleotide\"], country=US, url=https://www.newbeauty.com/view/longevity-skin-care-brands-nb100-2026, title=From Exosomes to NAD+, These 18 Skin-Care Brands Are Rewriting Anti-Aging, date=2026-12-10, source_name=NewBeauty, grade=3, kbeauty_context=yes",
+      "result_summary": "저장 s6",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 47,
+      "time": "2026-12-19T17:51:38",
+      "tool": "search_news",
+      "reason": "펩타이드 한국 트렌드 추가 출처를 찾기 위해",
+      "args_summary": "query=펩타이드 화장품 안티에이징 2026 국내 트렌드 탄력, country=KR, target_ingredients=[\"펩타이드\"]",
+      "result_summary": "검색 결과 4건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 48,
+      "time": "2026-12-19T17:51:43",
+      "tool": "search_news",
+      "reason": "미국 엑소좀 1~2등급 출처를 찾기 위해",
+      "args_summary": "query=exosomes skincare anti-aging 2026 USA dermatologist Allure Vogue, country=US, target_ingredients=[\"엑소좀\"]",
+      "result_summary": "검색 결과 4건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 49,
+      "time": "2026-12-19T17:52:12",
+      "tool": "search_news",
+      "reason": "미국 엑소좀 1~2등급 출처를 찾기 위해 등급 필터 적용 검색",
+      "args_summary": "query=exosomes skincare anti-aging 2026 USA, country=US, grade_1_2_only=true, target_ingredients=[\"엑소좀\"]",
+      "result_summary": "검색 결과 5건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 50,
+      "time": "2026-12-19T17:52:12",
+      "tool": "check_source",
+      "reason": "펩타이드 한국 트렌드 추가 출처 검증 (마리끌레르 코리아 성분 기사)",
+      "args_summary": "url=https://www.marieclairekorea.com/beauty/2026/11/actives, date=2026-11-02, source_name=Marie Claire Korea",
+      "result_summary": "통과 (등급 3, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 51,
+      "time": "2026-12-19T17:52:22",
+      "tool": "check_source",
+      "reason": "미국 엑소좀 1~2등급 출처 검증 (프리미엄 뷰티 뉴스 장수 과학 기사)",
+      "args_summary": "url=https://www.premiumbeautynews.com/en/the-optimization-era-how-skincare,28628, date=2026-12-01, source_name=Premium Beauty News",
+      "result_summary": "통과 (등급 2, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 52,
+      "time": "2026-12-19T17:52:22",
+      "tool": "save_source",
+      "reason": "한국 펩타이드 트렌드 2번째 출처 저장",
+      "args_summary": "ingredient=펩타이드, aliases=[\"peptide\", \"펩타이드\", \"구리 펩타이드\", \"GHK-Cu\", \"블루펩타이드\"], country=KR, url=https://www.marieclairekorea.com/beauty/2026/11/actives, title=2026년 주목할만한 성분에 대하여 – 마리끌레르 코리아 | MarieclaireKorea, date=2026-11-02, source_name=Marie Claire Korea, grade=3, kbeauty_context=none",
+      "result_summary": "저장 s7",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 53,
+      "time": "2026-12-19T17:52:26",
+      "tool": "search_news",
+      "reason": "미국 엑소좀 추가 출처를 더 찾기 위해",
+      "args_summary": "query=exosomes skincare anti-aging 2026 USA, country=US, target_ingredients=[\"엑소좀\"]",
+      "result_summary": "검색 결과 1건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 54,
+      "time": "2026-12-19T17:52:32",
+      "tool": "check_source",
+      "reason": "미국 엑소좀 1~2등급 출처 검증 (STAT 뉴스 엑소좀 치료 시장 기사)",
+      "args_summary": "url=https://www.statnews.com/2026/12/03/exosome-treatments-boom-unapproved-therapy-m, date=2026-12-03, source_name=STAT News",
+      "result_summary": "통과 (등급 3, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 55,
+      "time": "2026-12-19T17:53:34",
+      "tool": "read_page",
+      "reason": "프리미엄 뷰티 뉴스 본문에서 엑소좀 K-뷰티 연결 여부와 세부 내용을 확인하기 위해",
+      "args_summary": "url=https://www.premiumbeautynews.com/en/the-optimization-era-how-skincare,28628",
+      "result_summary": "읽기 실패 (ReadTimeout)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 56,
+      "time": "2026-12-19T17:53:35",
+      "tool": "read_page",
+      "reason": "STAT 뉴스 본문에서 엑소좀 안티에이징 트렌드 세부 내용을 확인하기 위해",
+      "args_summary": "url=https://www.statnews.com/2026/12/03/exosome-treatments-boom-unapproved-therapy-m",
+      "result_summary": "본문 1328자, 잘림 False, 게시일 2026-12-03",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 57,
+      "time": "2026-12-19T17:54:03",
+      "tool": "save_source",
+      "reason": "미국 엑소좀 트렌드 출처 저장, K-뷰티 연결 unable_to_verify",
+      "args_summary": "ingredient=엑소좀, aliases=[\"exosome\", \"엑소좀\"], country=US, url=https://www.dermatologytimes.com/view/social-media-mythbusters-exosomes-in-skin-, title=Social Media Mythbusters: Exosomes in Skin Care, date=2026-08-22, source_name=Dermatology Times, grade=3, kbeauty_context=unable_to_verify",
+      "result_summary": "저장 s8",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 58,
+      "time": "2026-12-19T17:54:03",
+      "tool": "save_source",
+      "reason": "미국 엑소좀 트렌드 1~2등급 출처 저장, K-뷰티 연결 unable_to_verify",
+      "args_summary": "ingredient=엑소좀, aliases=[\"exosome\", \"엑소좀\"], country=US, url=https://www.premiumbeautynews.com/en/the-optimization-era-how-skincare,28628, title=The Optimization Era: How skincare is moving beyond traditional beauty, date=2026-12-01, source_name=Premium Beauty News, grade=2, kbeauty_context=unable_to_verify",
+      "result_summary": "저장 안 함 (이 링크의 검색 요약이나 읽은 본문에 성분 이름(엑소좀)이 없음. 본문을 안 읽었으면 read_page로 확인하고, 기사에 다른 이름으로 나오면 aliases에 적는다)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 59,
+      "time": "2026-12-19T17:54:03",
+      "tool": "save_source",
+      "reason": "미국 엑소좀 트렌드 출처 저장, K-뷰티 연결 unable_to_verify",
+      "args_summary": "ingredient=엑소좀, aliases=[\"exosome\", \"엑소좀\"], country=US, url=https://www.statnews.com/2026/12/03/exosome-treatments-boom-unapproved-therapy-m, title=Exosome skin care business is fashionable, growing, and unproven | STAT, date=2026-12-03, source_name=STAT News, grade=3, kbeauty_context=unable_to_verify",
+      "result_summary": "저장 s9",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 60,
+      "time": "2026-12-19T17:54:03",
+      "tool": "save_source",
+      "reason": "한국 엑소좀 트렌드 출처 저장",
+      "args_summary": "ingredient=엑소좀, aliases=[\"exosome\", \"엑소좀\"], country=KR, url=https://www.wkorea.com/2026/02/08/%EB%98%91%EB%98%91%ED%95%B4-%EC%86%8C%EB%B9%84, title=똑똑한 소비를 위해 필수로 알아야 할 뷰티 성분 15 | 더블유 코리아 (W Korea), date=2026-02-08, source_name=W Korea, grade=3, kbeauty_context=none",
+      "result_summary": "저장 안 함 (같은 실행의 검색·읽기 결과에 없던 링크)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 61,
+      "time": "2026-12-19T17:54:19",
+      "tool": "save_source",
+      "reason": "미국 엑소좀 트렌드 2번째 출처 저장, K-뷰티 연결 yes",
+      "args_summary": "ingredient=엑소좀, aliases=[\"exosome\", \"엑소좀\"], country=US, url=https://cosmeticsbusiness.com/cosmetics-business-reveals-the-top-5-k-beauty-1, title=Cosmetics Business reveals the top 5 K-beauty trends of 2026 in new report, date=2026-08-04, source_name=Cosmetics Business, grade=2, kbeauty_context=yes",
+      "result_summary": "저장 s10",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "s1",
+      "ingredient": "PDRN",
+      "country": "US",
+      "url": "https://cosmeticsbusiness.com/google-2026-trending-beauty-search-terms-sleepmaxxing-pdrn",
+      "title": "Google's 2026 trending beauty search terms: sleepmaxxing, PDRN and copper peptides",
+      "date": "2026-12-09",
+      "date_source": "search_result",
+      "source_name": "Cosmetics Business",
+      "grade": 2,
+      "summary": "구글 2026년 검색 데이터 기준 PDRN이 매트릭실, 구리 펩타이드와 함께 스킨케어 세럼 부문 트렌딩 검색어로 부상했으며, PDRN은 연어 등에서 추출되는 재생 성분으로 인기",
+      "source_origin": "us_local",
+      "kbeauty_context": "yes",
+      "kbeauty_context_note": "본문에 PDRN 베스트셀러가 아누아, 메디큐브, 코스알엑스, 동국제약 등 한국 브랜드가 아마존 미국 상위 10개를 장악했다고 나와 K-뷰티와 직접 연결됨"
+    },
+    {
+      "source_id": "s2",
+      "ingredient": "펩타이드",
+      "country": "US",
+      "url": "https://cosmeticsbusiness.com/peptides-have-become-beautys-buzzy-ingredient-once-again",
+      "title": "Peptides have become beauty's buzzy ingredient once again. Here's why…",
+      "date": "2026-05-18",
+      "date_source": "search_result",
+      "source_name": "Cosmetics Business",
+      "grade": 2,
+      "summary": "2026년 펩타이드가 롱제비티 사이언스 붐과 함께 미용 업계에서 다시 주목받는 성분으로, 콜라겐 생성·장벽 재건·항염 효과가 부각되며 로드, 샬롯 틸버리, 로레알 파리 등 신제품 출시",
+      "source_origin": "us_local",
+      "kbeauty_context": "no",
+      "kbeauty_context_note": "본문을 충분히 읽었으나 펩타이드를 한국 또는 K-뷰티와 직접 연결하는 내용은 없음"
+    },
+    {
+      "source_id": "s3",
+      "ingredient": "펩타이드",
+      "country": "US",
+      "url": "https://www.npr.org/2026/09/07/nx-s1-5955552/copper-peptides-skin-aging-health-safe",
+      "title": "The copper peptide trend has gone from creams to injections — ahead of the science",
+      "date": "2026-09-07",
+      "date_source": "page_body",
+      "source_name": "NPR",
+      "grade": 3,
+      "summary": "구리 펩타이드(GHK-Cu)가 탄력 있고 주름 없는 피부, 콜라겐 생성, 피부 두께와 탄력 개선 효과로 소셜 미디어에서 유행하며 안티에이징 성분으로 주목받고 있음",
+      "source_origin": "us_local",
+      "kbeauty_context": "no",
+      "kbeauty_context_note": "본문을 충분히 읽었으나 구리 펩타이드를 한국 또는 K-뷰티와 직접 연결하는 내용은 없음"
+    },
+    {
+      "source_id": "s4",
+      "ingredient": "PDRN",
+      "country": "KR",
+      "url": "https://retailtalk.co.kr/Trend?bmode=view&idx=173443001",
+      "title": "2026 K-뷰티 트렌드 : Trend",
+      "date": "2026-09-02",
+      "date_source": "page_body",
+      "source_name": "Retail Talk",
+      "grade": 3,
+      "summary": "2026년 상반기 올리브영 PDRN 제품 수는 전년 대비 115% 증가, 아마존 미국에서는 296% 급증하며 아마존 상위 10개 PDRN 제품을 한국 브랜드가 장악함",
+      "source_origin": null,
+      "kbeauty_context": null,
+      "kbeauty_context_note": null
+    },
+    {
+      "source_id": "s5",
+      "ingredient": "펩타이드",
+      "country": "KR",
+      "url": "https://www.sisajournal-e.com/news/articleView.html?idxno=423873",
+      "title": "PDRN 다음은 블루펩타이드·아젤라익산···K뷰티, '성분 경쟁' 본격화",
+      "date": "2026-09-22",
+      "date_source": "page_body",
+      "source_name": "시사저널e",
+      "grade": 3,
+      "summary": "톤28이 구리트라이펩타이드-1(GHK-Cu, 블루펩타이드)를 사용한 안티에이징 라인을 출시해 탄성 복원력·볼륨·탄력 등 5개 지표에서 평균 45.7% 개선 효과를 주장하며 K뷰티 성분 경쟁이 본격화",
+      "source_origin": null,
+      "kbeauty_context": null,
+      "kbeauty_context_note": null
+    },
+    {
+      "source_id": "s6",
+      "ingredient": "PDRN",
+      "country": "US",
+      "url": "https://www.newbeauty.com/view/longevity-skin-care-brands-nb100-2026",
+      "title": "From Exosomes to NAD+, These 18 Skin-Care Brands Are Rewriting Anti-Aging",
+      "date": "2026-12-10",
+      "date_source": "page_body",
+      "source_name": "NewBeauty",
+      "grade": 3,
+      "summary": "2026년 NB100 수상 브랜드에서 엑소좀, NAD+, PDRN, 상처치유 펩타이드가 바이오테크 안티에이징 성분으로 랩에서 욕실 선반으로 이동 중이며, 한국 브랜드 Dr.Reju-All이 99% 순도 연어 PDRN 크림을 출시",
+      "source_origin": "us_local",
+      "kbeauty_context": "yes",
+      "kbeauty_context_note": "본문에 Dr.Reju-All이 Korean pharmacy skin-care brand이며 99-percent-purity salmon PDRN 크림을 출시했다고 나와 K-뷰티와 직접 연결됨"
+    },
+    {
+      "source_id": "s7",
+      "ingredient": "펩타이드",
+      "country": "KR",
+      "url": "https://www.marieclairekorea.com/beauty/2026/11/actives",
+      "title": "2026년 주목할만한 성분에 대하여 – 마리끌레르 코리아 | MarieclaireKorea",
+      "date": "2026-11-02",
+      "date_source": "search_result",
+      "source_name": "Marie Claire Korea",
+      "grade": 3,
+      "summary": "구리 펩타이드(GHK-Cu)가 피부 노화를 주름·턴오버 문제에서 장기적 피부 건강 관리 개념으로 확장하는 사례로, 펩타이드 스킨케어가 성분 함유 여부를 넘어 효과적이고 안정적인 구현이 중요해지고 있음",
+      "source_origin": null,
+      "kbeauty_context": null,
+      "kbeauty_context_note": null
+    },
+    {
+      "source_id": "s8",
+      "ingredient": "엑소좀",
+      "country": "US",
+      "url": "https://www.dermatologytimes.com/view/social-media-mythbusters-exosomes-in-skin-care",
+      "title": "Social Media Mythbusters: Exosomes in Skin Care",
+      "date": "2026-08-22",
+      "date_source": "page_body",
+      "source_name": "Dermatology Times",
+      "grade": 3,
+      "summary": "엑소좀 소포체가 단백질·지질·핵산 등을 전달해 피부와 모발 재생 기전을 지지할 수 있으나, 미국에는 FDA 승인된 피부과·미용 엑소좀 제품이 zero이며 SNS 속 재생 효과 주장은 검증이 필요함",
+      "source_origin": "us_local",
+      "kbeauty_context": "unable_to_verify",
+      "kbeauty_context_note": "본문 읽기가 잘려서 엑소좀 관련 부분이 충분히 확인되지 않아 K-뷰티 연결 여부를 판단할 수 없음"
+    },
+    {
+      "source_id": "s9",
+      "ingredient": "엑소좀",
+      "country": "US",
+      "url": "https://www.statnews.com/2026/12/03/exosome-treatments-boom-unapproved-therapy-market-growth",
+      "title": "Exosome skin care business is fashionable, growing, and unproven | STAT",
+      "date": "2026-12-03",
+      "date_source": "page_body",
+      "source_name": "STAT News",
+      "grade": 3,
+      "summary": "줄기세포가 분비하는 엑소좀이 피부 탄력·모발 재생 등 노화 개선을 주장하는 시술·제품으로 유행 중이나 FDA 승인을 받은 제품은 없음",
+      "source_origin": "us_local",
+      "kbeauty_context": "unable_to_verify",
+      "kbeauty_context_note": "본문 읽기가 잘려서 엑소좀 관련 부분이 충분히 확인되지 않아 K-뷰티 연결 여부를 판단할 수 없음"
+    },
+    {
+      "source_id": "s10",
+      "ingredient": "엑소좀",
+      "country": "US",
+      "url": "https://cosmeticsbusiness.com/cosmetics-business-reveals-the-top-5-k-beauty-1",
+      "title": "Cosmetics Business reveals the top 5 K-beauty trends of 2026 in new report",
+      "date": "2026-08-04",
+      "date_source": "search_result",
+      "source_name": "Cosmetics Business",
+      "grade": 2,
+      "summary": "2026년 K-뷰티 트렌드 리포트에서 PDRN, 엑소좀, 펩타이드 등 고기능 성분이 K-뷰티의 임상적 혁신을 소비자 제품으로 연결하며 글로벌 시장에서 주목받고 있음",
+      "source_origin": "us_local",
+      "kbeauty_context": "yes",
+      "kbeauty_context_note": "본문에 PDRN, 엑소좀, 펩타이드가 K-뷰티 브랜드의 혁신 성분으로 언급되며, K-뷰티가 클리닉 주도 혁신을 소비자 제품으로 연결하는 트렌드라고 나와 K-뷰티와 직접 연결됨"
+    }
+  ],
+  "ingredient_cards": [
+    {
+      "ingredient": "PDRN",
+      "us_count": 2,
+      "kr_count": 1,
+      "r25_met": true,
+      "category": "미국에서 먼저 뜨는 성분",
+      "insufficient_reason": null,
+      "kr_data_shortage": true,
+      "interpretation_note": "조사한 자료 안에서 미국 출처는 충분하고 한국 출처는 적었다는 뜻이다. 한국 시장에서 관심이 없다거나 미국에서 먼저 유행했다고 단정하지 않는다.",
+      "kbeauty_context": null,
+      "kbeauty_flag_reason": null,
+      "status_vs_past": "continuing",
+      "description": {
+        "text": "연어 등에서 추출되는 PDRN은 스킨케어 세럼 부문에서 트렌딩 검색어로 주목받으며, 올리브영과 아마존에서 관련 제품 수가 크게 증가하고 한국 브랜드가 상위 제품을 차지하고 있습니다.",
+        "source_ids": [
+          "s1",
+          "s4",
+          "s6"
+        ]
+      },
+      "source_ids": [
+        "s1",
+        "s4",
+        "s6"
+      ]
+    },
+    {
+      "ingredient": "펩타이드",
+      "us_count": 2,
+      "kr_count": 2,
+      "r25_met": true,
+      "category": "양쪽 모두 유명한 성분",
+      "insufficient_reason": null,
+      "kr_data_shortage": false,
+      "interpretation_note": "조사 자료에서 양국 모두 확인된다는 뜻이며, 소비자 인지도나 판매량을 입증하지 않는다.",
+      "kbeauty_context": "no",
+      "kbeauty_flag_reason": null,
+      "status_vs_past": "continuing",
+      "description": {
+        "text": "펩타이드는 롱제비티 사이언스 트렌드와 함께 미용 업계에서 다시 주목받는 성분으로, 구리 펩타이드(GHK-Cu) 등을 포함한 다양한 제품이 출시되고 있습니다. 성분 함유 여부뿐 아니라 효과적이고 안정적인 구현이 중요하게 논의되고 있습니다.",
+        "source_ids": [
+          "s2",
+          "s3",
+          "s5",
+          "s7"
+        ]
+      },
+      "source_ids": [
+        "s2",
+        "s3",
+        "s5",
+        "s7"
+      ]
+    },
+    {
+      "ingredient": "엑소좀",
+      "us_count": 3,
+      "kr_count": 0,
+      "r25_met": true,
+      "category": "미국에서 먼저 뜨는 성분",
+      "insufficient_reason": null,
+      "kr_data_shortage": true,
+      "interpretation_note": "조사한 자료 안에서 미국 출처는 충분하고 한국 출처는 적었다는 뜻이다. 한국 시장에서 관심이 없다거나 미국에서 먼저 유행했다고 단정하지 않는다.",
+      "kbeauty_context": null,
+      "kbeauty_flag_reason": null,
+      "status_vs_past": "continuing",
+      "description": {
+        "text": "엑소좀은 단백질·지질·핵산 등을 전달하는 세포 외 소포체로, 피부와 모발 관련 기전을 지지할 수 있다는 가능성이 제기되나 미국에는 FDA 승인된 피부과·미용 제품이 없어 관련 주장은 검증이 필요합니다. K-뷰티 트렌드 리포트에서 PDRN, 펩타이드 등과 함께 고기능 성분으로 주목받고 있습니다.",
+        "source_ids": [
+          "s8",
+          "s9",
+          "s10"
+        ]
+      },
+      "source_ids": [
+        "s8",
+        "s9",
+        "s10"
+      ]
+    }
+  ],
+  "content_ideas": [
+    {
+      "ingredient": "펩타이드",
+      "category": "양쪽 모두 유명한 성분",
+      "direction": "같이 쓰면 좋은 조합, 제품 고르는 법 등 새로운 관점",
+      "titles": [
+        "펩타이드 제품, 성분만 보지 말고 이렇게 고르세요",
+        "구리 펩타이드, 왜 지금 K뷰티·글로벌에서 함께 주목받을까",
+        "펩타이드 조합과 고르는 법, 새롭게 보기"
+      ],
+      "hook": "펩타이드, 그냥 유명한 성분이라고 다 같은 건 아니에요",
+      "audience": "스킨케어 성분에 관심 있는 20~40대, 안티에이징 입문자, 제품 성분표를 꼼꼼히 확인하는 소비자",
+      "kr_us_difference": "미국은 롱제비티 사이언스 붐과 소셜 미디어 유행 속에 로드, 샬롯 틸버리, 로레알 파리 등 신제품 출시가 강조되고, 한국은 톤28의 구리트라이펩타이드-1 라인 출시와 탄성 복원력·볼륨·탄력 등 5개 지표 평균 45.7% 개선 주장, 피부 노화를 장기적 피부 건강 관리로 확장하는 관점이 부각됩니다",
+      "why_now": "2026년 펩타이드가 롱제비티 사이언스와 함께 다시 주목받고, 구리 펩타이드(GHK-Cu)가 글로벌과 K뷰티에서 함께 부각되며 성분 함유 여부보다 효과적이고 안정적인 구현이 중요해졌기 때문입니다",
+      "evidence_source_ids": [
+        "s2",
+        "s3",
+        "s5",
+        "s7"
+      ],
+      "idea_id": "2026-12-19T17-45-30_T3_1_펩타이드",
+      "validation": {
+        "passed": true,
+        "rewrites": 0,
+        "failed_items": []
+      }
+    }
+  ],
+  "rejected_ideas": [
+    {
+      "ingredient": "PDRN",
+      "category": "미국에서 먼저 뜨는 성분",
+      "direction": "미국에서 먼저 주목받는 성분 미리 보기",
+      "titles": [
+        "미국에서 먼저 주목받은 PDRN, 한국에선?",
+        "올리브영·아마존 동시 상승 PDRN, 차이는?",
+        "미국 뷰티 어워드도 선택한 PDRN 성분"
+      ],
+      "hook": "미국에서 먼저 주목받은 성분 PDRN, 지금 알아두세요",
+      "audience": "스킨케어 성분과 K뷰티 트렌드에 관심 있는 분들",
+      "kr_us_difference": "한국은 올리브영 PDRN 제품 수가 전년 대비 115% 증가했고, 미국은 아마존에서 296% 급증하며 상위 10개 제품을 한국 브랜드가 장악함",
+      "why_now": "2026년 구글 검색 데이터와 미국 NB100 어워드에서 PDRN이 트렌딩 및 바이오테크 안티에이징 성분으로 부상함",
+      "evidence_source_ids": [
+        "s1",
+        "s4",
+        "s6"
+      ],
+      "idea_id": "2026-12-19T17-45-30_T3_1_PDRN",
+      "validation": {
+        "passed": false,
+        "rewrites": 2,
+        "failed_items": [
+          "이전 아이디어와 중복 (성분·방향 같음)"
+        ]
+      }
+    },
+    {
+      "ingredient": "엑소좀",
+      "category": "미국에서 먼저 뜨는 성분",
+      "direction": "미국에서 먼저 주목받는 성분 미리 보기",
+      "titles": [
+        "미국 먼저 뜨는 성분 엑소좀, 성분표 보면?",
+        "엑소좀 제품, 미국에선 승인 zero라고?",
+        "K뷰티 트렌드 리포트 속 엑소좀, 왜 지금일까?"
+      ],
+      "hook": "미국에서 먼저 주목받는 성분, 엑소좀의 실체는?",
+      "audience": "성분표를 꼼꼼히 보는 20~30대 뷰티 관심자",
+      "kr_us_difference": "미국: 시술·제품으로 유행 중이나 FDA 승인 피부과·미용 엑소좀 제품 zero, SNS 재생 관련 주장은 검증 필요 / 한국: 출시 여부나 시기는 출처에서 확인 불가, K뷰티 트렌드 리포트에서 고기능 성분으로 글로벌 주목",
+      "why_now": "2026 K뷰티 트렌드 리포트가 엑소좀을 고기능 성분으로 소개했고, 미국 매체도 관심을 보이며 승인 제품이 없는 상황이 주목받고 있기 때문",
+      "evidence_source_ids": [
+        "s8",
+        "s9",
+        "s10"
+      ],
+      "idea_id": "2026-12-19T17-45-30_T3_1_엑소좀",
+      "validation": {
+        "passed": false,
+        "rewrites": 2,
+        "failed_items": [
+          "이전 아이디어와 중복 (성분·방향 같음)"
+        ]
+      }
+    }
+  ],
+  "comparison": {
+    "common": [
+      {
+        "text": "펩타이드: 미국 출처 2곳, 한국 출처 2곳에서 확인",
+        "source_ids": [
+          "s2",
+          "s3",
+          "s5",
+          "s7"
+        ]
+      }
+    ],
+    "differences": [
+      {
+        "text": "PDRN: 미국 출처 2곳, 한국 출처 1곳에서 확인 (한국 자료 부족) — 미국에서 먼저 뜨는 성분",
+        "source_ids": [
+          "s1",
+          "s4",
+          "s6"
+        ]
+      },
+      {
+        "text": "엑소좀: 미국 출처 3곳, 한국 출처 0곳에서 확인 (한국 자료 부족) — 미국에서 먼저 뜨는 성분",
+        "source_ids": [
+          "s8",
+          "s9",
+          "s10"
+        ]
+      },
+      {
+        "text": "펩타이드: 미국은 롱제비티 사이언스 붐과 소셜 미디어 유행 속에 로드, 샬롯 틸버리, 로레알 파리 등 신제품 출시가 강조되고, 한국은 톤28의 구리트라이펩타이드-1 라인 출시와 탄성 복원력·볼륨·탄력 등 5개 지표 평균 45.7% 개선 주장, 피부 노화를 장기적 피부 건강 관리로 확장하는 관점이 부각됩니다",
+        "source_ids": [
+          "s2",
+          "s3",
+          "s5",
+          "s7"
+        ]
+      }
+    ]
+  },
+  "errors": []
+}

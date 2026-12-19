@@ -1,0 +1,1259 @@
+{
+  "schema_version": 1,
+  "run_id": "2026-12-19T02-34-17_T1_4",
+  "topic_id": "T1",
+  "topic": "미국·한국의 전반적인 스킨케어 신흥 성분(K-뷰티 성분 포함)",
+  "run_number": 4,
+  "started_at": "2026-12-19T02:34:17",
+  "finished_at": "2026-12-19T02:44:25",
+  "models": {
+    "main": "nvidia/nemotron-3.5-super-vl:free",
+    "used": [
+      "nvidia/nemotron-3.5-super-vl:free"
+    ]
+  },
+  "limits": {
+    "max_ingredients": 5,
+    "max_searches": 30,
+    "max_tool_calls": 70
+  },
+  "measurements": {
+    "tool_calls": 70,
+    "searches": 18,
+    "duration_sec": 608.5,
+    "insufficient_count": 1,
+    "stop_reason": "limit_reached",
+    "wording_false_positive_count": null
+  },
+  "trace": [
+    {
+      "seq": 1,
+      "time": "2026-12-19T02:34:26",
+      "tool": "search_news",
+      "reason": "광범위하게 미국 스킨케어 신흥 성분 트렌드를 탐색해 후보 성분을 찾는다",
+      "args_summary": "query=skincare ingredient trends 2026 emerging ingredients USA, country=US",
+      "result_summary": "검색 결과 5건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 2,
+      "time": "2026-12-19T02:34:29",
+      "tool": "search_news",
+      "reason": "광범위하게 한국 스킨케어 신흥 성분 트렌드를 탐색해 후보 성분을 찾는다",
+      "args_summary": "query=스킨케어 성분 트렌드 2026 신흥 성분 한국, country=KR",
+      "result_summary": "검색 결과 5건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 3,
+      "time": "2026-12-19T02:34:41",
+      "tool": "search_news",
+      "reason": "한국 스킨케어 신흥 성분 후보를 찾기 위해 추가 검색",
+      "args_summary": "query=K-뷰티 성분 트렌드 2026 신흥 스킨케어 성분, country=KR",
+      "result_summary": "검색 결과 5건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 4,
+      "time": "2026-12-19T02:34:44",
+      "tool": "search_news",
+      "reason": "미국에서 언급된 hypochlorous acid, astaxanthin, exosomes를 더 구체적으로 검색해 후보 타당성을 확인",
+      "args_summary": "query=skincare ingredient trends 2026 hypochlorous acid astaxanthin exosomes USA, country=US, target_ingredients=[\"hypochlorous acid\", \"astaxanthin\", \"exosomes\"]",
+      "result_summary": "검색 결과 5건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 5,
+      "time": "2026-12-19T02:35:00",
+      "tool": "check_source",
+      "reason": "미국 스킨케어 성분 트렌드 기사로, 후보 성분 검증에 사용할 수 있는지 확인",
+      "args_summary": "url=https://beautymatter.com/articles/whats-hot-in-beauty-ingredients, date=2026-12-15, source_name=BeautyMatter",
+      "result_summary": "통과 (등급 2, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 6,
+      "time": "2026-12-19T02:35:00",
+      "tool": "check_source",
+      "reason": "미국 스킨케어 트렌드 기사로 astaxanthin, PDRN, hypochlorous acid, exosomes 언급",
+      "args_summary": "url=https://www.netmeds.com/c/health-library/post/5-skincare-trends-that-topped-2026, date=2026-12-16, source_name=Netmeds",
+      "result_summary": "통과 (등급 3, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 7,
+      "time": "2026-12-19T02:35:00",
+      "tool": "check_source",
+      "reason": "인코스메틱스 글로벌 2026 성분 트렌드 기사",
+      "args_summary": "url=https://www.premiumbeautynews.com/en/ingredient-trends-to-watch-key,27522, date=2026-04-27, source_name=Premium Beauty News",
+      "result_summary": "통과 (등급 2, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 8,
+      "time": "2026-12-19T02:35:06",
+      "tool": "read_page",
+      "reason": "미국 스킨케어 성분 트렌드 본문을 읽어 후보 성분 언급 여부 확인",
+      "args_summary": "url=https://beautymatter.com/articles/whats-hot-in-beauty-ingredients",
+      "result_summary": "본문 458자, 잘림 False, 게시일 2026-12-15",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 9,
+      "time": "2026-12-19T02:35:08",
+      "tool": "read_page",
+      "reason": "미국 스킨케어 트렌드 본문을 읽어 후보 성분 언급 여부 확인",
+      "args_summary": "url=https://www.netmeds.com/c/health-library/post/5-skincare-trends-that-topped-2026",
+      "result_summary": "읽기 실패 (HTTPError)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 10,
+      "time": "2026-12-19T02:36:10",
+      "tool": "read_page",
+      "reason": "인코스메틱스 2026 성분 트렌드 본문을 읽어 후보 성분 언급 여부 확인",
+      "args_summary": "url=https://www.premiumbeautynews.com/en/ingredient-trends-to-watch-key,27522",
+      "result_summary": "읽기 실패 (ReadTimeout)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 11,
+      "time": "2026-12-19T02:36:20",
+      "tool": "search_news",
+      "reason": "미국에서 exosomes가 스킨케어 신흥 성분으로 다뤄지는지 확인",
+      "args_summary": "query=exosome skincare ingredient trend 2026 USA beauty, country=US, target_ingredients=[\"exosomes\"]",
+      "result_summary": "검색 결과 5건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 12,
+      "time": "2026-12-19T02:36:22",
+      "tool": "search_news",
+      "reason": "한국에서 엑소좀이 스킨케어 신흥 성분으로 다뤄지는지 확인",
+      "args_summary": "query=엑소좀 스킨케어 성분 트렌드 2026 한국, country=KR, target_ingredients=[\"엑소좀\"]",
+      "result_summary": "검색 결과 5건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 13,
+      "time": "2026-12-19T02:36:23",
+      "tool": "search_news",
+      "reason": "미국에서 hypochlorous acid가 스킨케어 신흥 성분으로 다뤄지는지 확인",
+      "args_summary": "query=hypochlorous acid skincare trend 2026 USA, country=US, target_ingredients=[\"hypochlorous acid\"]",
+      "result_summary": "검색 결과 5건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 14,
+      "time": "2026-12-19T02:36:26",
+      "tool": "search_news",
+      "reason": "한국에서 하이포클로러스산이 스킨케어 신흥 성분으로 다뤄지는지 확인",
+      "args_summary": "query=하이포클로러스산 스킨케어 트렌드 2026 한국, country=KR, target_ingredients=[\"하이포클로러스산\"]",
+      "result_summary": "검색 결과 3건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 15,
+      "time": "2026-12-19T02:36:36",
+      "tool": "check_source",
+      "reason": "미국에서 exosomes 스킨케어 트렌드를 다룬 주요 매체 기사",
+      "args_summary": "url=https://www.nbcnews.com/select/shopping/exosomes-skin-care-rcna206299, date=2026-09-10, source_name=NBC News",
+      "result_summary": "제외 (등급 None, 쇼핑 주소 패턴 /shopping/ (항상 제외))",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 16,
+      "time": "2026-12-19T02:36:36",
+      "tool": "check_source",
+      "reason": "미국에서 exosomes, PDRN 스킨케어 트렌드 예측 기사",
+      "args_summary": "url=https://nypost.com/2026/12/14/shopping/beauty-experts-reveal-9-skincare-trend-pr, date=2026-12-14, source_name=New York Post",
+      "result_summary": "제외 (등급 None, 쇼핑 주소 패턴 /shopping/ (항상 제외))",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 17,
+      "time": "2026-12-19T02:36:36",
+      "tool": "check_source",
+      "reason": "한국에서 PDRN과 엑소좀을 K-뷰티 성분 트렌드로 다룬 기사",
+      "args_summary": "url=https://www.sciencetimes.co.kr/nscvrg/view/menu/251?searchCategory=223&nscvrgSn=, date=2026-04-27, source_name=사이언스타임즈",
+      "result_summary": "통과 (등급 3, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 18,
+      "time": "2026-12-19T02:36:36",
+      "tool": "check_source",
+      "reason": "한국에서 PDRN 등 재생 미학 성분을 다룬 기사",
+      "args_summary": "url=https://www.allurekorea.com/2026/03/03/%EC%9A%94%EC%A6%98-mz%EB%93%A4%EC%9D%B4-%, date=2026-03-02, source_name=Allure Korea",
+      "result_summary": "통과 (등급 3, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 19,
+      "time": "2026-12-19T02:36:42",
+      "tool": "check_source",
+      "reason": "미국에서 hypochlorous acid 스킨케어 트렌드를 다룬 기사",
+      "args_summary": "url=https://www.newbeauty.com/view/top-10-beauty-trends-2026, date=2026-02-12, source_name=NewBeauty",
+      "result_summary": "통과 (등급 3, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 20,
+      "time": "2026-12-19T02:36:42",
+      "tool": "check_source",
+      "reason": "미국에서 hypochlorous acid 스프레이 수요 증가 기사",
+      "args_summary": "url=https://cosmeticsbusiness.com/hypochlorous-acid-sprays-are-in-demand, date=2026-08-07, source_name=Cosmetics Business",
+      "result_summary": "통과 (등급 2, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 21,
+      "time": "2026-12-19T02:36:42",
+      "tool": "check_source",
+      "reason": "미국에서 2026년 성분 트렌드로 exosomes, PDRN 다룬 기사",
+      "args_summary": "url=https://cosmeticsbusiness.com/cosmetics-business-reveals-the-top-6-ingredient-tr, date=2026-12-07, source_name=Cosmetics Business",
+      "result_summary": "통과 (등급 2, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 22,
+      "time": "2026-12-19T02:36:42",
+      "tool": "check_source",
+      "reason": "한국에서 PDRN·엑소좀 홈케어 트렌드 기사",
+      "args_summary": "url=https://www.beautynury.com/news/view/111877/cat/10, date=2026-07-30, source_name=뷰티누리",
+      "result_summary": "통과 (등급 3, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 23,
+      "time": "2026-12-19T02:36:50",
+      "tool": "read_page",
+      "reason": "미국에서 exosomes, PDRN 성분 트렌드 본문 확인",
+      "args_summary": "url=https://cosmeticsbusiness.com/cosmetics-business-reveals-the-top-6-ingredient-tr",
+      "result_summary": "본문 1938자, 잘림 False, 게시일 None",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 24,
+      "time": "2026-12-19T02:36:51",
+      "tool": "read_page",
+      "reason": "한국에서 PDRN과 엑소좀 K-뷰티 트렌드 본문 확인",
+      "args_summary": "url=https://www.sciencetimes.co.kr/nscvrg/view/menu/251?searchCategory=223&nscvrgSn=",
+      "result_summary": "본문 4000자, 잘림 True, 게시일 None",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 25,
+      "time": "2026-12-19T02:36:52",
+      "tool": "read_page",
+      "reason": "한국에서 PDRN·엑소좀 홈케어 트렌드 본문 확인",
+      "args_summary": "url=https://www.beautynury.com/news/view/111877/cat/10",
+      "result_summary": "본문 1747자, 잘림 False, 게시일 None",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 26,
+      "time": "2026-12-19T02:37:27",
+      "tool": "save_source",
+      "reason": "미국에서 exosomes 성분 트렌드 출처 저장",
+      "args_summary": "ingredient=exosomes, aliases=[\"엑소좀\", \"exosome\"], country=US, url=https://cosmeticsbusiness.com/cosmetics-business-reveals-the-top-6-ingredient-tr, title=Cosmetics Business reveals the top 6 ingredient trends of 2027, source_name=Cosmetics Business, grade=2, kbeauty_context=unable_to_verify",
+      "result_summary": "저장 s1",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 27,
+      "time": "2026-12-19T02:37:27",
+      "tool": "save_source",
+      "reason": "미국에서 PDRN 성분 트렌드 출처 저장",
+      "args_summary": "ingredient=PDRN, aliases=[\"폴리데옥시리보뉴클레오타이드\", \"polydeoxyribonucleotide\"], country=US, url=https://cosmeticsbusiness.com/cosmetics-business-reveals-the-top-6-ingredient-tr, title=Cosmetics Business reveals the top 6 ingredient trends of 2027, source_name=Cosmetics Business, grade=2, kbeauty_context=unable_to_verify",
+      "result_summary": "저장 s2",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 28,
+      "time": "2026-12-19T02:37:27",
+      "tool": "save_source",
+      "reason": "한국에서 엑소좀 성분 트렌드 출처 저장",
+      "args_summary": "ingredient=엑소좀, aliases=[\"exosomes\", \"exosome\"], country=KR, url=https://www.sciencetimes.co.kr/nscvrg/view/menu/251?searchCategory=223&nscvrgSn=, title=2026년 K-뷰티 성분 트렌드의 최전선에는 과거 병원 시술실에서만 쓰이던 물질들이 있다, source_name=사이언스타임즈, grade=3",
+      "result_summary": "저장 s3",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 29,
+      "time": "2026-12-19T02:37:27",
+      "tool": "save_source",
+      "reason": "한국에서 PDRN 성분 트렌드 출처 저장",
+      "args_summary": "ingredient=PDRN, aliases=[\"폴리데옥시리보뉴클레오타이드\", \"polydeoxyribonucleotide\"], country=KR, url=https://www.sciencetimes.co.kr/nscvrg/view/menu/251?searchCategory=223&nscvrgSn=, title=2026년 K-뷰티 성분 트렌드의 최전선에는 과거 병원 시술실에서만 쓰이던 물질들이 있다, source_name=사이언스타임즈, grade=3",
+      "result_summary": "저장 s4",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 30,
+      "time": "2026-12-19T02:37:27",
+      "tool": "save_source",
+      "reason": "한국에서 엑소좀 성분 트렌드 출처 저장",
+      "args_summary": "ingredient=엑소좀, aliases=[\"exosomes\", \"exosome\"], country=KR, url=https://www.beautynury.com/news/view/111877/cat/10, title=[뷰티누리×트렌디어] PDRN·엑소좀 홈케어 트렌드, source_name=뷰티누리, grade=3",
+      "result_summary": "저장 s5",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 31,
+      "time": "2026-12-19T02:37:27",
+      "tool": "save_source",
+      "reason": "한국에서 PDRN 성분 트렌드 출처 저장",
+      "args_summary": "ingredient=PDRN, aliases=[\"폴리데옥시리보뉴클레오타이드\", \"polydeoxyribonucleotide\"], country=KR, url=https://www.beautynury.com/news/view/111877/cat/10, title=[뷰티누리×트렌디어] PDRN·엑소좀 홈케어 트렌드, source_name=뷰티누리, grade=3",
+      "result_summary": "저장 s6",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 32,
+      "time": "2026-12-19T02:37:27",
+      "tool": "save_source",
+      "reason": "한국에서 스피큘 성분 트렌드 출처 저장",
+      "args_summary": "ingredient=스피큘, aliases=[\"spicule\"], country=KR, url=https://www.beautynury.com/news/view/111877/cat/10, title=[뷰티누리×트렌디어] PDRN·엑소좀 홈케어 트렌드, source_name=뷰티누리, grade=3",
+      "result_summary": "저장 s7",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 33,
+      "time": "2026-12-19T02:37:27",
+      "tool": "save_source",
+      "reason": "미국에서 hypochlorous acid 성분 트렌드 출처 저장",
+      "args_summary": "ingredient=hypochlorous acid, aliases=[\"HOCl\", \"하이포클로러스산\"], country=US, url=https://www.newbeauty.com/view/top-10-beauty-trends-2026, title=What Beauty Trends Does 2026 Have in Store for Us?, source_name=NewBeauty, grade=3, kbeauty_context=no",
+      "result_summary": "저장 s8",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 34,
+      "time": "2026-12-19T02:37:27",
+      "tool": "save_source",
+      "reason": "미국에서 hypochlorous acid 성분 트렌드 출처 저장 (등급 2)",
+      "args_summary": "ingredient=hypochlorous acid, aliases=[\"HOCl\", \"하이포클로러스산\"], country=US, url=https://cosmeticsbusiness.com/hypochlorous-acid-sprays-are-in-demand, title=Hypochlorous acid sprays are in demand – here are 7 of the best new launches, source_name=Cosmetics Business, grade=2, kbeauty_context=no",
+      "result_summary": "저장 s9",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 35,
+      "time": "2026-12-19T02:37:46",
+      "tool": "search_news",
+      "reason": "미국에서 스피큘이 스킨케어 신흥 성분으로 다뤄지는지 확인",
+      "args_summary": "query=spicule skincare ingredient trend 2026 USA K-beauty, country=US, target_ingredients=[\"스피큘\"]",
+      "result_summary": "검색 결과 5건",
+      "plan_changed": true,
+      "plan_change_trigger": "스피큘: KR 자료만 있고 US 자료가 없음"
+    },
+    {
+      "seq": 36,
+      "time": "2026-12-19T02:37:50",
+      "tool": "search_news",
+      "reason": "한국에서 하이포클로러스산이 스킨케어 신흥 성분으로 다뤄지는지 확인",
+      "args_summary": "query=하이포클로러스산 스킨케어 트렌드 2026 한국 K뷰티, country=KR, target_ingredients=[\"하이포클로러스산\"]",
+      "result_summary": "검색 결과 5건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 37,
+      "time": "2026-12-19T02:37:52",
+      "tool": "search_news",
+      "reason": "미국에서 astaxanthin이 스킨케어 신흥 성분으로 다뤄지는지 확인해 후보 성분 5개 채우기",
+      "args_summary": "query=astaxanthin skincare ingredient trend 2026 USA Korea, country=US, target_ingredients=[\"astaxanthin\"]",
+      "result_summary": "검색 결과 5건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 38,
+      "time": "2026-12-19T02:38:02",
+      "tool": "check_source",
+      "reason": "미국에서 스피큘 스킨케어를 K-뷰티 트렌드로 다룬 기사",
+      "args_summary": "url=https://graziamagazine.com/us/articles/spicule-skincare-is-the-hottest-k-beauty-, date=2026-08-22, source_name=Grazia USA",
+      "result_summary": "통과 (등급 3, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 39,
+      "time": "2026-12-19T02:38:02",
+      "tool": "check_source",
+      "reason": "미국에서 스피큘 스킨케어 트렌드 기사",
+      "args_summary": "url=https://www.goodhousekeeping.com/what-to-buy/beauty-products/a73276167/spicule-s, date=2026-07-31, source_name=Good Housekeeping",
+      "result_summary": "통과 (등급 3, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 40,
+      "time": "2026-12-19T02:38:02",
+      "tool": "check_source",
+      "reason": "미국에서 스피큘 스킨케어 트렌드 기사",
+      "args_summary": "url=https://www.newbeauty.com/view/spicule-skin-care, date=2026-07-09, source_name=NewBeauty",
+      "result_summary": "통과 (등급 3, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 41,
+      "time": "2026-12-19T02:38:13",
+      "tool": "read_page",
+      "reason": "미국에서 스피큘을 K-뷰티 트렌드로 연결하는지 본문 확인",
+      "args_summary": "url=https://graziamagazine.com/us/articles/spicule-skincare-is-the-hottest-k-beauty-",
+      "result_summary": "본문 4000자, 잘림 True, 게시일 2026-08-22",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 42,
+      "time": "2026-12-19T02:38:16",
+      "tool": "read_page",
+      "reason": "미국에서 스피큘 스킨케어 트렌드 본문 확인",
+      "args_summary": "url=https://www.goodhousekeeping.com/what-to-buy/beauty-products/a73276167/spicule-s",
+      "result_summary": "본문 4000자, 잘림 True, 게시일 2026-07-31",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 43,
+      "time": "2026-12-19T02:38:19",
+      "tool": "read_page",
+      "reason": "미국에서 스피큘 스킨케어 트렌드 본문 확인",
+      "args_summary": "url=https://www.newbeauty.com/view/spicule-skin-care",
+      "result_summary": "본문 4000자, 잘림 True, 게시일 2026-07-09",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 44,
+      "time": "2026-12-19T02:38:38",
+      "tool": "save_source",
+      "reason": "미국에서 스피큘 성분 트렌드 출처 저장 (K-뷰티 연결 yes)",
+      "args_summary": "ingredient=스피큘, aliases=[\"spicule\", \"spicules\"], country=US, url=https://graziamagazine.com/us/articles/spicule-skincare-is-the-hottest-k-beauty-, title=Spicule Skincare Is the Hottest K-Beauty Trend Right Now, but Dermatologists Say, source_name=Grazia USA, grade=3, kbeauty_context=yes",
+      "result_summary": "저장 s10",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 45,
+      "time": "2026-12-19T02:38:38",
+      "tool": "save_source",
+      "reason": "미국에서 스피큘 성분 트렌드 출처 저장 (K-뷰티 연결 yes)",
+      "args_summary": "ingredient=스피큘, aliases=[\"spicule\", \"spicules\"], country=US, url=https://www.goodhousekeeping.com/what-to-buy/beauty-products/a73276167/spicule-s, title=Is Spicule Skincare Better Than Microneedling?, source_name=Good Housekeeping, grade=3, kbeauty_context=yes",
+      "result_summary": "저장 s11",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 46,
+      "time": "2026-12-19T02:38:38",
+      "tool": "save_source",
+      "reason": "미국에서 스피큘 성분 트렌드 출처 저장 (K-뷰티 연결 yes)",
+      "args_summary": "ingredient=스피큘, aliases=[\"spicule\", \"spicules\"], country=US, url=https://www.newbeauty.com/view/spicule-skin-care, title=What Is Spicule Skin Care? Experts Explain the 'Microneedling in a Bottle' Trend, source_name=NewBeauty, grade=3, kbeauty_context=yes",
+      "result_summary": "저장 s12",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 47,
+      "time": "2026-12-19T02:38:41",
+      "tool": "search_news",
+      "reason": "한국에서 하이포클로러스산이 스킨케어 신흥 성분으로 다뤄지는지 추가 검색",
+      "args_summary": "query=하이포클로러스산 스킨케어 2026 한국 올리브영 뷰티 트렌드, country=KR, target_ingredients=[\"하이포클로러스산\"]",
+      "result_summary": "검색 결과 4건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 48,
+      "time": "2026-12-19T02:39:01",
+      "tool": "search_news",
+      "reason": "한국에서 구리 펩타이드나 EGF가 신흥 성분 트렌드로 다뤄지는지 확인해 후보 성분 5개 채우기",
+      "args_summary": "query=K-뷰티 성분 트렌드 2026 구리 펩타이드 EGF 스킨케어 한국, country=KR",
+      "result_summary": "검색 결과 5건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 49,
+      "time": "2026-12-19T02:39:04",
+      "tool": "search_news",
+      "reason": "미국에서 구리 펩타이드가 스킨케어 신흥 성분으로 다뤄지는지 확인",
+      "args_summary": "query=skincare ingredient trend 2026 copper peptide USA K-beauty, country=US",
+      "result_summary": "검색 결과 5건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 50,
+      "time": "2026-12-19T02:39:08",
+      "tool": "search_news",
+      "reason": "한국에서 스피큘, 엑소좀, PDRN 외 다른 신흥 성분 트렌드를 찾아 후보 성분 5개 채우기",
+      "args_summary": "query=2026 K뷰티 신흥 성분 올리브영 트렌디어 스피큘 엑소좀 PDRN 외, country=KR",
+      "result_summary": "검색 결과 5건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 51,
+      "time": "2026-12-19T02:39:25",
+      "tool": "compare_trends",
+      "reason": "현재까지 저장된 출처를 성분별·나라별로 세고 트렌드 인정 기준 충족 여부 확인",
+      "args_summary": "",
+      "result_summary": "엑소좀: 미국 1·한국 2·R25 충족, PDRN: 미국 1·한국 2·R25 충족, 스피큘: 미국 3·한국 1·R25 미충족, hypochlorous acid: 미국 2·한국 0·R25 충족",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 52,
+      "time": "2026-12-19T02:39:40",
+      "tool": "search_news",
+      "reason": "미국에서 exosomes 스킨케어 트렌드 추가 출처 찾기",
+      "args_summary": "query=exosome skincare trend 2026 USA K-beauty Grazia NewBeauty, country=US, target_ingredients=[\"exosomes\"]",
+      "result_summary": "검색 결과 5건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 53,
+      "time": "2026-12-19T02:39:42",
+      "tool": "search_news",
+      "reason": "미국에서 PDRN 스킨케어 트렌드 추가 출처 찾기",
+      "args_summary": "query=PDRN skincare trend 2026 USA K-beauty salmon DNA, country=US, target_ingredients=[\"PDRN\"]",
+      "result_summary": "검색 결과 5건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 54,
+      "time": "2026-12-19T02:39:45",
+      "tool": "search_news",
+      "reason": "한국에서 하이포클로러스산이 스킨케어 신흥 성분으로 다뤄지는지 추가 검색",
+      "args_summary": "query=하이포클로러스산 스킨케어 2026 한국 화장품 트렌드, country=KR, target_ingredients=[\"하이포클로러스산\"]",
+      "result_summary": "검색 결과 5건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 55,
+      "time": "2026-12-19T02:39:58",
+      "tool": "check_source",
+      "reason": "미국에서 exosomes를 K-뷰티 혁신 성분으로 다룬 기사",
+      "args_summary": "url=https://lepandabeaute.com/blogs/news/korean-beauty-innovations, date=2026-11-19, source_name=LePanda Beauté",
+      "result_summary": "통과 (등급 3, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 56,
+      "time": "2026-12-19T02:39:58",
+      "tool": "check_source",
+      "reason": "미국에서 PDRN이 한국 클리닉에서 일상 스킨케어로 이동하는 트렌드를 다룬 기사",
+      "args_summary": "url=https://natlawreview.com/press-releases/pdrn-moves-korean-clinics-daily-skincare, date=2026-05-21, source_name=National Law Review",
+      "result_summary": "통과 (등급 3, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 57,
+      "time": "2026-12-19T02:39:58",
+      "tool": "check_source",
+      "reason": "미국에서 PDRN이 가장 많이 언급되는 뷰티 성분 중 하나로 다룬 기사",
+      "args_summary": "url=https://beautymatter.com/articles/whats-hot-in-beauty-ingredients, date=2026-12-15, source_name=BeautyMatter",
+      "result_summary": "통과 (등급 2, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 58,
+      "time": "2026-12-19T02:39:58",
+      "tool": "check_source",
+      "reason": "미국에서 2026년 K-뷰티 트렌드로 exosomes, PDRN, EGF 등을 다룬 기사",
+      "args_summary": "url=https://graziamagazine.com/us/articles/korean-skin-experts-reveal-which-2026-k-b, date=2026-07-10, source_name=Grazia USA",
+      "result_summary": "통과 (등급 3, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 59,
+      "time": "2026-12-19T02:40:05",
+      "tool": "read_page",
+      "reason": "미국에서 exosomes를 K-뷰티 혁신 성분으로 연결하는지 본문 확인",
+      "args_summary": "url=https://lepandabeaute.com/blogs/news/korean-beauty-innovations",
+      "result_summary": "본문 4000자, 잘림 True, 게시일 2026-11-19",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 60,
+      "time": "2026-12-19T02:40:17",
+      "tool": "read_page",
+      "reason": "미국에서 PDRN을 한국과 연결하는지 본문 확인",
+      "args_summary": "url=https://natlawreview.com/press-releases/pdrn-moves-korean-clinics-daily-skincare",
+      "result_summary": "본문 4000자, 잘림 True, 게시일 None",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 61,
+      "time": "2026-12-19T02:40:19",
+      "tool": "read_page",
+      "reason": "미국에서 PDRN을 한국·K-뷰티와 연결하는지 본문 확인",
+      "args_summary": "url=https://beautymatter.com/articles/whats-hot-in-beauty-ingredients",
+      "result_summary": "본문 458자, 잘림 False, 게시일 2026-12-15",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 62,
+      "time": "2026-12-19T02:40:20",
+      "tool": "read_page",
+      "reason": "미국에서 2026년 K-뷰티 트렌드로 exosomes, PDRN 등을 연결하는지 본문 확인",
+      "args_summary": "url=https://graziamagazine.com/us/articles/korean-skin-experts-reveal-which-2026-k-b",
+      "result_summary": "본문 4000자, 잘림 True, 게시일 2026-07-10",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 63,
+      "time": "2026-12-19T02:40:49",
+      "tool": "save_source",
+      "reason": "미국에서 exosomes 성분 트렌드 출처 저장 (K-뷰티 연결 yes)",
+      "args_summary": "ingredient=exosomes, aliases=[\"엑소좀\", \"exosome\"], country=US, url=https://lepandabeaute.com/blogs/news/korean-beauty-innovations, title=Korean Beauty Innovations Worth Knowing in 2026, source_name=LePanda Beauté, grade=3, kbeauty_context=yes",
+      "result_summary": "저장 s13",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 64,
+      "time": "2026-12-19T02:40:49",
+      "tool": "save_source",
+      "reason": "미국에서 PDRN 성분 트렌드 출처 저장 (K-뷰티 연결 yes)",
+      "args_summary": "ingredient=PDRN, aliases=[\"폴리데옥시리보뉴클레오타이드\", \"polydeoxyribonucleotide\"], country=US, url=https://lepandabeaute.com/blogs/news/korean-beauty-innovations, title=Korean Beauty Innovations Worth Knowing in 2026, source_name=LePanda Beauté, grade=3, kbeauty_context=yes",
+      "result_summary": "저장 s14",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 65,
+      "time": "2026-12-19T02:40:49",
+      "tool": "save_source",
+      "reason": "미국에서 PDRN 성분 트렌드 출처 저장 (K-뷰티 연결 yes)",
+      "args_summary": "ingredient=PDRN, aliases=[\"폴리데옥시리보뉴클레오타이드\", \"polydeoxyribonucleotide\"], country=US, url=https://natlawreview.com/press-releases/pdrn-moves-korean-clinics-daily-skincare, title=PDRN Moves From Korean Clinics to Daily Skincare as U.S. Demand Accelerates, source_name=National Law Review, grade=3, kbeauty_context=yes",
+      "result_summary": "저장 s15",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 66,
+      "time": "2026-12-19T02:40:49",
+      "tool": "save_source",
+      "reason": "미국에서 exosomes 성분 트렌드 출처 저장 (K-뷰티 연결 yes)",
+      "args_summary": "ingredient=exosomes, aliases=[\"엑소좀\", \"exosome\"], country=US, url=https://graziamagazine.com/us/articles/korean-skin-experts-reveal-which-2026-k-b, title=Korean Skin Experts Reveal Which 2026 K-Beauty Trends Are Actually Worth Your Mo, source_name=Grazia USA, grade=3, kbeauty_context=yes",
+      "result_summary": "저장 s16",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 67,
+      "time": "2026-12-19T02:40:49",
+      "tool": "save_source",
+      "reason": "미국에서 PDRN 성분 트렌드 출처 저장 (K-뷰티 연결 yes)",
+      "args_summary": "ingredient=PDRN, aliases=[\"폴리데옥시리보뉴클레오타이드\", \"polydeoxyribonucleotide\"], country=US, url=https://graziamagazine.com/us/articles/korean-skin-experts-reveal-which-2026-k-b, title=Korean Skin Experts Reveal Which 2026 K-Beauty Trends Are Actually Worth Your Mo, source_name=Grazia USA, grade=3, kbeauty_context=yes",
+      "result_summary": "저장 s17",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 68,
+      "time": "2026-12-19T02:40:49",
+      "tool": "save_source",
+      "reason": "미국에서 스피큘 성분 트렌드 출처 저장 (K-뷰티 연결 yes)",
+      "args_summary": "ingredient=스피큘, aliases=[\"spicule\", \"spicules\"], country=US, url=https://graziamagazine.com/us/articles/korean-skin-experts-reveal-which-2026-k-b, title=Korean Skin Experts Reveal Which 2026 K-Beauty Trends Are Actually Worth Your Mo, source_name=Grazia USA, grade=3, kbeauty_context=yes",
+      "result_summary": "저장 s18",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 69,
+      "time": "2026-12-19T02:40:56",
+      "tool": "compare_trends",
+      "reason": "현재 저장된 출처를 성분별·나라별로 세고 트렌드 인정 기준 충족 여부 최종 확인",
+      "args_summary": "",
+      "result_summary": "엑소좀: 미국 3·한국 2·R25 충족, PDRN: 미국 4·한국 2·R25 충족, 스피큘: 미국 3·한국 1·R25 미충족, hypochlorous acid: 미국 2·한국 0·R25 충족",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 70,
+      "time": "2026-12-19T02:41:28",
+      "tool": "search_news",
+      "reason": "스피큘의 1~2등급 미국 출처를 확보해 R25 기준을 충족시키고, KR 출처 추가 확보를 위해 검색",
+      "args_summary": "query=spicule skincare ingredient trend 2026, country=US, grade_1_2_only=true, target_ingredients=[\"스피큘\"]",
+      "result_summary": "오류: 검색하지 않음",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 71,
+      "time": "2026-12-19T02:41:44",
+      "tool": "compare_trends",
+      "reason": "최종 저장된 출처 현황을 다시 확인하고 조사 완료 판단",
+      "args_summary": "",
+      "result_summary": "엑소좀: 미국 3·한국 2·R25 충족, PDRN: 미국 4·한국 2·R25 충족, 스피큘: 미국 3·한국 1·R25 미충족, hypochlorous acid: 미국 2·한국 0·R25 충족",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "s1",
+      "ingredient": "엑소좀",
+      "country": "US",
+      "url": "https://cosmeticsbusiness.com/cosmetics-business-reveals-the-top-6-ingredient-trends",
+      "title": "Cosmetics Business reveals the top 6 ingredient trends of 2027",
+      "date": "2026-12-07",
+      "date_source": "search_result",
+      "source_name": "Cosmetics Business",
+      "grade": 2,
+      "summary": "2026년 화장품 성분 론칭 활동에서 longevity, exosomes, PDRN이 주도했으며, 엑소좀 외에 미그라소ーム 등 세포 외 소포체에 대한 관심도 확장되고 있다",
+      "source_origin": "us_local",
+      "kbeauty_context": "unable_to_verify",
+      "kbeauty_context_note": "본문이 잘리지 않았지만, 기사에서 엑소좀을 한국·K-뷰티와 직접 연결하는 부분은 찾지 못했다"
+    },
+    {
+      "source_id": "s2",
+      "ingredient": "PDRN",
+      "country": "US",
+      "url": "https://cosmeticsbusiness.com/cosmetics-business-reveals-the-top-6-ingredient-trends",
+      "title": "Cosmetics Business reveals the top 6 ingredient trends of 2027",
+      "date": "2026-12-07",
+      "date_source": "search_result",
+      "source_name": "Cosmetics Business",
+      "grade": 2,
+      "summary": "2026년 화장품 성분 론칭 활동에서 longevity, exosomes, PDRN이 주도했으며, PDRN은 폴리데옥시리보뉴클레오타이드의 약칭이다",
+      "source_origin": "us_local",
+      "kbeauty_context": "unable_to_verify",
+      "kbeauty_context_note": "본문에서 PDRN을 한국·K-뷰티와 직접 연결하는 내용은 확인되지 않음"
+    },
+    {
+      "source_id": "s3",
+      "ingredient": "엑소좀",
+      "country": "KR",
+      "url": "https://www.sciencetimes.co.kr/nscvrg/view/menu/251?searchCategory=223&nscvrgSn=261686",
+      "title": "2026년 K-뷰티 성분 트렌드의 최전선에는 과거 병원 시술실에서만 쓰이던 물질들이 있다",
+      "date": "2026-04-27",
+      "date_source": "search_result",
+      "source_name": "사이언스타임즈",
+      "grade": 3,
+      "summary": "2026년 K-뷰티 성분 트렌드 최전선에 PDRN과 엑소좀이 있으며, 피부과 시술에서 화장품 영역으로 확장되고 있다",
+      "source_origin": null,
+      "kbeauty_context": null,
+      "kbeauty_context_note": null
+    },
+    {
+      "source_id": "s4",
+      "ingredient": "PDRN",
+      "country": "KR",
+      "url": "https://www.sciencetimes.co.kr/nscvrg/view/menu/251?searchCategory=223&nscvrgSn=261686",
+      "title": "2026년 K-뷰티 성분 트렌드의 최전선에는 과거 병원 시술실에서만 쓰이던 물질들이 있다",
+      "date": "2026-04-27",
+      "date_source": "search_result",
+      "source_name": "사이언스타임즈",
+      "grade": 3,
+      "summary": "2026년 K-뷰티 성분 트렌드 최전선에 PDRN과 엑소좀이 있으며, PDRN은 연어 정자에서 추출한 DNA 단편으로 상처 치유와 조직 재생에 사용돼 왔다",
+      "source_origin": null,
+      "kbeauty_context": null,
+      "kbeauty_context_note": null
+    },
+    {
+      "source_id": "s5",
+      "ingredient": "엑소좀",
+      "country": "KR",
+      "url": "https://www.beautynury.com/news/view/111877/cat/10",
+      "title": "[뷰티누리×트렌디어] PDRN·엑소좀 홈케어 트렌드",
+      "date": "2026-07-30",
+      "date_source": "search_result",
+      "source_name": "뷰티누리",
+      "grade": 3,
+      "summary": "올리브영에서 PDRN, 엑소좀, 스피큘 등 시술 유래 성분의 홈케어 제품 수가 증가했으며, 아마존 US에서도 PDRN 제품 수가 233% 증가했다",
+      "source_origin": null,
+      "kbeauty_context": null,
+      "kbeauty_context_note": null
+    },
+    {
+      "source_id": "s6",
+      "ingredient": "PDRN",
+      "country": "KR",
+      "url": "https://www.beautynury.com/news/view/111877/cat/10",
+      "title": "[뷰티누리×트렌디어] PDRN·엑소좀 홈케어 트렌드",
+      "date": "2026-07-30",
+      "date_source": "search_result",
+      "source_name": "뷰티누리",
+      "grade": 3,
+      "summary": "올리브영에서 PDRN 제품 수가 42.8% 증가했으며, 아마존 US에서는 233% 증가해 한국보다 더 가파른 증가세를 보였다",
+      "source_origin": null,
+      "kbeauty_context": null,
+      "kbeauty_context_note": null
+    },
+    {
+      "source_id": "s7",
+      "ingredient": "스피큘",
+      "country": "KR",
+      "url": "https://www.beautynury.com/news/view/111877/cat/10",
+      "title": "[뷰티누리×트렌디어] PDRN·엑소좀 홈케어 트렌드",
+      "date": "2026-07-30",
+      "date_source": "search_result",
+      "source_name": "뷰티누리",
+      "grade": 3,
+      "summary": "올리브영에서 스피큘 제품 수가 28.0% 증가하며 시술 유래 성분 홈케어 트렌드의 하나이다",
+      "source_origin": null,
+      "kbeauty_context": null,
+      "kbeauty_context_note": null
+    },
+    {
+      "source_id": "s8",
+      "ingredient": "hypochlorous acid",
+      "country": "US",
+      "url": "https://www.newbeauty.com/view/top-10-beauty-trends-2026",
+      "title": "What Beauty Trends Does 2026 Have in Store for Us?",
+      "date": "2026-02-12",
+      "date_source": "search_result",
+      "source_name": "NewBeauty",
+      "grade": 3,
+      "summary": "하이포클로러스산 스프레이가 피부 관리 애호가들 사이에서 인기를 얻으며 2026년 뷰티 트렌드 중 하나로 부상했다",
+      "source_origin": "us_local",
+      "kbeauty_context": "unable_to_verify",
+      "kbeauty_context_note": "본문을 read_page로 읽지 않아 확인 불가로 처리 (원래 판단: no)"
+    },
+    {
+      "source_id": "s9",
+      "ingredient": "hypochlorous acid",
+      "country": "US",
+      "url": "https://cosmeticsbusiness.com/hypochlorous-acid-sprays-are-in-demand",
+      "title": "Hypochlorous acid sprays are in demand – here are 7 of the best new launches",
+      "date": "2026-08-07",
+      "date_source": "search_result",
+      "source_name": "Cosmetics Business",
+      "grade": 2,
+      "summary": "하이포클로러스산 스프레이 수요가 증가했으며 7가지 신제품 출시가 있다",
+      "source_origin": "us_local",
+      "kbeauty_context": "unable_to_verify",
+      "kbeauty_context_note": "본문을 read_page로 읽지 않아 확인 불가로 처리 (원래 판단: no)"
+    },
+    {
+      "source_id": "s10",
+      "ingredient": "스피큘",
+      "country": "US",
+      "url": "https://graziamagazine.com/us/articles/spicule-skincare-is-the-hottest-k-beauty-trend-right-now-but-dermatologists-say-its-not-what-you-think-25497",
+      "title": "Spicule Skincare Is the Hottest K-Beauty Trend Right Now, but Dermatologists Say It's Not What You Think",
+      "date": "2026-08-22",
+      "date_source": "page_body",
+      "source_name": "Grazia USA",
+      "grade": 3,
+      "summary": "미국에서 스피큘 스킨케어가 가장 뜨거운 K-뷰티 트렌드 중 하나로 소개되며, 바다 스펀지에서 유래한 미세 바늘 구조 성분임을 설명한다",
+      "source_origin": "us_local",
+      "kbeauty_context": "yes",
+      "kbeauty_context_note": "본문에서 \"Korea has given us glass skin, next-gen SPFs, sheet masks, and toner pads, and the latest obsession to cross over from K-beauty is spicule skincare\"로 K-뷰티와 직접 연결됨"
+    },
+    {
+      "source_id": "s11",
+      "ingredient": "스피큘",
+      "country": "US",
+      "url": "https://www.goodhousekeeping.com/what-to-buy/beauty-products/a73276167/spicule-skincare",
+      "title": "Is Spicule Skincare Better Than Microneedling?",
+      "date": "2026-07-31",
+      "date_source": "page_body",
+      "source_name": "Good Housekeeping",
+      "grade": 3,
+      "summary": "미국에서 스피큘 스킨케어가 최신 K-뷰티 크레이즈로 소개되며, 해양 스펀지의 내골격에서 유래한 미세 바늘 구조 성분임을 설명한다",
+      "source_origin": "us_local",
+      "kbeauty_context": "yes",
+      "kbeauty_context_note": "본문에서 \"Korea has introduced countless skincare trends, from glass skin to next-gen SPFs, sheet masks, and toner pads. The latest grabbing everyone's attention? Spicule skincare\"로 K-뷰티와 직접 연결됨"
+    },
+    {
+      "source_id": "s12",
+      "ingredient": "스피큘",
+      "country": "US",
+      "url": "https://www.newbeauty.com/view/spicule-skin-care",
+      "title": "What Is Spicule Skin Care? Experts Explain the 'Microneedling in a Bottle' Trend",
+      "date": "2026-07-09",
+      "date_source": "page_body",
+      "source_name": "NewBeauty",
+      "grade": 3,
+      "summary": "미국에서 스피큘 스킨케어가 \"피부 스펑징\", \"병 속의 미크로니들링\" 트렌드로 유행하며, K-뷰티에 의해 대중화되었다고 설명한다",
+      "source_origin": "us_local",
+      "kbeauty_context": "yes",
+      "kbeauty_context_note": "본문에서 \"Popularized by K-beauty, the term 'skin sponging' refers to the use of topical products containing spicules\"로 K-뷰티와 직접 연결됨"
+    },
+    {
+      "source_id": "s13",
+      "ingredient": "엑소좀",
+      "country": "US",
+      "url": "https://lepandabeaute.com/blogs/news/korean-beauty-innovations",
+      "title": "Korean Beauty Innovations Worth Knowing in 2026",
+      "date": "2026-11-19",
+      "date_source": "page_body",
+      "source_name": "LePanda Beauté",
+      "grade": 3,
+      "summary": "미국에서 2026년 한국 뷰티 혁신 성분으로 PDRN, 엑소좀 등을 다루며, K-뷰티가 실험실에서 일상 선반으로 이동하는 트렌드를 설명한다",
+      "source_origin": "us_local",
+      "kbeauty_context": "yes",
+      "kbeauty_context_note": "본문에서 \"smarter delivery (microneedle-style essences, exosomes)\"와 \"PDRN, exosomes, tranexamic acid, dexpanthenol and EGF\" 등을 K-뷰티 혁신 성분으로 직접 연결함"
+    },
+    {
+      "source_id": "s14",
+      "ingredient": "PDRN",
+      "country": "US",
+      "url": "https://lepandabeaute.com/blogs/news/korean-beauty-innovations",
+      "title": "Korean Beauty Innovations Worth Knowing in 2026",
+      "date": "2026-11-19",
+      "date_source": "page_body",
+      "source_name": "LePanda Beauté",
+      "grade": 3,
+      "summary": "미국에서 2026년 한국 뷰티 혁신 성분으로 PDRN을 다루며, 클리닉 시술에서 일상 스킨케어로 이동하는 트렌드를 설명한다",
+      "source_origin": "us_local",
+      "kbeauty_context": "yes",
+      "kbeauty_context_note": "본문에서 PDRN을 K-뷰티 혁신 성분으로 직접 연결하며, \"glass skin and PDRN first gained attention there before influencing product development elsewhere\"라고 K-뷰티와의 연관성 명시"
+    },
+    {
+      "source_id": "s15",
+      "ingredient": "PDRN",
+      "country": "US",
+      "url": "https://natlawreview.com/press-releases/pdrn-moves-korean-clinics-daily-skincare-us-demand-accelerates",
+      "title": "PDRN Moves From Korean Clinics to Daily Skincare as U.S. Demand Accelerates",
+      "date": "2026-05-21",
+      "date_source": "search_result",
+      "source_name": "National Law Review",
+      "grade": 3,
+      "summary": "미국에서 PDRN이 한국 피부과 클리닉에서 일상 스킨케어로 이동하는 트렌드를 다루며, K-뷰티 혁신과 소비자 수요가 이를 가속화한다고 설명한다",
+      "source_origin": "us_local",
+      "kbeauty_context": "yes",
+      "kbeauty_context_note": "본문에서 \"reserved for dermatology clinics in South Korea\", \"convergence of K-beauty innovation\" 등으로 PDRN을 한국·K-뷰티와 직접 연결함"
+    },
+    {
+      "source_id": "s16",
+      "ingredient": "엑소좀",
+      "country": "US",
+      "url": "https://graziamagazine.com/us/articles/korean-skin-experts-reveal-which-2026-k-beauty-trends-are-actually-worth-your-money-and-which-are-pure-hype-25497",
+      "title": "Korean Skin Experts Reveal Which 2026 K-Beauty Trends Are Actually Worth Your Money—and Which Are Pure Hype",
+      "date": "2026-07-10",
+      "date_source": "page_body",
+      "source_name": "Grazia USA",
+      "grade": 3,
+      "summary": "미국에서 2026년 K-뷰티 트렌드로 PDRN, 엑소좀, 스피클 등을 다루며, 재생 미학이 일상 제품으로 이동하는 변화를 설명한다",
+      "source_origin": "us_local",
+      "kbeauty_context": "yes",
+      "kbeauty_context_note": "본문에서 \"Ingredients that once belonged exclusively to in-office treatments – PDRN, exosomes, growth factors, and stem-cell-derived signaling ingredients\" 등으로 K-뷰티 트렌드와 직접 연결함"
+    },
+    {
+      "source_id": "s17",
+      "ingredient": "PDRN",
+      "country": "US",
+      "url": "https://graziamagazine.com/us/articles/korean-skin-experts-reveal-which-2026-k-beauty-trends-are-actually-worth-your-money-and-which-are-pure-hype-25497",
+      "title": "Korean Skin Experts Reveal Which 2026 K-Beauty Trends Are Actually Worth Your Money—and Which Are Pure Hype",
+      "date": "2026-07-10",
+      "date_source": "page_body",
+      "source_name": "Grazia USA",
+      "grade": 3,
+      "summary": "미국에서 2026년 K-뷰티 트렌드로 PDRN을 다루며, 재생 미학이 일상 제품으로 이동하는 변화를 설명한다",
+      "source_origin": "us_local",
+      "kbeauty_context": "yes",
+      "kbeauty_context_note": "본문에서 PDRN을 K-뷰티 트렌드로 직접 연결하며, \"PDRN is still one of the most sought-after skincare ingredients\"라고 언급"
+    },
+    {
+      "source_id": "s18",
+      "ingredient": "스피큘",
+      "country": "US",
+      "url": "https://graziamagazine.com/us/articles/korean-skin-experts-reveal-which-2026-k-beauty-trends-are-actually-worth-your-money-and-which-are-pure-hype-25497",
+      "title": "Korean Skin Experts Reveal Which 2026 K-Beauty Trends Are Actually Worth Your Money—and Which Are Pure Hype",
+      "date": "2026-07-10",
+      "date_source": "page_body",
+      "source_name": "Grazia USA",
+      "grade": 3,
+      "summary": "미국에서 2026년 K-뷰티 트렌드로 스피클 기술을 다루며, 재생 미학이 일상 제품으로 이동하는 변화를 설명한다",
+      "source_origin": "us_local",
+      "kbeauty_context": "yes",
+      "kbeauty_context_note": "본문에서 \"One standout innovation is spicule technology, often marketed under the name reedle shots\" 등으로 K-뷰티 트렌드와 직접 연결함"
+    }
+  ],
+  "ingredient_cards": [
+    {
+      "ingredient": "엑소좀",
+      "us_count": 3,
+      "kr_count": 2,
+      "r25_met": true,
+      "category": "한국에서는 흔하지만 미국에서 뜨는 성분",
+      "insufficient_reason": null,
+      "kr_data_shortage": false,
+      "interpretation_note": "'한국에서 흔하다'는 한국 출처 수에 기반한 제한적 판단이며, 소비자 인지도나 시장 전체 보편성을 입증하지 않는다.",
+      "kbeauty_context": "yes",
+      "kbeauty_flag_reason": null,
+      "status_vs_past": "continuing",
+      "description": {
+        "text": "엑소좀은 2026년 화장품 성분 론칭에서 주요 성분 중 하나로 주목받고 있습니다. 피부과 시술 등 전문 영역에서 화장품 및 홈케어 제품으로 확장되는 성분 트렌드의 일환입니다.",
+        "source_ids": [
+          "s1",
+          "s3",
+          "s5",
+          "s13",
+          "s16"
+        ]
+      },
+      "source_ids": [
+        "s1",
+        "s3",
+        "s5",
+        "s13",
+        "s16"
+      ]
+    },
+    {
+      "ingredient": "PDRN",
+      "us_count": 4,
+      "kr_count": 2,
+      "r25_met": true,
+      "category": "한국에서는 흔하지만 미국에서 뜨는 성분",
+      "insufficient_reason": null,
+      "kr_data_shortage": false,
+      "interpretation_note": "'한국에서 흔하다'는 한국 출처 수에 기반한 제한적 판단이며, 소비자 인지도나 시장 전체 보편성을 입증하지 않는다.",
+      "kbeauty_context": "yes",
+      "kbeauty_flag_reason": null,
+      "status_vs_past": "continuing",
+      "description": {
+        "text": "PDRN은 폴리데옥시리보뉴클레오타이드의 약칭으로, 연어 정자에서 추출한 DNA 단편입니다. 2026년 K-뷰티 혁신 성분으로 주목받으며, 클리닉 시술에서 일상 스킨케어 제품으로 영역을 확장하는 추세를 보입니다.",
+        "source_ids": [
+          "s2",
+          "s4",
+          "s14",
+          "s15",
+          "s17"
+        ]
+      },
+      "source_ids": [
+        "s2",
+        "s4",
+        "s6",
+        "s14",
+        "s15",
+        "s17"
+      ]
+    },
+    {
+      "ingredient": "스피큘",
+      "us_count": 3,
+      "kr_count": 1,
+      "r25_met": false,
+      "category": "근거 부족",
+      "insufficient_reason": "R25 미충족",
+      "kr_data_shortage": true,
+      "interpretation_note": null,
+      "kbeauty_context": null,
+      "kbeauty_flag_reason": null,
+      "status_vs_past": "continuing",
+      "description": {
+        "text": "설명 확인 안 됨",
+        "source_ids": []
+      },
+      "source_ids": [
+        "s7",
+        "s10",
+        "s11",
+        "s12",
+        "s18"
+      ]
+    },
+    {
+      "ingredient": "hypochlorous acid",
+      "us_count": 2,
+      "kr_count": 0,
+      "r25_met": true,
+      "category": "미국에서 먼저 뜨는 성분",
+      "insufficient_reason": null,
+      "kr_data_shortage": true,
+      "interpretation_note": "조사한 자료 안에서 미국 출처는 충분하고 한국 출처는 적었다는 뜻이다. 한국 시장에서 관심이 없다거나 미국에서 먼저 유행했다고 단정하지 않는다.",
+      "kbeauty_context": null,
+      "kbeauty_flag_reason": null,
+      "status_vs_past": "new",
+      "description": {
+        "text": "하이포클로러스산 스프레이는 스킨케어 애호가들 사이에서 인기를 얻으며 2026년 뷰티 트렌드로 부상했습니다. 수요 증가에 따라 7가지 신제품이 출시되었습니다.",
+        "source_ids": [
+          "s8",
+          "s9"
+        ]
+      },
+      "source_ids": [
+        "s8",
+        "s9"
+      ]
+    }
+  ],
+  "content_ideas": [
+    {
+      "ingredient": "엑소좀",
+      "category": "한국에서는 흔하지만 미국에서 뜨는 성분",
+      "direction": "미국에서 주목받는 한국 성분",
+      "titles": [
+        "미국도 주목하는 K-성분, 엑소좀 뭐길래?",
+        "한국에선 홈케어 제품이 늘고 있는데, 미국에선 2026년 혁신 성분으로 주목받는 엑소좀",
+        "피부과 시술 성분이 미국 선반에? 엑소좀 트렌드"
+      ],
+      "hook": "한국에선 홈케어 제품이 늘고 있는데, 미국에선 2026년 혁신 성분으로 주목받는 엑소좀",
+      "audience": "K-뷰티 성분 트렌드에 관심 있는 2030 소비자",
+      "kr_us_difference": "한국은 피부과 시술에서 화장품·홈케어로 확장 중이고, 미국은 2026년 K-뷰티 혁신 성분으로 엑소좀·PDRN을 다루며 랩에서 일상 선반으로 이동하는 중",
+      "why_now": "2026년 화장품 성분 론칭에서 엑소좀이 주도 성분 중 하나로 꼽히고, 아마존 US에서 PDRN 제품 수가 233% 증가하는 등 세포 외 소포체 성분에 글로벌 관심이 커지고 있어서",
+      "evidence_source_ids": [
+        "s1",
+        "s3",
+        "s5",
+        "s13",
+        "s16"
+      ],
+      "idea_id": "2026-12-19T02-34-17_T1_4_엑소좀",
+      "validation": {
+        "passed": true,
+        "rewrites": 0,
+        "failed_items": []
+      }
+    },
+    {
+      "ingredient": "hypochlorous acid",
+      "category": "미국에서 먼저 뜨는 성분",
+      "direction": "미국에서 먼저 주목받는 성분 미리 보기",
+      "titles": [
+        "미국에서 먼저 주목받는 성분 미리 보기",
+        "하이포클로러스산 스프레이, 2026 뷰티 트렌드 예감?",
+        "미국에서 수요 증가 중인 성분 알아보기"
+      ],
+      "hook": "미국 스킨케어 애호가들 사이에서 인기 얻고 있는 하이포클로러스산 스프레이",
+      "audience": "스킨케어 성분 트렌드에 관심 있는 뷰티러버",
+      "kr_us_difference": "미국에선 2026 뷰티 트렌드로 부상 중이고 7가지 신제품 출시가 있으나, 한국 출처 정보는 제한적이며 출시 여부는 단정할 수 없음",
+      "why_now": "미국에서 수요가 증가하고 2026년 뷰티 트렌드 중 하나로 주목받고 있기 때문",
+      "evidence_source_ids": [
+        "s8",
+        "s9"
+      ],
+      "idea_id": "2026-12-19T02-34-17_T1_4_hypochlorous acid",
+      "validation": {
+        "passed": true,
+        "rewrites": 0,
+        "failed_items": []
+      }
+    }
+  ],
+  "rejected_ideas": [
+    {
+      "ingredient": "PDRN",
+      "category": "한국에서는 흔하지만 미국에서 뜨는 성분",
+      "direction": "미국에서 주목받는 한국 성분",
+      "titles": [
+        "미국 아마존 PDRN 제품 233% 증가?",
+        "한국에선 흔한 PDRN, 미국에선 K뷰티 혁신 성분?",
+        "클리닉에서 일상으로? 미국서 뜨는 PDRN"
+      ],
+      "hook": "미국 아마존에서 PDRN 제품 수가 233% 늘었다고?",
+      "audience": "K뷰티 성분 트렌드에 관심 있는 2030, 미국 뷰티 시장 주목하는 소비자",
+      "kr_us_difference": "한국 올리브영 PDRN 제품 수 42.8% 증가 vs 미국 아마존 233% 증가",
+      "why_now": "2026년 미국 뷰티·패션·법률 매체가 PDRN을 한국 뷰티 혁신 성분으로 다룸. 클리닉 시술에서 일상 스킨케어로 이동하는 트렌드",
+      "evidence_source_ids": [
+        "s2",
+        "s4",
+        "s6",
+        "s14",
+        "s15",
+        "s17"
+      ],
+      "idea_id": "2026-12-19T02-34-17_T1_4_PDRN",
+      "validation": {
+        "passed": false,
+        "rewrites": 2,
+        "failed_items": [
+          "이전 아이디어와 중복 (성분·방향 같음)"
+        ]
+      }
+    }
+  ],
+  "comparison": {
+    "common": [],
+    "differences": [
+      {
+        "text": "엑소좀: 미국 출처 3곳, 한국 출처 2곳에서 확인 — 한국에서는 흔하지만 미국에서 뜨는 성분",
+        "source_ids": [
+          "s1",
+          "s3",
+          "s5",
+          "s13",
+          "s16"
+        ]
+      },
+      {
+        "text": "PDRN: 미국 출처 4곳, 한국 출처 2곳에서 확인 — 한국에서는 흔하지만 미국에서 뜨는 성분",
+        "source_ids": [
+          "s2",
+          "s4",
+          "s6",
+          "s14",
+          "s15",
+          "s17"
+        ]
+      },
+      {
+        "text": "hypochlorous acid: 미국 출처 2곳, 한국 출처 0곳에서 확인 (한국 자료 부족) — 미국에서 먼저 뜨는 성분",
+        "source_ids": [
+          "s8",
+          "s9"
+        ]
+      },
+      {
+        "text": "엑소좀: 한국은 피부과 시술에서 화장품·홈케어로 확장 중이고, 미국은 2026년 K-뷰티 혁신 성분으로 엑소좀·PDRN을 다루며 랩에서 일상 선반으로 이동하는 중",
+        "source_ids": [
+          "s1",
+          "s3",
+          "s5",
+          "s13",
+          "s16"
+        ]
+      },
+      {
+        "text": "hypochlorous acid: 미국에선 2026 뷰티 트렌드로 부상 중이고 7가지 신제품 출시가 있으나, 한국 출처 정보는 제한적이며 출시 여부는 단정할 수 없음",
+        "source_ids": [
+          "s8",
+          "s9"
+        ]
+      }
+    ]
+  },
+  "errors": []
+}

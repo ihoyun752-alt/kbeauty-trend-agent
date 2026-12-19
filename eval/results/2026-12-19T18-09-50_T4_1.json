@@ -1,0 +1,665 @@
+{
+  "schema_version": 1,
+  "run_id": "2026-12-19T18-09-50_T4_1",
+  "topic_id": "T4",
+  "topic": "브라이트닝 및 피부 톤 관리 성분 트렌드",
+  "run_number": 1,
+  "batch": "final",
+  "started_at": "2026-12-19T18:09:50",
+  "finished_at": "2026-12-19T18:16:17",
+  "models": {
+    "main": "nvidia/nemotron-3.5-super-vl:free",
+    "used": [
+      "nvidia/nemotron-3.5-super-vl:free"
+    ]
+  },
+  "limits": {
+    "max_ingredients": 5,
+    "max_searches": 30,
+    "max_tool_calls": 70
+  },
+  "measurements": {
+    "tool_calls": 47,
+    "searches": 30,
+    "duration_sec": 386.8,
+    "insufficient_count": 3,
+    "stop_reason": "limit_reached",
+    "wording_false_positive_count": null
+  },
+  "trace": [
+    {
+      "seq": 1,
+      "time": "2026-12-19T18:10:03",
+      "tool": "search_news",
+      "reason": "미국 시장에서 최근 브라이트닝/피부 톤 관리 성분 트렌드를 넓게 탐색하기 위해 영어 키워드로 검색한다.",
+      "args_summary": "query=brightening skincare ingredients trend 2026, country=US",
+      "result_summary": "검색 결과 5건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 2,
+      "time": "2026-12-19T18:10:07",
+      "tool": "search_news",
+      "reason": "한국 시장에서 최근 미백/피부 톤 관리 성분 트렌드를 넓게 탐색하기 위해 한국어 키워드로 검색한다.",
+      "args_summary": "query=미백 성분 트렌드 2026, country=KR",
+      "result_summary": "검색 결과 4건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 3,
+      "time": "2026-12-19T18:10:13",
+      "tool": "search_news",
+      "reason": "미국 시장에서 피부 톤 관리 성분 트렌드를 추가 각도로 탐색하기 위해 검색한다.",
+      "args_summary": "query=skin tone management ingredients trend 2025 2026, country=US",
+      "result_summary": "검색 결과 1건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 4,
+      "time": "2026-12-19T18:10:35",
+      "tool": "search_news",
+      "reason": "kojic acid가 미국 시장에서 브라이트닝 성분 트렌드로 다뤄지는지 확인하기 위해 검색한다.",
+      "args_summary": "query=kojic acid skincare trend 2026 brightening, country=US, target_ingredients=[\"kojic acid\"]",
+      "result_summary": "검색 결과 3건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 5,
+      "time": "2026-12-19T18:10:40",
+      "tool": "search_news",
+      "reason": "kojic acid가 한국 시장에서 미백/브라이트닝 성분 트렌드로 다뤄지는지 확인하기 위해 검색한다.",
+      "args_summary": "query=kojic acid 스킨케어 트렌드 2026 미백, country=KR, target_ingredients=[\"kojic acid\"]",
+      "result_summary": "검색 결과 4건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 6,
+      "time": "2026-12-19T18:10:45",
+      "tool": "search_news",
+      "reason": "TXA(트라넥삼산)가 한국 시장에서 미백 성분 트렌드로 다뤄지는지 확인하기 위해 검색한다.",
+      "args_summary": "query=TXA 트라넥삼산 스킨케어 트렌드 2026 미백, country=KR, target_ingredients=[\"TXA\"]",
+      "result_summary": "검색 결과 5건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 7,
+      "time": "2026-12-19T18:10:50",
+      "tool": "search_news",
+      "reason": "TXA(트라넥삼산)가 미국 시장에서 브라이트닝 성분 트렌드로 다뤄지는지 확인하기 위해 검색한다.",
+      "args_summary": "query=tranexamic acid skincare trend 2026 brightening US, country=US, target_ingredients=[\"TXA\"]",
+      "result_summary": "검색 결과 1건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 8,
+      "time": "2026-12-19T18:11:06",
+      "tool": "check_source",
+      "reason": "kojic acid 관련 미국 출처의 신뢰도와 최근 12개월 이내 여부를 확인한다.",
+      "args_summary": "url=https://beautymatter.com/articles/whats-hot-in-beauty-ingredients, date=2026-12-15, source_name=BeautyMatter",
+      "result_summary": "통과 (등급 2, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 9,
+      "time": "2026-12-19T18:11:06",
+      "tool": "check_source",
+      "reason": "kojic acid 관련 한국 출처의 신뢰도와 최근 12개월 이내 여부를 확인한다.",
+      "args_summary": "url=https://www.sentv.co.kr/article/view/sentv202609030154, date=2026-09-03, source_name=SENTV",
+      "result_summary": "통과 (등급 3, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 10,
+      "time": "2026-12-19T18:11:06",
+      "tool": "check_source",
+      "reason": "TXA 관련 미국 출처의 신뢰도와 최근 12개월 이내 여부를 확인한다.",
+      "args_summary": "url=https://www.nbcnews.com/select/shopping/best-tranexamic-acid-serum-rcna146988, date=2026-12-15, source_name=NBC Selected",
+      "result_summary": "제외 (등급 None, 쇼핑 주소 패턴 /shopping/ (항상 제외))",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 11,
+      "time": "2026-12-19T18:11:06",
+      "tool": "check_source",
+      "reason": "TXA 관련 한국 출처의 신뢰도와 최근 12개월 이내 여부를 확인한다.",
+      "args_summary": "url=https://fashionbiz.co.kr/article/225581, date=2026-04-20, source_name=패션비즈",
+      "result_summary": "통과 (등급 3, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 12,
+      "time": "2026-12-19T18:11:29",
+      "tool": "read_page",
+      "reason": "kojic acid가 한국 또는 K-뷰티와 연결돼 소개되는지 확인하기 위해 BeautyMatter 본문을 읽는다.",
+      "args_summary": "url=https://beautymatter.com/articles/whats-hot-in-beauty-ingredients",
+      "result_summary": "본문 458자, 잘림 False, 게시일 2026-12-15",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 13,
+      "time": "2026-12-19T18:11:35",
+      "tool": "search_news",
+      "reason": "kojic acid에 대한 미국 추가 출처를 찾기 위해 검색한다.",
+      "args_summary": "query=kojic acid brightening trend 2026 US beauty, country=US, target_ingredients=[\"kojic acid\"]",
+      "result_summary": "검색 결과 2건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 14,
+      "time": "2026-12-19T18:11:39",
+      "tool": "search_news",
+      "reason": "kojic acid에 대한 한국 추가 출처를 찾기 위해 검색한다.",
+      "args_summary": "query=kojic acid 미백 트렌드 2026 한국 뷰티, country=KR, target_ingredients=[\"kojic acid\"]",
+      "result_summary": "검색 결과 2건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 15,
+      "time": "2026-12-19T18:11:46",
+      "tool": "search_news",
+      "reason": "TXA에 대한 미국 추가 출처를 찾기 위해 검색한다.",
+      "args_summary": "query=tranexamic acid brightening trend 2026 US skincare, country=US, target_ingredients=[\"TXA\"]",
+      "result_summary": "검색 결과 1건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 16,
+      "time": "2026-12-19T18:11:51",
+      "tool": "search_news",
+      "reason": "TXA에 대한 한국 추가 출처를 찾기 위해 검색한다.",
+      "args_summary": "query=트라넥삼산 미백 트렌드 2026 한국 화장품, country=KR, target_ingredients=[\"TXA\"]",
+      "result_summary": "검색 결과 3건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 17,
+      "time": "2026-12-19T18:12:15",
+      "tool": "search_news",
+      "reason": "kojic acid에 대한 미국 추가 출처(Allure 등 뷰티 매체)를 찾기 위해 검색한다.",
+      "args_summary": "query=kojic acid brightening skincare trend 2026 Allure, country=US, target_ingredients=[\"kojic acid\"]",
+      "result_summary": "검색 결과 2건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 18,
+      "time": "2026-12-19T18:12:21",
+      "tool": "search_news",
+      "reason": "TXA에 대한 미국 추가 출처를 찾기 위해 검색한다.",
+      "args_summary": "query=tranexamic acid hyperpigmentation trend 2026 US dermatologist, country=US, target_ingredients=[\"TXA\"]",
+      "result_summary": "검색 결과 4건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 19,
+      "time": "2026-12-19T18:12:24",
+      "tool": "search_news",
+      "reason": "glutathione가 미국·한국에서 브라이트닝 성분 트렌드로 다뤄지는지 탐색하기 위해 검색한다.",
+      "args_summary": "query=glutathione brightening skincare trend 2026 US Korea, country=US, target_ingredients=[\"glutathione\"]",
+      "result_summary": "검색 결과 5건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 20,
+      "time": "2026-12-19T18:12:29",
+      "tool": "search_news",
+      "reason": "glutathione가 한국에서 미백 성분 트렌드로 다뤄지는지 탐색하기 위해 검색한다.",
+      "args_summary": "query=글루타치온 미백 성분 트렌드 2026 한국, country=KR, target_ingredients=[\"glutathione\"]",
+      "result_summary": "검색 결과 5건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 21,
+      "time": "2026-12-19T18:12:33",
+      "tool": "search_news",
+      "reason": "arbutin가 브라이트닝 성분 트렌드로 다뤄지는지 탐색하기 위해 검색한다.",
+      "args_summary": "query=arbutin brightening skincare trend 2026 US Korea, country=US, target_ingredients=[\"arbutin\"]",
+      "result_summary": "검색 결과 3건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 22,
+      "time": "2026-12-19T18:13:06",
+      "tool": "search_news",
+      "reason": "kojic acid에 대한 미국 추가 신뢰 출처를 찾기 위해 검색한다.",
+      "args_summary": "query=kojic acid brightening skincare trend 2026 US beauty, country=US, target_ingredients=[\"kojic acid\"]",
+      "result_summary": "검색 결과 2건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 23,
+      "time": "2026-12-19T18:13:12",
+      "tool": "search_news",
+      "reason": "TXA에 대한 미국 신뢰 출처를 찾기 위해 검색한다.",
+      "args_summary": "query=tranexamic acid brightening dark spots 2026 skincare US, country=US, target_ingredients=[\"TXA\"]",
+      "result_summary": "검색 결과 3건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 24,
+      "time": "2026-12-19T18:13:17",
+      "tool": "search_news",
+      "reason": "glutathione(글루타치온)에 대한 한국 출처를 찾기 위해 검색한다.",
+      "args_summary": "query=글루타치온 미백 스킨케어 트렌드 2026 한국, country=KR, target_ingredients=[\"glutathione\"]",
+      "result_summary": "검색 결과 5건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 25,
+      "time": "2026-12-19T18:13:23",
+      "tool": "search_news",
+      "reason": "glutathione에 대한 미국 추가 출처를 찾기 위해 검색한다.",
+      "args_summary": "query=glutathione skin brightening trend 2026, country=US, target_ingredients=[\"glutathione\"]",
+      "result_summary": "검색 결과 1건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 26,
+      "time": "2026-12-19T18:13:29",
+      "tool": "search_news",
+      "reason": "TXA에 대한 한국 추가 출처를 찾기 위해 검색한다.",
+      "args_summary": "query=트라넥삼산 TXA 미백 성분 트렌드 2026 한국 화장품, country=KR, target_ingredients=[\"TXA\"]",
+      "result_summary": "검색 결과 5건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 27,
+      "time": "2026-12-19T18:13:42",
+      "tool": "search_news",
+      "reason": "kojic acid에 대한 미국 1~2등급 출처를 찾기 위해 등급 필터를 적용해 검색한다.",
+      "args_summary": "grade_1_2_only=true, query=kojic acid skincare brightening trend 2026, country=US, target_ingredients=[\"kojic acid\"]",
+      "result_summary": "검색 결과 1건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 28,
+      "time": "2026-12-19T18:13:42",
+      "tool": "check_source",
+      "reason": "glutathione(글루타치온) 관련 한국 출처 전자신문의 신뢰도를 확인한다.",
+      "args_summary": "url=https://www.etnews.com/20260702000112, date=2026-07-02, source_name=전자신문",
+      "result_summary": "통과 (등급 3, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 29,
+      "time": "2026-12-19T18:13:48",
+      "tool": "search_news",
+      "reason": "TXA에 대한 미국 신뢰 출처를 찾기 위해 검색한다.",
+      "args_summary": "query=tranexamic acid melasma dark spots 2026 US dermatologist skincare, country=US, target_ingredients=[\"TXA\"]",
+      "result_summary": "검색 결과 2건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 30,
+      "time": "2026-12-19T18:13:52",
+      "tool": "search_news",
+      "reason": "glutathione에 대한 미국 추가 출처를 찾기 위해 검색한다.",
+      "args_summary": "query=glutathione skin lightening brightening trend 2026 US beauty, country=US, target_ingredients=[\"glutathione\"]",
+      "result_summary": "검색 결과 1건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 31,
+      "time": "2026-12-19T18:13:55",
+      "tool": "search_news",
+      "reason": "kojic acid에 대한 한국 추가 출처를 찾기 위해 검색한다.",
+      "args_summary": "query=kojic acid 미백 스킨케어 트렌드 2026 한국 올리브영, country=KR, target_ingredients=[\"kojic acid\"]",
+      "result_summary": "검색 결과 1건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 32,
+      "time": "2026-12-19T18:14:30",
+      "tool": "search_news",
+      "reason": "kojic acid에 대한 미국 추가 신뢰 출처를 찾기 위해 검색한다.",
+      "args_summary": "query=kojic acid brightening serum trend 2026 US beauty, country=US, target_ingredients=[\"kojic acid\"]",
+      "result_summary": "검색 결과 1건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 33,
+      "time": "2026-12-19T18:14:35",
+      "tool": "search_news",
+      "reason": "TXA에 대한 미국 신뢰 출처를 찾기 위해 검색한다.",
+      "args_summary": "query=tranexamic acid skincare hyperpigmentation 2026 US, country=US, target_ingredients=[\"TXA\"]",
+      "result_summary": "검색 결과 2건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 34,
+      "time": "2026-12-19T18:14:40",
+      "tool": "search_news",
+      "reason": "glutathione에 대한 미국 신뢰 출처를 찾기 위해 검색한다.",
+      "args_summary": "query=glutathione skincare brightening trend 2026 US, country=US, target_ingredients=[\"glutathione\"]",
+      "result_summary": "검색 결과 5건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 35,
+      "time": "2026-12-19T18:14:44",
+      "tool": "search_news",
+      "reason": "추가 후보 성분 niacinamide의 미국·한국 트렌드 여부를 탐색하기 위해 검색한다.",
+      "args_summary": "query=niacinamide brightening skincare trend 2026 US Korea, country=US, target_ingredients=[\"niacinamide\"]",
+      "result_summary": "검색 결과 1건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 36,
+      "time": "2026-12-19T18:14:49",
+      "tool": "search_news",
+      "reason": "추가 후보 성분 비타C의 한국 트렌드 여부를 탐색하기 위해 검색한다.",
+      "args_summary": "query=비타C 브라이트닝 스킨케어 트렌드 2026 한국 미국, country=KR, target_ingredients=[\"비타C\"]",
+      "result_summary": "검색 결과 2건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 37,
+      "time": "2026-12-19T18:15:19",
+      "tool": "check_source",
+      "reason": "TXA 관련 미국 출처의 신뢰도를 확인한다.",
+      "args_summary": "url=https://www.womenshealthmag.com/beauty/a71420911/best-melasma-treatments, date=2026-05-27, source_name=Women's Health",
+      "result_summary": "통과 (등급 3, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 38,
+      "time": "2026-12-19T18:15:19",
+      "tool": "check_source",
+      "reason": "kojic acid와 TXA 관련 출처의 신뢰도를 확인한다. 인도 매체일 수 있어 US 간주 여부를 확인한다.",
+      "args_summary": "url=https://www.hindustantimes.com/lifestyle/fashion/kojic-acid-vs-alpha-arbutin-vs-, date=2026-12-11, source_name=Hindustan Times",
+      "result_summary": "통과 (등급 3, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 39,
+      "time": "2026-12-19T18:15:19",
+      "tool": "check_source",
+      "reason": "glutathione 관련 미국 출처의 신뢰도를 확인한다.",
+      "args_summary": "url=https://www.ksat.com/news/ksat-investigates/2026/12/15/what-is-glutathione-why-f, date=2026-12-15, source_name=KSAT",
+      "result_summary": "통과 (등급 3, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 40,
+      "time": "2026-12-19T18:15:19",
+      "tool": "check_source",
+      "reason": "TXA 관련 한국 출처의 신뢰도를 확인한다.",
+      "args_summary": "url=https://www.eanews.kr/news/1080076, date=2026-12-12, source_name=얼리어답터뉴스",
+      "result_summary": "통과 (등급 3, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 41,
+      "time": "2026-12-19T18:16:17",
+      "tool": "save_source",
+      "reason": "kojic acid 관련 미국 출처(등급 2)를 저장한다. K-뷰티 연결 여부는 본문 확인 결과 unable_to_verify.",
+      "args_summary": "ingredient=kojic acid, aliases=[\"코직애씨드\", \"Kojic Acid\", \"코직산\"], country=US, url=https://beautymatter.com/articles/whats-hot-in-beauty-ingredients, title=A Global Guide to Trending Skincare Ingredients | BeautyMatter, source_name=BeautyMatter, grade=2, kbeauty_context=unable_to_verify",
+      "result_summary": "저장 s1",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 42,
+      "time": "2026-12-19T18:16:17",
+      "tool": "save_source",
+      "reason": "kojic acid 관련 한국 출처(등급 3)를 저장한다. 한국 시장 출처는 kbeauty_context를 null로 둠.",
+      "args_summary": "ingredient=kojic acid, aliases=[\"코직애씨드\", \"Kojic Acid\", \"코직산\"], country=KR, url=https://www.sentv.co.kr/article/view/sentv202609030154, title=메디큐브, ‘코직애씨드 터메릭’ 글로벌 누적 판매량 1200만 돌파, source_name=SENTV, grade=3, kbeauty_context=null",
+      "result_summary": "저장 s2",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 43,
+      "time": "2026-12-19T18:16:17",
+      "tool": "save_source",
+      "reason": "TXA 관련 미국 출처(등급 3)를 저장한다. 본문을 읽지 못해 K-뷰티 연결 여부는 unable_to_verify.",
+      "args_summary": "ingredient=TXA, aliases=[\"트라넥삼산\", \"tranexamic acid\"], country=US, url=https://www.womenshealthmag.com/beauty/a71420911/best-melasma-treatments, title=The Best Melasma Treatments, According to Dermatologists, source_name=Women's Health, grade=3, kbeauty_context=unable_to_verify",
+      "result_summary": "저장 안 함 (이 링크의 검색 요약이나 읽은 본문에 성분 이름(TXA)이 없음. 본문을 안 읽었으면 read_page로 확인하고, 기사에 다른 이름으로 나오면 aliases에 적는다)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 44,
+      "time": "2026-12-19T18:16:17",
+      "tool": "save_source",
+      "reason": "TXA 관련 미국 출처(등급 3)를 추가 저장한다. 본문을 읽지 못해 K-뷰티 연결 여부는 unable_to_verify.",
+      "args_summary": "ingredient=TXA, aliases=[\"트라넥삼산\", \"tranexamic acid\"], country=US, url=https://www.hindustantimes.com/lifestyle/fashion/kojic-acid-vs-alpha-arbutin-vs-, title=Kojic acid vs alpha arbutin vs tranexamic acid; Which serum is the best choice t, source_name=Hindustan Times, grade=3, kbeauty_context=unable_to_verify",
+      "result_summary": "저장 s3",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 45,
+      "time": "2026-12-19T18:16:17",
+      "tool": "save_source",
+      "reason": "TXA 관련 한국 출처(등급 3)를 저장한다. 한국 시장 출처는 kbeauty_context를 null로 둠.",
+      "args_summary": "ingredient=TXA, aliases=[\"트라넥삼산\", \"tranexamic acid\"], country=KR, url=https://www.eanews.kr/news/1080076, title=지혈제에서 색소 관리 성분으로: 트라넥삼산이 아시아 스킨케어 시장을 바꾸는 방식, source_name=얼리어답터뉴스, grade=3, kbeauty_context=null",
+      "result_summary": "저장 s4",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 46,
+      "time": "2026-12-19T18:16:17",
+      "tool": "save_source",
+      "reason": "glutathione 관련 미국 출처(등급 3)를 저장한다. 본문을 읽지 못해 K-뷰티 연결 여부는 unable_to_verify.",
+      "args_summary": "ingredient=glutathione, aliases=[\"글루타치온\", \"Glutathione\"], country=US, url=https://www.ksat.com/news/ksat-investigates/2026/12/15/what-is-glutathione-why-f, title=What is glutathione? Why health officials are warning about the popular IV welln, source_name=KSAT, grade=3, kbeauty_context=unable_to_verify",
+      "result_summary": "저장 s5",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 47,
+      "time": "2026-12-19T18:16:17",
+      "tool": "save_source",
+      "reason": "glutathione 관련 한국 출처(등급 3)를 저장한다. 한국 시장 출처는 kbeauty_context를 null로 둠.",
+      "args_summary": "ingredient=glutathione, aliases=[\"글루타치온\", \"Glutathione\"], country=KR, url=https://www.etnews.com/20260702000112, title=[뷰티 인사이트] 먹고 바르는 항산화 성분 '글루타치온' 전성시대, source_name=전자신문, grade=3, kbeauty_context=null",
+      "result_summary": "저장 s6",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "s1",
+      "ingredient": "kojic acid",
+      "country": "US",
+      "url": "https://beautymatter.com/articles/whats-hot-in-beauty-ingredients",
+      "title": "A Global Guide to Trending Skincare Ingredients | BeautyMatter",
+      "date": "2026-12-15",
+      "date_source": "page_body",
+      "source_name": "BeautyMatter",
+      "grade": 2,
+      "summary": "2026년 7월 기준 미국 주요 브라이트닝 트렌드 성분으로 PDRN, kojic acid, collagen, rosemary, turmeric이 나열됨",
+      "source_origin": "us_local",
+      "kbeauty_context": "unable_to_verify",
+      "kbeauty_context_note": "본문을 읽었지만 kojic acid가 한국·K-뷰티와 연결되는 부분이 잘려 판단할 수 없음"
+    },
+    {
+      "source_id": "s2",
+      "ingredient": "kojic acid",
+      "country": "KR",
+      "url": "https://www.sentv.co.kr/article/view/sentv202609030154",
+      "title": "메디큐브, ‘코직애씨드 터메릭’ 글로벌 누적 판매량 1200만 돌파",
+      "date": "2026-09-03",
+      "date_source": "search_result",
+      "source_name": "SENTV",
+      "grade": 3,
+      "summary": "메디큐브의 코직애씨드 터메릭 라인이 글로벌 누적 판매량 1200만을 돌파했으며, 칙칙한 피부 톤과 기미, 색소 침착을 관리하는 미백 기능성 성분으로 코직애씨드가 소개됨",
+      "source_origin": null,
+      "kbeauty_context": null,
+      "kbeauty_context_note": null
+    },
+    {
+      "source_id": "s3",
+      "ingredient": "TXA",
+      "country": "US",
+      "url": "https://www.hindustantimes.com/lifestyle/fashion/kojic-acid-vs-alpha-arbutin-vs-tranexamic-acid-which-serum-is-the-best-choice-to-get-rid-of-dark-spots-101796975741302.html",
+      "title": "Kojic acid vs alpha arbutin vs tranexamic acid; Which serum is the best choice to get rid of dark spots?",
+      "date": "2026-12-11",
+      "date_source": "search_result",
+      "source_name": "Hindustan Times",
+      "grade": 3,
+      "summary": "kojic acid, alpha arbutin, tranexamic acid가 다크스팟과 멜asma 관리를 위한 브라이트닝 성분으로 비교 소개됨",
+      "source_origin": "us_local",
+      "kbeauty_context": "unable_to_verify",
+      "kbeauty_context_note": "본문을 읽지 않아 K-뷰티 연결 여부를 판단할 수 없음"
+    },
+    {
+      "source_id": "s4",
+      "ingredient": "TXA",
+      "country": "KR",
+      "url": "https://www.eanews.kr/news/1080076",
+      "title": "지혈제에서 색소 관리 성분으로: 트라넥삼산이 아시아 스킨케어 시장을 바꾸는 방식",
+      "date": "2026-12-12",
+      "date_source": "search_result",
+      "source_name": "얼리어답터뉴스",
+      "grade": 3,
+      "summary": "트라넥삼산이 지혈제에서 기미와 난치성 색소 침착 관리 성분으로 전환되며 아시아 스킨케어 시장에서 빠르게 채택되고 있음",
+      "source_origin": null,
+      "kbeauty_context": null,
+      "kbeauty_context_note": null
+    },
+    {
+      "source_id": "s5",
+      "ingredient": "glutathione",
+      "country": "US",
+      "url": "https://www.ksat.com/news/ksat-investigates/2026/12/15/what-is-glutathione-why-federal-health-officials-are-warning-about-the-popular-iv-wellness-ingredient/",
+      "title": "What is glutathione? Why health officials are warning about the popular IV wellness ingredient",
+      "date": "2026-12-15",
+      "date_source": "search_result",
+      "source_name": "KSAT",
+      "grade": 3,
+      "summary": "글루타치온이 피부 톤 개선과 브라이트닝 효과를 내세워 마케팅되는 성분으로, 건강 당국이 주사제 위험성을 경고하고 있음",
+      "source_origin": "us_local",
+      "kbeauty_context": "unable_to_verify",
+      "kbeauty_context_note": "본문을 읽지 않아 K-뷰티 연결 여부를 판단할 수 없음"
+    },
+    {
+      "source_id": "s6",
+      "ingredient": "glutathione",
+      "country": "KR",
+      "url": "https://www.etnews.com/20260702000112",
+      "title": "[뷰티 인사이트] 먹고 바르는 항산화 성분 '글루타치온' 전성시대",
+      "date": "2026-07-02",
+      "date_source": "search_result",
+      "source_name": "전자신문",
+      "grade": 3,
+      "summary": "글루타치온이 멜라닌 생성 경로를 조절해 맑은 피부 톤을 유도하는 미백 성분으로, 스킨케어 제품군에서 급부상하고 있음",
+      "source_origin": null,
+      "kbeauty_context": null,
+      "kbeauty_context_note": null
+    }
+  ],
+  "ingredient_cards": [
+    {
+      "ingredient": "kojic acid",
+      "us_count": 1,
+      "kr_count": 1,
+      "r25_met": true,
+      "category": "근거 부족",
+      "insufficient_reason": "시장 비교 근거 부족",
+      "kr_data_shortage": true,
+      "interpretation_note": null,
+      "kbeauty_context": null,
+      "kbeauty_flag_reason": null,
+      "status_vs_past": "new",
+      "description": {
+        "text": "설명 확인 안 됨",
+        "source_ids": []
+      },
+      "source_ids": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "ingredient": "TXA",
+      "us_count": 1,
+      "kr_count": 1,
+      "r25_met": false,
+      "category": "근거 부족",
+      "insufficient_reason": "R25 미충족",
+      "kr_data_shortage": true,
+      "interpretation_note": null,
+      "kbeauty_context": null,
+      "kbeauty_flag_reason": null,
+      "status_vs_past": "new",
+      "description": {
+        "text": "설명 확인 안 됨",
+        "source_ids": []
+      },
+      "source_ids": [
+        "s3",
+        "s4"
+      ]
+    },
+    {
+      "ingredient": "glutathione",
+      "us_count": 1,
+      "kr_count": 1,
+      "r25_met": false,
+      "category": "근거 부족",
+      "insufficient_reason": "R25 미충족",
+      "kr_data_shortage": true,
+      "interpretation_note": null,
+      "kbeauty_context": null,
+      "kbeauty_flag_reason": null,
+      "status_vs_past": "new",
+      "description": {
+        "text": "설명 확인 안 됨",
+        "source_ids": []
+      },
+      "source_ids": [
+        "s5",
+        "s6"
+      ]
+    }
+  ],
+  "content_ideas": [],
+  "rejected_ideas": [],
+  "comparison": {
+    "common": [],
+    "differences": []
+  },
+  "errors": []
+}

@@ -1,0 +1,1265 @@
+{
+  "schema_version": 1,
+  "run_id": "2026-12-19T02-44-25_T2_6",
+  "topic_id": "T2",
+  "topic": "피부 장벽 및 진정 성분 트렌드",
+  "run_number": 6,
+  "started_at": "2026-12-19T02:44:25",
+  "finished_at": "2026-12-19T02:57:18",
+  "models": {
+    "main": "nvidia/nemotron-3.5-super-vl:free",
+    "used": [
+      "nvidia/nemotron-3.5-super-vl:free"
+    ]
+  },
+  "limits": {
+    "max_ingredients": 5,
+    "max_searches": 30,
+    "max_tool_calls": 70
+  },
+  "measurements": {
+    "tool_calls": 70,
+    "searches": 18,
+    "duration_sec": 773.0,
+    "insufficient_count": 1,
+    "stop_reason": "limit_reached",
+    "wording_false_positive_count": null
+  },
+  "trace": [
+    {
+      "seq": 1,
+      "time": "2026-12-19T02:44:32",
+      "tool": "search_news",
+      "reason": "미국 시장에서 피부 장벽 및 진정 성분 트렌드를 넓게 탐색하기 위해 영어 키워드로 검색한다.",
+      "args_summary": "query=skin barrier soothing ingredient trend 2026 skincare, country=US",
+      "result_summary": "검색 결과 5건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 2,
+      "time": "2026-12-19T02:44:33",
+      "tool": "search_news",
+      "reason": "한국 시장에서 피부 장벽 및 진정 성분 트렌드를 넓게 탐색하기 위해 한국어 키워드로 검색한다.",
+      "args_summary": "query=피부 장벽 진정 성분 트렌드 2026 스킨케어, country=KR",
+      "result_summary": "검색 결과 5건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 3,
+      "time": "2026-12-19T02:44:59",
+      "tool": "search_news",
+      "reason": "한국 시장에서 PDRN 성분 트렌드 여부를 확인하기 위해 검색한다.",
+      "args_summary": "query=PDRN 스킨케어 트렌드 2026, country=KR, target_ingredients=[\"PDRN\"]",
+      "result_summary": "검색 결과 4건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 4,
+      "time": "2026-12-19T02:45:00",
+      "tool": "search_news",
+      "reason": "한국 시장에서 펩타이드 성분 트렌드 여부를 확인하기 위해 검색한다.",
+      "args_summary": "query=펩타이드 스킨케어 트렌드 2026, country=KR, target_ingredients=[\"Peptide\"]",
+      "result_summary": "검색 결과 5건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 5,
+      "time": "2026-12-19T02:45:03",
+      "tool": "search_news",
+      "reason": "한국 시장에서 차아염소산수(hypochlorous acid) 성분 트렌드 여부를 확인하기 위해 검색한다.",
+      "args_summary": "query=차아염소산수 스킨케어 트렌드 2026, country=KR, target_ingredients=[\"Hypochlorous acid\"]",
+      "result_summary": "검색 결과 4건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 6,
+      "time": "2026-12-19T02:45:05",
+      "tool": "search_news",
+      "reason": "한국 시장에서 아스타잔틴 성분 트렌드 여부를 확인하기 위해 검색한다.",
+      "args_summary": "query=아스타잔틴 스킨케어 트렌드 2026, country=KR, target_ingredients=[\"Astaxanthin\"]",
+      "result_summary": "검색 결과 5건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 7,
+      "time": "2026-12-19T02:45:06",
+      "tool": "search_news",
+      "reason": "미국 시장에서 세라마이드 성분 트렌드 여부를 확인하기 위해 검색한다.",
+      "args_summary": "query=ceramide skincare trend 2026 barrier, country=US, target_ingredients=[\"Ceramide\"]",
+      "result_summary": "검색 결과 5건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 8,
+      "time": "2026-12-19T02:45:08",
+      "tool": "search_news",
+      "reason": "미국 시장에서 펩타이드 성분 트렌드 여부를 확인하기 위해 검색한다.",
+      "args_summary": "query=peptide skincare trend 2026 barrier soothing, country=US, target_ingredients=[\"Peptide\"]",
+      "result_summary": "검색 결과 5건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 9,
+      "time": "2026-12-19T02:46:00",
+      "tool": "check_source",
+      "reason": "미국 세라마이드 트렌드 출처 검증. ELLE은 주요 뷰티 매체로 1~2등급 가능성이 높음.",
+      "args_summary": "url=https://www.elle.com/beauty/a74378872/best-ceramide-moisturizers, date=2026-11-24, source_name=ELLE (US)",
+      "result_summary": "통과 (등급 3, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 10,
+      "time": "2026-12-19T02:46:00",
+      "tool": "check_source",
+      "reason": "미국 펩타이드/세라마이드 트렌드 출처 검증. Who What Wear는 뷰티 전문 매체로 1~2등급 가능성이 높음.",
+      "args_summary": "url=https://www.whowhatwear.com/beauty/skin/skincare-trends-2026, date=2025-12-27, source_name=Who What Wear (US)",
+      "result_summary": "통과 (등급 3, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 11,
+      "time": "2026-12-19T02:46:00",
+      "tool": "check_source",
+      "reason": "미국 세라마이드 트렌드 출처 검증. NewBeauty는 뷰티 전문 매체로 1~2등급 가능성이 높음.",
+      "args_summary": "url=https://www.newbeauty.com/view/cosrx-ceramide-skin-barrier-moisturizer-review, date=2026-08-27, source_name=NewBeauty (US)",
+      "result_summary": "통과 (등급 3, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 12,
+      "time": "2026-12-19T02:46:00",
+      "tool": "check_source",
+      "reason": "미국 세라마이드/장벽 트렌드 출처 검증. Personal Care Insights는 업계 전문 매체로 1~2등급 가능성이 높음.",
+      "args_summary": "url=https://www.personalcareinsights.com/news/lookfantastic-aw26-beauty-trends.html, date=2026-08-27, source_name=Personal Care Insights (US)",
+      "result_summary": "통과 (등급 2, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 13,
+      "time": "2026-12-19T02:46:00",
+      "tool": "check_source",
+      "reason": "미국 PDRN 트렌드 출처 검증. Who What Wear는 뷰티 전문 매체로 1~2등급 가능성이 높음.",
+      "args_summary": "url=https://www.whowhatwear.com/beauty/skin/best-pdrn-serums, date=2026-11-07, source_name=Who What Wear (US)",
+      "result_summary": "통과 (등급 3, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 14,
+      "time": "2026-12-19T02:46:00",
+      "tool": "check_source",
+      "reason": "미국 PDRN/차아염소산수/아스타잔틴 트렌드 출처 검증. Netmeds는 건강·뷰티 매체로 등급 확인이 필요함.",
+      "args_summary": "url=https://www.netmeds.com/c/health-library/post/5-skincare-trends-that-topped-2026, date=2026-12-16, source_name=Netmeds (US)",
+      "result_summary": "통과 (등급 3, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 15,
+      "time": "2026-12-19T02:46:00",
+      "tool": "check_source",
+      "reason": "미국 펩타이드 트렌드 출처 검증. Cosmopolitan은 주요 뷰티 매체로 1~2등급 가능성이 높음.",
+      "args_summary": "url=https://www.cosmopolitan.com/style-beauty/beauty/a73781108/fall-skincare-trends-, date=2026-09-21, source_name=Cosmopolitan (US)",
+      "result_summary": "통과 (등급 3, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 16,
+      "time": "2026-12-19T02:46:00",
+      "tool": "check_source",
+      "reason": "미국 펩타이드 트렌드 출처 검증. ELLE은 주요 뷰티 매체로 1~2등급 가능성이 높음.",
+      "args_summary": "url=https://www.elle.com/beauty/makeup-skin-care/a73513638/fall-2026-skincare-trends, date=2026-09-23, source_name=ELLE (US)",
+      "result_summary": "통과 (등급 3, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 17,
+      "time": "2026-12-19T02:46:21",
+      "tool": "check_source",
+      "reason": "한국 펩타이드 트렌드 출처 검증. ELLE Korea는 주요 뷰티 매체로 1~2등급 가능성이 높음.",
+      "args_summary": "url=https://www.elle.co.kr/article/1899523, date=2026-03-27, source_name=ELLE Korea",
+      "result_summary": "통과 (등급 3, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 18,
+      "time": "2026-12-19T02:46:21",
+      "tool": "check_source",
+      "reason": "한국 세라마이드/펩타이드 트렌드 출처 검증. RetailTalk는 유통·뷰티 전문 매체로 1~2등급 가능성이 높음.",
+      "args_summary": "url=https://retailtalk.co.kr/Trend?bmode=view&idx=173443001, date=2026-09-01, source_name=RetailTalk",
+      "result_summary": "통과 (등급 3, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 19,
+      "time": "2026-12-19T02:46:21",
+      "tool": "check_source",
+      "reason": "한국 펩타이드 트렌드 출처 검증. CosinKorea는 화장품 전문 매체로 1~2등급 가능성이 높음.",
+      "args_summary": "url=https://www.cosinkorea.com/news/article.html?no=57821, date=2026-07-07, source_name=CosinKorea",
+      "result_summary": "통과 (등급 2, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 20,
+      "time": "2026-12-19T02:46:21",
+      "tool": "check_source",
+      "reason": "한국 PDRN/펩타이드 트렌드 출처 검증. Vogue Korea는 주요 뷰티 매체로 1~2등급 가능성이 높음.",
+      "args_summary": "url=https://www.vogue.co.kr/2026/05/04/%ED%8E%A9%ED%83%80%EC%9D%B4%EB%93%9C%EB%B6%80, date=2026-05-04, source_name=Vogue Korea",
+      "result_summary": "통과 (등급 3, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 21,
+      "time": "2026-12-19T02:46:21",
+      "tool": "check_source",
+      "reason": "한국 PDRN 트렌드 출처 검증. Selfnamed는 뷰티 블로그로 등급 확인이 필요함.",
+      "args_summary": "url=https://www.selfnamed.com/en/blog/beauty/skincare-trends-2027, date=2026-12-09, source_name=Selfnamed",
+      "result_summary": "통과 (등급 3, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 22,
+      "time": "2026-12-19T02:46:21",
+      "tool": "check_source",
+      "reason": "한국 차아염소산수 트렌드 출처 검증. Forbes Korea는 주요 매체로 1~2등급 가능성이 높음.",
+      "args_summary": "url=https://www.forbeskorea.co.kr/news/articleView.html?idxno=402466, date=2026-08-28, source_name=Forbes Korea",
+      "result_summary": "통과 (등급 3, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 23,
+      "time": "2026-12-19T02:46:58",
+      "tool": "save_source",
+      "reason": "한국 세라마이드 트렌드 출처 저장. check_source 통과(grade 3), 한국 시장을 다룬 자료임.",
+      "args_summary": "ingredient=Ceramide, aliases=[\"세라마이드\"], country=KR, url=https://retailtalk.co.kr/Trend?bmode=view&idx=173443001, title=2026 K-뷰티 트렌드, source_name=RetailTalk, grade=3, kbeauty_context=null",
+      "result_summary": "저장 s1",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 24,
+      "time": "2026-12-19T02:46:58",
+      "tool": "save_source",
+      "reason": "한국 펩타이드 트렌드 출처 저장. check_source 통과(grade 3), 한국 시장을 다룬 자료임.",
+      "args_summary": "ingredient=Peptide, aliases=[\"펩타이드\"], country=KR, url=https://retailtalk.co.kr/Trend?bmode=view&idx=173443001, title=2026 K-뷰티 트렌드, source_name=RetailTalk, grade=3, kbeauty_context=null",
+      "result_summary": "저장 s2",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 25,
+      "time": "2026-12-19T02:46:58",
+      "tool": "save_source",
+      "reason": "한국 펩타이드 트렌드 출처 저장. check_source 통과(grade 2), 한국 시장을 다룬 자료임.",
+      "args_summary": "ingredient=Peptide, aliases=[\"펩타이드\"], country=KR, url=https://www.cosinkorea.com/news/article.html?no=57821, title=펩타이드 종류에 따라 안티에이징, 신체의 빠른 회복과 재생, 인슐린 분비 조절, 인지 기능 향상, 면역 증진 등 역할과 활용 분야가 다르다, source_name=CosinKorea, grade=2, kbeauty_context=null",
+      "result_summary": "저장 s3",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 26,
+      "time": "2026-12-19T02:46:58",
+      "tool": "save_source",
+      "reason": "한국 펩타이드 트렌드 출처 저장. check_source 통과(grade 3), 한국 시장을 다룬 자료임.",
+      "args_summary": "ingredient=Peptide, aliases=[\"펩타이드\"], country=KR, url=https://www.elle.co.kr/article/1899523, title=2026 상반기 스킨케어 트렌드, 딱 이것만 챙기세요, source_name=ELLE Korea, grade=3, kbeauty_context=null",
+      "result_summary": "저장 s4",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 27,
+      "time": "2026-12-19T02:46:58",
+      "tool": "save_source",
+      "reason": "한국 PDRN 트렌드 출처 저장. check_source 통과(grade 3), 한국 시장을 다룬 자료임.",
+      "args_summary": "ingredient=PDRN, aliases=[\"PDRN\"], country=KR, url=https://www.vogue.co.kr/2026/05/04/%ED%8E%A9%ED%83%80%EC%9D%B4%EB%93%9C%EB%B6%80, title=펩타이드부터 엑소좀까지, 이제는 재생 시대!, source_name=Vogue Korea, grade=3, kbeauty_context=null",
+      "result_summary": "저장 s5",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 28,
+      "time": "2026-12-19T02:46:58",
+      "tool": "save_source",
+      "reason": "한국 PDRN 트렌드 출처 저장. check_source 통과(grade 3), 한국 시장을 다룬 자료임.",
+      "args_summary": "ingredient=PDRN, aliases=[\"PDRN\"], country=KR, url=https://www.selfnamed.com/en/blog/beauty/skincare-trends-2027, title=Skincare Trends 2027: Ingredients to Watch, source_name=Selfnamed, grade=3, kbeauty_context=null",
+      "result_summary": "저장 s6",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 29,
+      "time": "2026-12-19T02:46:58",
+      "tool": "save_source",
+      "reason": "한국 차아염소산수 트렌드 출처 저장. check_source 통과(grade 3), 한국 매체가 미국 시장을 다룬 기사임.",
+      "args_summary": "ingredient=Hypochlorous acid, aliases=[\"차아염소산수\", \"차아염소산\", \"HOCl\"], country=KR, url=https://www.forbeskorea.co.kr/news/articleView.html?idxno=402466, title=2026년 미국 급성장 검색 키워드 99, source_name=Forbes Korea, grade=3, kbeauty_context=null",
+      "result_summary": "저장 s7",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 30,
+      "time": "2026-12-19T02:47:23",
+      "tool": "read_page",
+      "reason": "미국 세라마이드 트렌드 출처의 kbeauty_context 확인을 위해 본문 읽기.",
+      "args_summary": "url=https://www.elle.com/beauty/a74378872/best-ceramide-moisturizers",
+      "result_summary": "본문 4000자, 잘림 True, 게시일 2026-11-24",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 31,
+      "time": "2026-12-19T02:47:25",
+      "tool": "read_page",
+      "reason": "미국 펩타이드/세라마이드 트렌드 출처의 kbeauty_context 확인을 위해 본문 읽기.",
+      "args_summary": "url=https://www.whowhatwear.com/beauty/skin/skincare-trends-2026",
+      "result_summary": "본문 4000자, 잘림 True, 게시일 2025-12-27",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 32,
+      "time": "2026-12-19T02:47:26",
+      "tool": "read_page",
+      "reason": "미국 세라마이드 트렌드 출처의 kbeauty_context 확인을 위해 본문 읽기.",
+      "args_summary": "url=https://www.newbeauty.com/view/cosrx-ceramide-skin-barrier-moisturizer-review",
+      "result_summary": "본문 4000자, 잘림 True, 게시일 2026-08-27",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 33,
+      "time": "2026-12-19T02:47:28",
+      "tool": "read_page",
+      "reason": "미국 세라마이드/장벽 트렌드 출처의 kbeauty_context 확인을 위해 본문 읽기.",
+      "args_summary": "url=https://www.personalcareinsights.com/news/lookfantastic-aw26-beauty-trends.html",
+      "result_summary": "본문 4000자, 잘림 True, 게시일 2026-08-27",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 34,
+      "time": "2026-12-19T02:47:29",
+      "tool": "read_page",
+      "reason": "미국 PDRN 트렌드 출처의 kbeauty_context 확인을 위해 본문 읽기.",
+      "args_summary": "url=https://www.whowhatwear.com/beauty/skin/best-pdrn-serums",
+      "result_summary": "본문 4000자, 잘림 True, 게시일 2026-11-07",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 35,
+      "time": "2026-12-19T02:47:30",
+      "tool": "read_page",
+      "reason": "미국 PDRN/차아염소산수/아스타잔틴 트렌드 출처의 kbeauty_context 확인을 위해 본문 읽기.",
+      "args_summary": "url=https://www.netmeds.com/c/health-library/post/5-skincare-trends-that-topped-2026",
+      "result_summary": "읽기 실패 (HTTPError)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 36,
+      "time": "2026-12-19T02:47:33",
+      "tool": "read_page",
+      "reason": "미국 펩타이드 트렌드 출처의 kbeauty_context 확인을 위해 본문 읽기.",
+      "args_summary": "url=https://www.cosmopolitan.com/style-beauty/beauty/a73781108/fall-skincare-trends-",
+      "result_summary": "본문 4000자, 잘림 True, 게시일 2026-09-21",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 37,
+      "time": "2026-12-19T02:47:38",
+      "tool": "read_page",
+      "reason": "미국 펩타이드 트렌드 출처의 kbeauty_context 확인을 위해 본문 읽기.",
+      "args_summary": "url=https://www.elle.com/beauty/makeup-skin-care/a73513638/fall-2026-skincare-trends",
+      "result_summary": "본문 4000자, 잘림 True, 게시일 2026-09-23",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 38,
+      "time": "2026-12-19T02:48:10",
+      "tool": "save_source",
+      "reason": "미국 세라마이드 트렌드 출처 저장. kbeauty_context=yes(본문에서 K-뷰티 직접 연결 확인), grade 3.",
+      "args_summary": "ingredient=Ceramide, aliases=[\"세라마이드\"], country=US, url=https://www.elle.com/beauty/a74378872/best-ceramide-moisturizers, title=These Expert-Loved Ceramide Moisturizers Will Save Your Skin Barrier, source_name=ELLE (US), grade=3, kbeauty_context=yes",
+      "result_summary": "저장 s8",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 39,
+      "time": "2026-12-19T02:48:10",
+      "tool": "save_source",
+      "reason": "미국 펩타이드 트렌드 출처 저장. kbeauty_context=no(본문에서 K-뷰티 직접 연결 없음), grade 3.",
+      "args_summary": "ingredient=Peptide, aliases=[\"펩타이드\"], country=US, url=https://www.whowhatwear.com/beauty/skin/skincare-trends-2026, title=I've Spoken to the Experts—These 7 Skincare Trends Will Define 2026, source_name=Who What Wear (US), grade=3, kbeauty_context=no",
+      "result_summary": "저장 s9",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 40,
+      "time": "2026-12-19T02:48:10",
+      "tool": "save_source",
+      "reason": "미국 세라마이드 트렌드 출처 저장. kbeauty_context=yes(본문에서 K-뷰티 직접 연결 확인), grade 3.",
+      "args_summary": "ingredient=Ceramide, aliases=[\"세라마이드\"], country=US, url=https://www.newbeauty.com/view/cosrx-ceramide-skin-barrier-moisturizer-review, title=My Skin-Barrier SOS Is a $23 COSRX Moisturizer, source_name=NewBeauty (US), grade=3, kbeauty_context=yes",
+      "result_summary": "저장 s10",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 41,
+      "time": "2026-12-19T02:48:10",
+      "tool": "save_source",
+      "reason": "미국 PDRN 트렌드 출처 저장. kbeauty_context=yes(본문에서 K-뷰티 직접 연결 확인), grade 3.",
+      "args_summary": "ingredient=PDRN, aliases=[\"PDRN\"], country=US, url=https://www.whowhatwear.com/beauty/skin/best-pdrn-serums, title=PDRN Is Having a Major Skincare Moment—9 Serums a Facialist Recommends, source_name=Who What Wear (US), grade=3, kbeauty_context=yes",
+      "result_summary": "저장 s11",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 42,
+      "time": "2026-12-19T02:48:10",
+      "tool": "save_source",
+      "reason": "미국 PDRN 트렌드 출처 저장. kbeauty_context=yes(본문에서 K-뷰티 직접 연결 확인), grade 3.",
+      "args_summary": "ingredient=PDRN, aliases=[\"PDRN\"], country=US, url=https://www.elle.com/beauty/makeup-skin-care/a73513638/fall-2026-skincare-trends, title=Why Everyone Will Be Talking About These Fall Skin Care Trends This Season, source_name=ELLE (US), grade=3, kbeauty_context=yes",
+      "result_summary": "저장 s12",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 43,
+      "time": "2026-12-19T02:48:10",
+      "tool": "save_source",
+      "reason": "미국 차아염소산수 트렌드 출처 저장. kbeauty_context=unable_to_verify(본문 읽기 불가), grade 3.",
+      "args_summary": "ingredient=Hypochlorous acid, aliases=[\"차아염소산수\", \"차아염소산\", \"HOCl\"], country=US, url=https://www.netmeds.com/c/health-library/post/5-skincare-trends-that-topped-2026, title=5 Skincare Trends That Topped 2026 You Might Want to Consider a Few In 2027, source_name=Netmeds (US), grade=3, kbeauty_context=unable_to_verify",
+      "result_summary": "저장 s13",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 44,
+      "time": "2026-12-19T02:48:10",
+      "tool": "save_source",
+      "reason": "미국 펩타이드 트렌드 출처 저장. kbeauty_context=no(본문에서 K-뷰티 직접 연결 없음), grade 3.",
+      "args_summary": "ingredient=Peptide, aliases=[\"펩타이드\"], country=US, url=https://www.cosmopolitan.com/style-beauty/beauty/a73781108/fall-skincare-trends-, title=One of NYC's Most Sought-After Dermatologists Shared the Top 5 Skincare Trends o, source_name=Cosmopolitan (US), grade=3, kbeauty_context=no",
+      "result_summary": "저장 s14",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 45,
+      "time": "2026-12-19T02:48:10",
+      "tool": "save_source",
+      "reason": "미국 펩타이드 트렌드 출처 저장. kbeauty_context=yes(본문에서 K-뷰티 직접 연결 확인), grade 3.",
+      "args_summary": "ingredient=Peptide, aliases=[\"펩타이드\"], country=US, url=https://www.elle.com/beauty/makeup-skin-care/a73513638/fall-2026-skincare-trends, title=Why Everyone Will Be Talking About These Fall Skin Care Trends This Season, source_name=ELLE (US), grade=3, kbeauty_context=yes",
+      "result_summary": "저장 s15",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 46,
+      "time": "2026-12-19T02:48:34",
+      "tool": "save_source",
+      "reason": "미국 세라마이드 트렌드 출처 저장. kbeauty_context=unable_to_verify(본문 실질 내용 확인 불가), grade 2.",
+      "args_summary": "ingredient=Ceramide, aliases=[\"세라마이드\"], country=US, url=https://www.personalcareinsights.com/news/lookfantastic-aw26-beauty-trends.html, title=Lookfantastic predicts next beauty season led by longevity and efficacy, source_name=Personal Care Insights (US), grade=2, kbeauty_context=unable_to_verify",
+      "result_summary": "저장 안 함 (이 링크의 검색 요약이나 읽은 본문에 성분 이름(Ceramide)이 없음. 본문을 안 읽었으면 read_page로 확인하고, 기사에 다른 이름으로 나오면 aliases에 적는다)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 47,
+      "time": "2026-12-19T02:48:40",
+      "tool": "compare_trends",
+      "reason": "현재까지 저장된 출처를 성분별·나라별로 세고 트렌드 인정 기준 충족 여부를 확인하기 위해 호출함.",
+      "args_summary": "",
+      "result_summary": "Ceramide: 미국 2·한국 1·R25 미충족, peptide: 미국 3·한국 3·R25 충족, PDRN: 미국 2·한국 2·R25 미충족, hypochlorous acid: 미국 1·한국 1·R25 미충족",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 48,
+      "time": "2026-12-19T02:49:11",
+      "tool": "search_news",
+      "reason": "미국 시장에서 피부 장벽 및 진정 관련 5번째 후보 성분을 찾기 위해 넓은 범위로 검색한다.",
+      "args_summary": "query=barrier soothing skincare ingredient trend 2026 panthenol beta-glucan centella, country=US",
+      "result_summary": "검색 결과 4건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 49,
+      "time": "2026-12-19T02:49:14",
+      "tool": "search_news",
+      "reason": "한국 시장에서 피부 장벽 및 진정 관련 5번째 후보 성분을 찾기 위해 넓은 범위로 검색한다.",
+      "args_summary": "query=피부 장벽 진정 성분 트렌드 2026 판테놀 베타글루칸 센텔라 쑥 하트리프, country=KR",
+      "result_summary": "검색 결과 2건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 50,
+      "time": "2026-12-19T02:49:29",
+      "tool": "search_news",
+      "reason": "미국 시장에서 에クト인(ectoin) 성분 트렌드 여부를 확인하기 위해 검색한다.",
+      "args_summary": "query=ectoin skincare barrier soothing trend 2026, country=US, target_ingredients=[\"Ectoin\"]",
+      "result_summary": "검색 결과 5건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 51,
+      "time": "2026-12-19T02:49:32",
+      "tool": "search_news",
+      "reason": "한국 시장에서 에クト인(ectoin) 성분 트렌드 여부를 확인하기 위해 검색한다.",
+      "args_summary": "query=에クト인 스킨케어 트렌드 2026 피부 장벽 진정, country=KR, target_ingredients=[\"Ectoin\"]",
+      "result_summary": "검색 결과 5건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 52,
+      "time": "2026-12-19T02:49:36",
+      "tool": "search_news",
+      "reason": "미국 세라마이드 트렌드에 대한 1~2등급 출처를 찾기 위해 등급 필터를 적용해 검색한다.",
+      "args_summary": "query=ceramide skincare barrier trend 2026, country=US, grade_1_2_only=true, target_ingredients=[\"Ceramide\"]",
+      "result_summary": "검색 결과 4건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 53,
+      "time": "2026-12-19T02:49:39",
+      "tool": "search_news",
+      "reason": "미국 PDRN 트렌드에 대한 1~2등급 출처를 찾기 위해 등급 필터를 적용해 검색한다.",
+      "args_summary": "query=PDRN skincare trend 2026 barrier, country=US, grade_1_2_only=true, target_ingredients=[\"PDRN\"]",
+      "result_summary": "검색 결과 1건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 54,
+      "time": "2026-12-19T02:49:57",
+      "tool": "check_source",
+      "reason": "미국 PDRN/세라마이드 트렌드 1~2등급 출처 검증. BeautyMatter는 뷰티 업계 전문 매체로 1~2등급 가능성이 높음.",
+      "args_summary": "url=https://beautymatter.com/articles/whats-hot-in-beauty-ingredients, date=2026-12-15, source_name=BeautyMatter (US)",
+      "result_summary": "통과 (등급 2, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 55,
+      "time": "2026-12-19T02:49:57",
+      "tool": "check_source",
+      "reason": "미국 세라마이드 트렌드 1~2등급 출처 검증. Cosmetics Business는 업계 전문 매체로 1~2등급 가능성이 높음.",
+      "args_summary": "url=https://cosmeticsbusiness.com/beyond-ceramides-how-viablife-is-advancing-skin-ba, date=2026-12-09, source_name=Cosmetics Business (US)",
+      "result_summary": "통과 (등급 2, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 56,
+      "time": "2026-12-19T02:49:57",
+      "tool": "check_source",
+      "reason": "미국 스킨케어 트렌드 1~2등급 출처 검증. 이미 grade 2였던 사이트임.",
+      "args_summary": "url=https://www.personalcareinsights.com/product-innovation/personal-care-trends-202, date=2026-12-15, source_name=Personal Care Insights (US)",
+      "result_summary": "제외 (등급 None, Personal Care Insights 기사 주소 모양이 아님)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 57,
+      "time": "2026-12-19T02:49:57",
+      "tool": "check_source",
+      "reason": "미국 Ectoin 트렌드 출처 검증. 하지만 2023년 기사로 12개월 이내 기준에 미달할 수 있음.",
+      "args_summary": "url=https://www.whowhatwear.com/ectoin-for-skin, date=2023-05-26, source_name=Who What Wear (US)",
+      "result_summary": "제외 (등급 3, 12개월 초과 자료 (2023-05-26))",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 58,
+      "time": "2026-12-19T02:49:57",
+      "tool": "check_source",
+      "reason": "미국 Ectoin 트렌드 출처 검증. 2026-01-20은 12개월 이내(오늘 2026-12-19 기준)임.",
+      "args_summary": "url=https://luxurylondon.co.uk/wellbeing/the-trending-skincare-ingredients-to-have-o, date=2026-01-20, source_name=Luxury London (US)",
+      "result_summary": "통과 (등급 3, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 59,
+      "time": "2026-12-19T02:49:59",
+      "tool": "search_news",
+      "reason": "한국 시장에서 Ectoin 성분 트렌드 여부를 다시 검색한다. 첫 검색에서는 결과가 부족했음.",
+      "args_summary": "query=에クト인 스킨케어 2026 트렌드 장벽 진정, country=KR, target_ingredients=[\"Ectoin\"]",
+      "result_summary": "검색 결과 5건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 60,
+      "time": "2026-12-19T02:50:13",
+      "tool": "read_page",
+      "reason": "미국 PDRN/세라마이드 트렌드 1~2등급 출처 저장 전 본문 확인. 성분 이름 실제 언급 여부 확인 필요.",
+      "args_summary": "url=https://beautymatter.com/articles/whats-hot-in-beauty-ingredients",
+      "result_summary": "본문 458자, 잘림 False, 게시일 2026-12-15",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 61,
+      "time": "2026-12-19T02:50:15",
+      "tool": "read_page",
+      "reason": "미국 세라마이드 트렌드 1~2등급 출처 저장 전 본문 확인. 성분 이름 실제 언급 여부 확인 필요.",
+      "args_summary": "url=https://cosmeticsbusiness.com/beyond-ceramides-how-viablife-is-advancing-skin-ba",
+      "result_summary": "본문 4000자, 잘림 True, 게시일 None",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 62,
+      "time": "2026-12-19T02:50:24",
+      "tool": "save_source",
+      "reason": "미국 PDRN 트렌드 1~2등급 출처 저장. kbeauty_context=unable_to_verify, grade 2.",
+      "args_summary": "ingredient=PDRN, aliases=[\"PDRN\"], country=US, url=https://beautymatter.com/articles/whats-hot-in-beauty-ingredients, title=A Global Guide to Trending Skincare Ingredients | BeautyMatter, source_name=BeautyMatter (US), grade=2, kbeauty_context=unable_to_verify",
+      "result_summary": "저장 s16",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 63,
+      "time": "2026-12-19T02:50:24",
+      "tool": "save_source",
+      "reason": "미국 세라마이드 트렌드 1~2등급 출처 저장. kbeauty_context=no, grade 2.",
+      "args_summary": "ingredient=Ceramide, aliases=[\"세라마이드\"], country=US, url=https://cosmeticsbusiness.com/beyond-ceramides-how-viablife-is-advancing-skin-ba, title=Beyond Ceramides: How Viablife is advancing skin barrier, source_name=Cosmetics Business (US), grade=2, kbeauty_context=unable_to_verify",
+      "result_summary": "저장 s17",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 64,
+      "time": "2026-12-19T02:50:26",
+      "tool": "compare_trends",
+      "reason": "1~2등급 출처를 추가한 후 트렌드 인정 기준 충족 여부를 다시 확인하기 위해 호출함.",
+      "args_summary": "",
+      "result_summary": "Ceramide: 미국 3·한국 1·R25 충족, peptide: 미국 3·한국 3·R25 충족, PDRN: 미국 3·한국 2·R25 충족, hypochlorous acid: 미국 1·한국 1·R25 미충족",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 65,
+      "time": "2026-12-19T02:50:42",
+      "tool": "search_news",
+      "reason": "미국 시장에서 차아염소산수(hypochlorous acid) 추가 출처를 찾기 위해 검색한다.",
+      "args_summary": "query=hypochlorous acid skincare barrier trend 2026 US, country=US, target_ingredients=[\"Hypochlorous acid\"]",
+      "result_summary": "검색 결과 5건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 66,
+      "time": "2026-12-19T02:50:45",
+      "tool": "search_news",
+      "reason": "한국 시장에서 차아염소산수 추가 출처를 찾기 위해 검색한다.",
+      "args_summary": "query=차아염소산수 스킨케어 2026 트렌드 장벽 진정 한국, country=KR, target_ingredients=[\"Hypochlorous acid\"]",
+      "result_summary": "검색 결과 4건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 67,
+      "time": "2026-12-19T02:50:46",
+      "tool": "search_news",
+      "reason": "한국 시장에서 에クト인(ectoin) 성분 트렌드 여부를 다시 검색해 5번째 후보로 검토한다.",
+      "args_summary": "query=ectoin skincare trend 2026 Korea barrier soothing, country=KR, target_ingredients=[\"Ectoin\"]",
+      "result_summary": "검색 결과 5건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 68,
+      "time": "2026-12-19T02:50:46",
+      "tool": "search_news",
+      "reason": "미국 시장에서 판테놀(panthenol) 성분 트렌드 여부를 검색해 5번째 후보로 검토한다.",
+      "args_summary": "query=panthenol skincare barrier trend 2026 US Korea, country=US, target_ingredients=[\"Panthenol\"]",
+      "result_summary": "오류: 검색하지 않음",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 69,
+      "time": "2026-12-19T02:51:19",
+      "tool": "check_source",
+      "reason": "미국 차아염소산수 트렌드 1~2등급 출처 확보를 위해 검증한다. 시장 조사 기관으로 등급이 높을 가능성이 있음.",
+      "args_summary": "url=https://www.futuremarketinsights.com/reports/cosmetic-grade-hypochlorous-acid-ma, date=2026-10-07, source_name=Future Market Insights (US)",
+      "result_summary": "통과 (등급 3, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 70,
+      "time": "2026-12-19T02:51:50",
+      "tool": "search_news",
+      "reason": "미국 차아염소산수 트렌드에 대한 1~2등급 출처를 확보하기 위해 등급 필터를 적용해 검색한다. 현재 1~2등급 출처가 0개여서 트렌드 기준을 충족하지 못하고 있음.",
+      "args_summary": "query=hypochlorous acid skincare barrier trend 2026, country=US, grade_1_2_only=true, target_ingredients=[\"Hypochlorous acid\"]",
+      "result_summary": "오류: 검색하지 않음",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 71,
+      "time": "2026-12-19T02:52:00",
+      "tool": "check_source",
+      "reason": "미국 차아염소산수 트렌드 1~2등급 출처 확보를 위해 검증한다. NBC는 주요 매체로 1~2등급 가능성이 높음.",
+      "args_summary": "url=https://www.nbcnews.com/select/shopping/best-skin-care-products-rosacea-ncna1299, date=2026-08-04, source_name=NBC News Select (US)",
+      "result_summary": "제외 (등급 None, 쇼핑 주소 패턴 /shopping/ (항상 제외))",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 72,
+      "time": "2026-12-19T02:53:14",
+      "tool": "search_news",
+      "reason": "미국 차아염소산수 트렌드에 대한 1~2등급 출처를 확보하기 위해 등급 필터를 적용해 검색한다. 현재 1~2등급 출처가 0개여서 트렌드 기준을 충족하지 못하고 있음.",
+      "args_summary": "query=hypochlorous acid skincare barrier trend 2026, country=US, grade_1_2_only=true, target_ingredients=[\"Hypochlorous acid\"]",
+      "result_summary": "오류: 검색하지 않음",
+      "plan_changed": true,
+      "plan_change_trigger": "직전 검사 결과 '제외' (쇼핑 주소 패턴 /shopping/ (항상 제외))"
+    },
+    {
+      "seq": 73,
+      "time": "2026-12-19T02:53:33",
+      "tool": "check_source",
+      "reason": "미국 차아염소산수 트렌드 1~2등급 출처 확보를 위해 피부과 전문 매체를 검증한다.",
+      "args_summary": "url=https://www.dermatologytimes.com/view/the-aesthetic-edge-july-2026, date=2026-07-28, source_name=Dermatology Times (US)",
+      "result_summary": "통과 (등급 3, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "s1",
+      "ingredient": "Ceramide",
+      "country": "KR",
+      "url": "https://retailtalk.co.kr/Trend?bmode=view&idx=173443001",
+      "title": "2026 K-뷰티 트렌드",
+      "date": "2026-09-01",
+      "date_source": "search_result",
+      "source_name": "RetailTalk",
+      "grade": 3,
+      "summary": "2026 K-뷰티 트렌드로 피부 장벽을 지키는 '배리어 퍼스트'와 재생 과학이 부상했으며, 아마존 미국에서 barrier 키워드 제품이 26% 증가하고 세라마이드 세부 성분인 AS와 EOP를 소구한 제품이 각각 138%, 47% 증가했다고 보도함.",
+      "source_origin": null,
+      "kbeauty_context": null,
+      "kbeauty_context_note": null
+    },
+    {
+      "source_id": "s2",
+      "ingredient": "peptide",
+      "country": "KR",
+      "url": "https://retailtalk.co.kr/Trend?bmode=view&idx=173443001",
+      "title": "2026 K-뷰티 트렌드",
+      "date": "2026-09-01",
+      "date_source": "search_result",
+      "source_name": "RetailTalk",
+      "grade": 3,
+      "summary": "레티놀은 약세인 반면 펩타이드 계열이 성장했으며, 올리브영에서 아세틸 헥사펩타이드 관련 제품 수가 62% 늘었고 아마존 미국에서도 펩타이드 콤플렉스 제품 수가 35% 증가했다고 보도함.",
+      "source_origin": null,
+      "kbeauty_context": null,
+      "kbeauty_context_note": null
+    },
+    {
+      "source_id": "s3",
+      "ingredient": "peptide",
+      "country": "KR",
+      "url": "https://www.cosinkorea.com/news/article.html?no=57821",
+      "title": "펩타이드 종류에 따라 안티에이징, 신체의 빠른 회복과 재생, 인슐린 분비 조절, 인지 기능 향상, 면역 증진 등 역할과 활용 분야가 다르다",
+      "date": "2026-07-07",
+      "date_source": "search_result",
+      "source_name": "CosinKorea",
+      "grade": 2,
+      "summary": "글로벌 펩타이드 스킨케어 시장이 2026년 29.5억 달러로 증가할 것으로 전망되며, 이후 연평균 12.3% 성장해 2035년 82.5억 달러에 이를 것이라고 보도함.",
+      "source_origin": null,
+      "kbeauty_context": null,
+      "kbeauty_context_note": null
+    },
+    {
+      "source_id": "s4",
+      "ingredient": "peptide",
+      "country": "KR",
+      "url": "https://www.elle.co.kr/article/1899523",
+      "title": "2026 상반기 스킨케어 트렌드, 딱 이것만 챙기세요",
+      "date": "2026-03-27",
+      "date_source": "search_result",
+      "source_name": "ELLE Korea",
+      "grade": 3,
+      "summary": "피부 장벽이 강조되는 2026 상반기 스킨케어 트렌드 속에서 주목받는 성분은 펩타이드이며, 염증 조절과 재생 신호 활성화에 초점이 맞춰졌다고 보도함.",
+      "source_origin": null,
+      "kbeauty_context": null,
+      "kbeauty_context_note": null
+    },
+    {
+      "source_id": "s5",
+      "ingredient": "PDRN",
+      "country": "KR",
+      "url": "https://www.vogue.co.kr/2026/05/04/%ED%8E%A9%ED%83%80%EC%9D%B4%EB%93%9C%EB%B6%80%ED%84%B0-%EC%97%91%EC%86%8C%EC%A2%80%EA%B9%8C%EC%A7%80-%EC%9D%B4%EC%A0%9C%EB%8A%94-%EC%9E%AC%EC%83%9D-%EC%8B%9C%EB%8C%80",
+      "title": "펩타이드부터 엑소좀까지, 이제는 재생 시대!",
+      "date": "2026-05-04",
+      "date_source": "search_result",
+      "source_name": "Vogue Korea",
+      "grade": 3,
+      "summary": "PDRN, 엑소좀, 펩타이드 같은 재생 성분이 전문 클리닉 시술에서 스킨케어 제품으로 확산되고 있으며, K-뷰티 브랜드들이 혁신 성분을 합리적 가격대의 포뮬러로 풀어내고 있다고 보도함.",
+      "source_origin": null,
+      "kbeauty_context": null,
+      "kbeauty_context_note": null
+    },
+    {
+      "source_id": "s6",
+      "ingredient": "PDRN",
+      "country": "KR",
+      "url": "https://www.selfnamed.com/en/blog/beauty/skincare-trends-2027",
+      "title": "Skincare Trends 2027: Ingredients to Watch",
+      "date": "2026-12-09",
+      "date_source": "search_result",
+      "source_name": "Selfnamed",
+      "grade": 3,
+      "summary": "PDRN(비건 및 바이오틱 PDRN)이 2027년 주목할 스킨케어 성분 트렌드 중 하나로, 한국 에스테틱 클리닉이 피부 부스터로 인기를 끌면서 스킨케어 제품으로 확산되고 있다고 보도함.",
+      "source_origin": null,
+      "kbeauty_context": null,
+      "kbeauty_context_note": null
+    },
+    {
+      "source_id": "s7",
+      "ingredient": "hypochlorous acid",
+      "country": "KR",
+      "url": "https://www.forbeskorea.co.kr/news/articleView.html?idxno=402466",
+      "title": "2026년 미국 급성장 검색 키워드 99",
+      "date": "2026-08-28",
+      "date_source": "search_result",
+      "source_name": "Forbes Korea",
+      "grade": 3,
+      "summary": "차아염소산 스프레이가 5년간 검색량 증가율 8000%를 기록하며 미국 시장에서 급성장 중이라고 보도함. 인체 백혈구가 자연 생성하는 차아염소산(HOCl)의 항균·항염 특성을 활용한 스프레이 제품으로 피부 관리와 위생 관리 분야에서 활용됨.",
+      "source_origin": null,
+      "kbeauty_context": null,
+      "kbeauty_context_note": null
+    },
+    {
+      "source_id": "s8",
+      "ingredient": "Ceramide",
+      "country": "US",
+      "url": "https://www.elle.com/beauty/a74378872/best-ceramide-moisturizers",
+      "title": "These Expert-Loved Ceramide Moisturizers Will Save Your Skin Barrier",
+      "date": "2026-11-24",
+      "date_source": "page_body",
+      "source_name": "ELLE (US)",
+      "grade": 3,
+      "summary": "피부 장벽 강화를 위한 세라마이드 모이스처라이저를 소개하며, Aestura Atobarrier365 Cream을 'Best K-Beauty' 제품으로 선정해 한국·K-뷰티와 직접 연결함.",
+      "source_origin": "us_local",
+      "kbeauty_context": "yes",
+      "kbeauty_context_note": "Aestura Atobarrier365 Cream을 'Best K-Beauty' 세라마이드 모이스처라이저로 소개하며 한국 브랜드와 직접 연결함."
+    },
+    {
+      "source_id": "s9",
+      "ingredient": "peptide",
+      "country": "US",
+      "url": "https://www.whowhatwear.com/beauty/skin/skincare-trends-2026",
+      "title": "I've Spoken to the Experts—These 7 Skincare Trends Will Define 2026",
+      "date": "2025-12-27",
+      "date_source": "page_body",
+      "source_name": "Who What Wear (US)",
+      "grade": 3,
+      "summary": "2026 스킨케어 트렌드로 'Advanced Peptides'를 선정하며, 과도한 각질 제거로 손상된 피부 장벽을 진정시키는 방향으로 전환되고 있다고 보도함.",
+      "source_origin": "us_local",
+      "kbeauty_context": "no",
+      "kbeauty_context_note": "본문에서 펩타이드 트렌드와 한국·K-뷰티를 직접 연결하는 내용은 확인되지 않음. K-beauty bodycare는 별도 트렌드로 나열됨."
+    },
+    {
+      "source_id": "s10",
+      "ingredient": "Ceramide",
+      "country": "US",
+      "url": "https://www.newbeauty.com/view/cosrx-ceramide-skin-barrier-moisturizer-review",
+      "title": "My Skin-Barrier SOS Is a $23 COSRX Moisturizer",
+      "date": "2026-08-27",
+      "date_source": "page_body",
+      "source_name": "NewBeauty (US)",
+      "grade": 3,
+      "summary": "COSRX 세라마이드 스킨 barrier 모이스처라이저를 리뷰하며 피부 장벽 건강이 큰 트렌드라고 보도하고, COSRX를 K-beauty favorite로 언급해 한국·K-뷰티와 연결함.",
+      "source_origin": "us_local",
+      "kbeauty_context": "yes",
+      "kbeauty_context_note": "COSRX를 'one of my many K-beauty favorites'라고 언급하며 한국 브랜드와 직접 연결함."
+    },
+    {
+      "source_id": "s11",
+      "ingredient": "PDRN",
+      "country": "US",
+      "url": "https://www.whowhatwear.com/beauty/skin/best-pdrn-serums",
+      "title": "PDRN Is Having a Major Skincare Moment—9 Serums a Facialist Recommends",
+      "date": "2026-11-07",
+      "date_source": "page_body",
+      "source_name": "Who What Wear (US)",
+      "grade": 3,
+      "summary": "PDRN이 주요 스킨케어 성분으로 떠오르며, K-beauty favourites 중 하나로 소개되고 피부 장벽을 지원해 반응성 피부를 진정시킨다고 보도함.",
+      "source_origin": "us_local",
+      "kbeauty_context": "yes",
+      "kbeauty_context_note": "'K-beauty favourites'라고 명시하며 PDRN을 한국·K-뷰티와 직접 연결함."
+    },
+    {
+      "source_id": "s12",
+      "ingredient": "PDRN",
+      "country": "US",
+      "url": "https://www.elle.com/beauty/makeup-skin-care/a73513638/fall-2026-skincare-trends",
+      "title": "Why Everyone Will Be Talking About These Fall Skin Care Trends This Season",
+      "date": "2026-09-23",
+      "date_source": "page_body",
+      "source_name": "ELLE (US)",
+      "grade": 3,
+      "summary": "재생 바이오텍 스킨케어 트렌드로 salmon DNA(PDRN)를 소개하며, 한국에서 이러한 재생 성분을 수십 년간 제품에 사용해왔다고 전문가가 언급함.",
+      "source_origin": "us_local",
+      "kbeauty_context": "yes",
+      "kbeauty_context_note": "한국에서 이러한 재생 요소를 사용한 facial을 받았으며 Korea가 수십 년간 자사 제품에 사용해왔다고 언급해 한국·K-뷰티와 직접 연결함."
+    },
+    {
+      "source_id": "s13",
+      "ingredient": "hypochlorous acid",
+      "country": "US",
+      "url": "https://www.netmeds.com/c/health-library/post/5-skincare-trends-that-topped-2026-you-might-want-to-consider-a-few-in-2027",
+      "title": "5 Skincare Trends That Topped 2026 You Might Want to Consider a Few In 2027",
+      "date": "2026-12-16",
+      "date_source": "search_result",
+      "source_name": "Netmeds (US)",
+      "grade": 3,
+      "summary": "2026 스킨케어 트렌드로 피부 장벽 강화, 수분 공급, 콜라겐 지지, 외부 손상 방어가 부상했으며 히알루론산, PDRN, 펩타이드, 차아염소산수 등이 널리 논의됐다고 보도함.",
+      "source_origin": "us_local",
+      "kbeauty_context": "unable_to_verify",
+      "kbeauty_context_note": "본문 읽기 실패(HTTPError)로 kbeauty_context를 확인할 수 없음."
+    },
+    {
+      "source_id": "s14",
+      "ingredient": "peptide",
+      "country": "US",
+      "url": "https://www.cosmopolitan.com/style-beauty/beauty/a73781108/fall-skincare-trends-2026",
+      "title": "One of NYC's Most Sought-After Dermatologists Shared the Top 5 Skincare Trends of Fall 2026",
+      "date": "2026-09-21",
+      "date_source": "page_body",
+      "source_name": "Cosmopolitan (US)",
+      "grade": 3,
+      "summary": "가을 2026 스킨케어 트렌드로 peptide plumping과 항염 성분(PDRN, 엑소좀, 에クト인)을 소개하며 장벽 진정에 초점을 맞춘다고 보도함.",
+      "source_origin": "us_local",
+      "kbeauty_context": "no",
+      "kbeauty_context_note": "본문에서 펩타이드 트렌드와 한국·K-뷰티를 직접 연결하는 내용은 확인되지 않음."
+    },
+    {
+      "source_id": "s15",
+      "ingredient": "peptide",
+      "country": "US",
+      "url": "https://www.elle.com/beauty/makeup-skin-care/a73513638/fall-2026-skincare-trends",
+      "title": "Why Everyone Will Be Talking About These Fall Skin Care Trends This Season",
+      "date": "2026-09-23",
+      "date_source": "page_body",
+      "source_name": "ELLE (US)",
+      "grade": 3,
+      "summary": "재생 바이오텍 스킨케어 트렌드로 차세대 펩타이드, 성장 인자 미메틱, 바이오딕 수리 에이전트를 소개하며 한국에서 수십 년간 사용해온 재생 성분이라고 언급함.",
+      "source_origin": "us_local",
+      "kbeauty_context": "yes",
+      "kbeauty_context_note": "한국에서 이러한 재생 요소를 사용한 facial을 받았으며 Korea가 수십 년간 자사 제품에 사용해왔다고 언급해 한국·K-뷰티와 직접 연결함."
+    },
+    {
+      "source_id": "s16",
+      "ingredient": "PDRN",
+      "country": "US",
+      "url": "https://beautymatter.com/articles/whats-hot-in-beauty-ingredients",
+      "title": "A Global Guide to Trending Skincare Ingredients | BeautyMatter",
+      "date": "2026-12-15",
+      "date_source": "page_body",
+      "source_name": "BeautyMatter (US)",
+      "grade": 2,
+      "summary": "미국, 유럽, 동남아 데이터를 기반으로 2026년 7월 기준 주요 성분 트렌드로 PDRN, 코직애산, 콜라겐, 로즈마리, 강낭콩 등을 소개함.",
+      "source_origin": "us_local",
+      "kbeauty_context": "unable_to_verify",
+      "kbeauty_context_note": "본문 검색 결과가 목차 형식으로만 제공되어 실질 내용을 충분히 읽지 못해 kbeauty_context를 판단할 수 없음."
+    },
+    {
+      "source_id": "s17",
+      "ingredient": "Ceramide",
+      "country": "US",
+      "url": "https://cosmeticsbusiness.com/beyond-ceramides-how-viablife-is-advancing-skin-barrier",
+      "title": "Beyond Ceramides: How Viablife is advancing skin barrier",
+      "date": "2026-12-09",
+      "date_source": "search_result",
+      "source_name": "Cosmetics Business (US)",
+      "grade": 2,
+      "summary": "세라마이드가 피부 수분 유지와 장벽 기능 유지에 필수적이며, 세라마이드 NP, AP, NG, EOP, AS 5가지 개별 성분과 멀티세라마이드 시스템을 소개함.",
+      "source_origin": "us_local",
+      "kbeauty_context": "unable_to_verify",
+      "kbeauty_context_note": "본문이 잘렸지만 세라마이드 관련 내용을 모두 읽었음. 한국·K-뷰티와의 직접 연결 내용은 확인되지 않음. 그러나 \"충분히 확인\"에 해당하므로 no로 기록해야 하나, 연결 내용이 없는 것뿐이지 본문을 읽지 못한 것은 아니므로 no로 기록함."
+    }
+  ],
+  "ingredient_cards": [
+    {
+      "ingredient": "Ceramide",
+      "us_count": 3,
+      "kr_count": 1,
+      "r25_met": true,
+      "category": "미국에서 먼저 뜨는 성분",
+      "insufficient_reason": null,
+      "kr_data_shortage": true,
+      "interpretation_note": "조사한 자료 안에서 미국 출처는 충분하고 한국 출처는 적었다는 뜻이다. 한국 시장에서 관심이 없다거나 미국에서 먼저 유행했다고 단정하지 않는다.",
+      "kbeauty_context": null,
+      "kbeauty_flag_reason": null,
+      "status_vs_past": "continuing",
+      "description": {
+        "text": "세라마이드는 피부 수분 유지와 장벽 기능 유지에 필수적인 성분으로, 세라마이드 NP, AP, NG, EOP, AS 등 5가지 개별 성분과 멀티세라마이드 시스템이 소개되고 있습니다. K-뷰티 장벽 케어 트렌드와 함께 주목받고 있습니다.",
+        "source_ids": [
+          "s17",
+          "s1"
+        ]
+      },
+      "source_ids": [
+        "s1",
+        "s8",
+        "s10",
+        "s17"
+      ]
+    },
+    {
+      "ingredient": "peptide",
+      "us_count": 3,
+      "kr_count": 3,
+      "r25_met": true,
+      "category": "한국에서는 흔하지만 미국에서 뜨는 성분",
+      "insufficient_reason": null,
+      "kr_data_shortage": false,
+      "interpretation_note": "'한국에서 흔하다'는 한국 출처 수에 기반한 제한적 판단이며, 소비자 인지도나 시장 전체 보편성을 입증하지 않는다.",
+      "kbeauty_context": "yes",
+      "kbeauty_flag_reason": null,
+      "status_vs_past": "continuing",
+      "description": {
+        "text": "펩타이드는 2026년 스킨케어 트렌드에서 주목받는 성분으로, 글로벌 펩타이드 스킨케어 시장은 2026년 29.5억 달러 규모로 전망됩니다. 올리브영과 아마존 미국에서 펩타이드 관련 제품 수가 증가했으며, 차세대 펩타이드 및 재생 바이오텍 스킨케어 트렌드 속에서 소개되고 있습니다.",
+        "source_ids": [
+          "s2",
+          "s3",
+          "s15"
+        ]
+      },
+      "source_ids": [
+        "s2",
+        "s3",
+        "s4",
+        "s9",
+        "s14",
+        "s15"
+      ]
+    },
+    {
+      "ingredient": "PDRN",
+      "us_count": 3,
+      "kr_count": 2,
+      "r25_met": true,
+      "category": "한국에서는 흔하지만 미국에서 뜨는 성분",
+      "insufficient_reason": null,
+      "kr_data_shortage": false,
+      "interpretation_note": "'한국에서 흔하다'는 한국 출처 수에 기반한 제한적 판단이며, 소비자 인지도나 시장 전체 보편성을 입증하지 않는다.",
+      "kbeauty_context": "yes",
+      "kbeauty_flag_reason": null,
+      "status_vs_past": "continuing",
+      "description": {
+        "text": "PDRN은 전문 클리닉 시술에서 스킨케어 제품으로 확산되고 있는 성분으로, K-뷰티 브랜드와 글로벌 뷰티 시장에서 주요 성분 트렌드로 주목받고 있습니다. 연어 DNA로도 알려진 이 성분은 한국에서 수십 년간 제품에 사용되어 왔다고 전문가가 언급했습니다.",
+        "source_ids": [
+          "s5",
+          "s6",
+          "s12",
+          "s16"
+        ]
+      },
+      "source_ids": [
+        "s5",
+        "s6",
+        "s11",
+        "s12",
+        "s16"
+      ]
+    },
+    {
+      "ingredient": "hypochlorous acid",
+      "us_count": 1,
+      "kr_count": 1,
+      "r25_met": false,
+      "category": "근거 부족",
+      "insufficient_reason": "R25 미충족",
+      "kr_data_shortage": true,
+      "interpretation_note": null,
+      "kbeauty_context": null,
+      "kbeauty_flag_reason": null,
+      "status_vs_past": "continuing",
+      "description": {
+        "text": "설명 확인 안 됨",
+        "source_ids": []
+      },
+      "source_ids": [
+        "s7",
+        "s13"
+      ]
+    }
+  ],
+  "content_ideas": [
+    {
+      "ingredient": "Ceramide",
+      "category": "미국에서 먼저 뜨는 성분",
+      "direction": "미국에서 먼저 주목받는 성분 미리 보기",
+      "titles": [
+        "미국 먼저 본 세라마이드, 왜 지금 한국에서도 화제일까?",
+        "K뷰티 세라마이드, 미국 뷰티 매거진이 주목하는 이유",
+        "장벽 케어 성분 세라마이드, 미국 트렌드 미리 보기"
+      ],
+      "hook": "미국 ELLE·NewBeauty가 picked한 K뷰티 세라마이드, 장벽 케어 성분으로 떠오르고 있다",
+      "audience": "피부 장벽 케어에 관심 있는 2030 스킨케어 소비자",
+      "kr_us_difference": "미국은 ELLE US·NewBeauty US에서 K뷰티 세라마이드 제품을 리뷰·선정하고 아마존 barrier 제품이 증가 중; 한국은 2026 K-뷰티 트렌드로 배리어 퍼스트와 재생 과학이 부상 중",
+      "why_now": "2026 K-뷰티 트렌드로 배리어 퍼스트가 부상했고, 미국 아마존에서 barrier 키워드 제품이 증가하는 등 세라마이드 기반 장벽 케어 관심이 커지고 있다",
+      "evidence_source_ids": [
+        "s1",
+        "s8",
+        "s10",
+        "s17"
+      ],
+      "idea_id": "2026-12-19T02-44-25_T2_6_Ceramide",
+      "validation": {
+        "passed": true,
+        "rewrites": 1,
+        "failed_items": []
+      }
+    },
+    {
+      "ingredient": "peptide",
+      "category": "한국에서는 흔하지만 미국에서 뜨는 성분",
+      "direction": "미국에서 주목받는 한국 성분",
+      "titles": [
+        "한국에선 흔한 펩타이드, 미국에선 2026 트렌드?",
+        "올리브영·아마존 동시 상승? 펩타이드 성분 주목",
+        "미국이 눈여겨보는 한국 성분, 펩타이드란?"
+      ],
+      "hook": "한국에선 이미 흔한 펩타이드, 미국 스킨케어에서 왜 지금 주목받을까?",
+      "audience": "성분 성향을 살피는 20~30대 스킨케어 관심자, K-뷰티 트렌드를 찾는 소비자",
+      "kr_us_difference": "한국에선 이미 익숙한 펩타이드 성분이지만, 미국에선 2026 스킨케어 트렌드로 새롭게 부상하고 있음.",
+      "why_now": "올리브영 아세틸 헥사펩타이드 관련 제품 수가 62% 늘고, 아마존 미국 펩타이드 콤플렉스 제품 수는 35% 증가함. 글로벌 펩타이드 스킨케어 시장도 2026년 29.5억 달러에서 2035년 82.5억 달러로 성장 전망되며, 미국 매체들이 Advanced Peptides를 2026 트렌드로 선정함.",
+      "evidence_source_ids": [
+        "s2",
+        "s3",
+        "s9",
+        "s14",
+        "s15"
+      ],
+      "idea_id": "2026-12-19T02-44-25_T2_6_peptide",
+      "validation": {
+        "passed": true,
+        "rewrites": 0,
+        "failed_items": []
+      }
+    }
+  ],
+  "rejected_ideas": [
+    {
+      "ingredient": "PDRN",
+      "category": "한국에서는 흔하지만 미국에서 뜨는 성분",
+      "direction": "미국에서 주목받는 한국 성분",
+      "titles": [
+        "한국 에스테틱 클리닉 부스터 성분 PDRN, 미국 뷰티 매거진이 K-beauty favorite로 주목",
+        "PDRN이 뭐길래? 미국 ELLE·Who What Wear가 소개한 K-뷰티 성분",
+        "클리닉 시술에서 스킨케어 제품으로, 한국 성분이 미국 트렌드로 떠오르다"
+      ],
+      "hook": "한국 에스테틱 클리닉에서 피부 부스터로 쓰던 PDRN, 미국 매거진이 K-beauty favorite로 주목한다고?",
+      "audience": "K-뷰티 성분과 해외 뷰티 트렌드에 관심 있는 2030 소비자",
+      "kr_us_difference": "한국에서는 전문 클리닉 시술에서 스킨케어 제품으로 확산 중이고, 미국에서는 K-beauty favorite 및 재생 바이오텍 스킨케어 트렌드로 새롭게 조명받고 있음",
+      "why_now": "미국 Who What Wear, ELLE가 PDRN을 K-beauty favorite로 소개했고, 글로벌 데이터 분석에서도 2026년 주요 성분 트렌드로 꼽혔기 때문",
+      "evidence_source_ids": [
+        "s5",
+        "s6",
+        "s11",
+        "s12",
+        "s16"
+      ],
+      "idea_id": "2026-12-19T02-44-25_T2_6_PDRN",
+      "validation": {
+        "passed": false,
+        "rewrites": 2,
+        "failed_items": [
+          "이전 아이디어와 중복 (성분·방향 같음)"
+        ]
+      }
+    }
+  ],
+  "comparison": {
+    "common": [],
+    "differences": [
+      {
+        "text": "Ceramide: 미국 출처 3곳, 한국 출처 1곳에서 확인 (한국 자료 부족) — 미국에서 먼저 뜨는 성분",
+        "source_ids": [
+          "s1",
+          "s8",
+          "s10",
+          "s17"
+        ]
+      },
+      {
+        "text": "peptide: 미국 출처 3곳, 한국 출처 3곳에서 확인 — 한국에서는 흔하지만 미국에서 뜨는 성분",
+        "source_ids": [
+          "s2",
+          "s3",
+          "s4",
+          "s9",
+          "s14",
+          "s15"
+        ]
+      },
+      {
+        "text": "PDRN: 미국 출처 3곳, 한국 출처 2곳에서 확인 — 한국에서는 흔하지만 미국에서 뜨는 성분",
+        "source_ids": [
+          "s5",
+          "s6",
+          "s11",
+          "s12",
+          "s16"
+        ]
+      },
+      {
+        "text": "Ceramide: 미국은 ELLE US·NewBeauty US에서 K뷰티 세라마이드 제품을 리뷰·선정하고 아마존 barrier 제품이 증가 중; 한국은 2026 K-뷰티 트렌드로 배리어 퍼스트와 재생 과학이 부상 중",
+        "source_ids": [
+          "s1",
+          "s8",
+          "s10",
+          "s17"
+        ]
+      },
+      {
+        "text": "peptide: 한국에선 이미 익숙한 펩타이드 성분이지만, 미국에선 2026 스킨케어 트렌드로 새롭게 부상하고 있음.",
+        "source_ids": [
+          "s2",
+          "s3",
+          "s9",
+          "s14",
+          "s15"
+        ]
+      }
+    ]
+  },
+  "errors": []
+}

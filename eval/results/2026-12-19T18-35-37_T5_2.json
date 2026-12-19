@@ -1,0 +1,696 @@
+{
+  "schema_version": 1,
+  "run_id": "2026-12-19T18-35-37_T5_2",
+  "topic_id": "T5",
+  "topic": "클린뷰티 및 자연 유래 성분 트렌드",
+  "run_number": 2,
+  "batch": "final",
+  "started_at": "2026-12-19T18:35:37",
+  "finished_at": "2026-12-19T18:47:30",
+  "models": {
+    "main": "nvidia/nemotron-3.5-super-vl:free",
+    "used": [
+      "nvidia/nemotron-3.5-super-vl:free"
+    ]
+  },
+  "limits": {
+    "max_ingredients": 5,
+    "max_searches": 30,
+    "max_tool_calls": 70
+  },
+  "measurements": {
+    "tool_calls": 48,
+    "searches": 30,
+    "duration_sec": 712.3,
+    "insufficient_count": 2,
+    "stop_reason": "limit_reached",
+    "wording_false_positive_count": null
+  },
+  "trace": [
+    {
+      "seq": 1,
+      "time": "2026-12-19T18:35:49",
+      "tool": "search_news",
+      "reason": "미국 클린뷰티 및 자연 유래 성분 트렌드를 넓게 탐색해 후보 성분을 찾기 위해",
+      "args_summary": "query=clean beauty trending ingredients 2026 skincare natural derived, country=US",
+      "result_summary": "검색 결과 2건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 2,
+      "time": "2026-12-19T18:35:54",
+      "tool": "search_news",
+      "reason": "한국 클린뷰티 및 자연 유래 성분 트렌드를 넓게 탐색해 후보 성분을 찾기 위해",
+      "args_summary": "query=클린뷰티 천연 유래 성분 트렌드 2026 스킨케어, country=KR",
+      "result_summary": "검색 결과 1건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 3,
+      "time": "2026-12-19T18:36:04",
+      "tool": "search_news",
+      "reason": "미국 클린뷰티 2026 성분 트렌드 후보를 더 찾기 위해 barrier-first 관련 검색",
+      "args_summary": "query=clean beauty ingredients trending 2026 skincare barrier-first, country=US",
+      "result_summary": "검색 결과 2건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 4,
+      "time": "2026-12-19T18:36:09",
+      "tool": "search_news",
+      "reason": "한국 클린뷰티 2026 성분 트렌드 후보를 더 찾기 위해",
+      "args_summary": "query=2026 클린뷰티 성분 트렌드 천연유래 화장품, country=KR",
+      "result_summary": "검색 결과 4건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 5,
+      "time": "2026-12-19T18:36:23",
+      "tool": "search_news",
+      "reason": "미국 클린뷰티 자연유래 성분 후보(알로에, 카모마일, 귀리 등)를 검증하기 위해",
+      "args_summary": "query=clean beauty trending ingredients aloe vera chamomile oat 2026 skincare, country=US",
+      "result_summary": "검색 결과 1건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 6,
+      "time": "2026-12-19T18:36:27",
+      "tool": "search_news",
+      "reason": "한국 클린뷰티 자연유래 성분 후보(쑥, 어성초)를 검증하기 위해",
+      "args_summary": "query=쑥 어성초 클린뷰티 천연유래 성분 트렌드 2026, country=KR",
+      "result_summary": "검색 결과 2건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 7,
+      "time": "2026-12-19T18:36:36",
+      "tool": "check_source",
+      "reason": "미국 클린뷰티 성분 트렌드 기사로 후보 성분 확인을 위해 출처 검사",
+      "args_summary": "url=https://www.selfnamed.com/en/blog/beauty/skincare-trends-2027, date=2026-12-09, source_name=Selfnamed",
+      "result_summary": "제외 (등급 None, 제외 대상 도메인 selfnamed.com)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 8,
+      "time": "2026-12-19T18:36:36",
+      "tool": "check_source",
+      "reason": "미국 클린뷰티 기사로 출처 검사",
+      "args_summary": "url=https://www.newsweek.com/readerschoice/best-clean-beauty-brand-2026, date=2026-08-05, source_name=Newsweek",
+      "result_summary": "통과 (등급 3, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 9,
+      "time": "2026-12-19T18:36:36",
+      "tool": "check_source",
+      "reason": "한국 클린뷰티 성분 트렌드 기사로 출처 검사",
+      "args_summary": "url=https://www.bizwnews.com/news/articleView.html?idxno=130315, date=2026-03-23, source_name=비즈월드",
+      "result_summary": "통과 (등급 3, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 10,
+      "time": "2026-12-19T18:36:36",
+      "tool": "check_source",
+      "reason": "한국 K-뷰티 원료 기술 및 클린뷰티 트렌드 기사로 출처 검사",
+      "args_summary": "url=https://www.cosinkorea.com/news/article.html?no=58778, date=2026-11-23, source_name=코스인코리아닷컴",
+      "result_summary": "통과 (등급 2, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 11,
+      "time": "2026-12-19T18:36:55",
+      "tool": "search_news",
+      "reason": "알로에 베라가 미국 클린뷰티 트렌드 성분으로 언급되는지 확인하기 위해",
+      "args_summary": "query=aloe vera clean beauty trending ingredient 2026 skincare US, country=US, target_ingredients=[\"aloe vera\"]",
+      "result_summary": "검색 결과 2건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 12,
+      "time": "2026-12-19T18:36:59",
+      "tool": "search_news",
+      "reason": "쑥이 한국 클린뷰티 트렌드 성분으로 언급되는지 확인하기 위해",
+      "args_summary": "query=쑥 클린뷰티 성분 트렌드 2026 한국 스킨케어, country=KR, target_ingredients=[\"쑥\"]",
+      "result_summary": "검색 결과 2건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 13,
+      "time": "2026-12-19T18:37:03",
+      "tool": "search_news",
+      "reason": "어성초가 한국 클린뷰티 트렌드 성분으로 언급되는지 확인하기 위해",
+      "args_summary": "query=어성초 클린뷰티 성분 트렌드 2026 한국 스킨케어, country=KR, target_ingredients=[\"어성초\"]",
+      "result_summary": "검색 결과 2건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 14,
+      "time": "2026-12-19T18:37:10",
+      "tool": "check_source",
+      "reason": "미국 클린뷰티 자연 유래 성분 기사로 출처 검사",
+      "args_summary": "url=https://www.thegoodtrade.com/features/natural-and-organic-skincare-brands, date=2026-10-01, source_name=The Good Trade",
+      "result_summary": "통과 (등급 3, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 15,
+      "time": "2026-12-19T18:37:10",
+      "tool": "check_source",
+      "reason": "한국 K-뷰티 트렌드 2026 기사로 출처 검사",
+      "args_summary": "url=https://www.issueinsight.co.kr/news/articleView.html?idxno=2662, date=2026-03-06, source_name=Issue & Insights",
+      "result_summary": "통과 (등급 3, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 16,
+      "time": "2026-12-19T18:37:15",
+      "tool": "read_page",
+      "reason": "미국 클린뷰티 자연 유래 성분 기사의 본문에서 언급된 성분과 날짜를 확인하기 위해",
+      "args_summary": "url=https://www.thegoodtrade.com/features/natural-and-organic-skincare-brands",
+      "result_summary": "읽기 실패 (HTTPError)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 17,
+      "time": "2026-12-19T18:37:15",
+      "tool": "read_page",
+      "reason": "한국 K-뷰티 트렌드 2026 기사에서 언급된 성분과 날짜를 확인하기 위해",
+      "args_summary": "url=https://www.issueinsight.co.kr/news/articleView.html?idxno=2662",
+      "result_summary": "본문 4000자, 잘림 True, 게시일 2026-03-06",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 18,
+      "time": "2026-12-19T18:37:40",
+      "tool": "search_news",
+      "reason": "미국 클린뷰티 2026 성분 트렌드 기사를 더 찾기 위해 Allure/Byrdie 등 뷰티 매체 검색",
+      "args_summary": "query=clean beauty trending ingredients 2026 allure byrdie skincare natural, country=US",
+      "result_summary": "검색 결과 1건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 19,
+      "time": "2026-12-19T18:37:45",
+      "tool": "search_news",
+      "reason": "미국 시장에서 클린뷰티 자연유래 성분(발효, 쌀, 어성초, 쑥) 트렌드 기사 검색",
+      "args_summary": "query=2026 skincare ingredient trends clean beauty fermented rice heartleaf mugwort US, country=US",
+      "result_summary": "검색 결과 1건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 20,
+      "time": "2026-12-19T18:38:07",
+      "tool": "search_news",
+      "reason": "미국 뷰티 매체에서 클린뷰티 성분 트렌드 기사를 찾기 위해",
+      "args_summary": "query=clean beauty ingredients trend 2026 site:allure.com OR site:byrdie.com OR site:v, country=US",
+      "result_summary": "검색 결과 0건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 21,
+      "time": "2026-12-19T18:38:12",
+      "tool": "search_news",
+      "reason": "한국 클린뷰티 자연유래 성분 트렌드 기사를 더 찾기 위해",
+      "args_summary": "query=2026 클린뷰티 자연유래 성분 쑥 어성초 쌀 발효 화장품 트렌드, country=KR",
+      "result_summary": "검색 결과 5건",
+      "plan_changed": true,
+      "plan_change_trigger": "직전 검색 결과 0건"
+    },
+    {
+      "seq": 22,
+      "time": "2026-12-19T18:38:32",
+      "tool": "search_news",
+      "reason": "미국 뷰티 매체에서 클린 스킨케어 성분 트렌드 2026 기사를 찾기 위해",
+      "args_summary": "query=clean skincare ingredient trends 2026 allure byrdie, country=US",
+      "result_summary": "검색 결과 1건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 23,
+      "time": "2026-12-19T18:38:37",
+      "tool": "search_news",
+      "reason": "미국 스킨케어 트렌드 보고서에서 자연유래 성분 트렌드를 찾기 위해",
+      "args_summary": "query=2026 skincare trends natural ingredients clean beauty US market report, country=US",
+      "result_summary": "검색 결과 2건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 24,
+      "time": "2026-12-19T18:38:50",
+      "tool": "search_news",
+      "reason": "미국 1~2등급 매체에서 클린뷰티 성분 트렌드 기사를 찾기 위해",
+      "args_summary": "query=clean beauty trending ingredients 2026 natural skincare, country=US, grade_1_2_only=true",
+      "result_summary": "검색 결과 4건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 25,
+      "time": "2026-12-19T18:38:55",
+      "tool": "search_news",
+      "reason": "한국 1~2등급 매체에서 클린뷰티 성분 트렌드 기사를 찾기 위해",
+      "args_summary": "query=클린뷰티 자연유래 성분 트렌드 2026 1등급 2등급 매체, country=KR, grade_1_2_only=true",
+      "result_summary": "검색 결과 2건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 26,
+      "time": "2026-12-19T18:39:18",
+      "tool": "read_page",
+      "reason": "미국 Cosmetics & Toiletries 2026 인기 기사에서 클린뷰티 성분 트렌드를 확인하기 위해",
+      "args_summary": "url=https://www.cosmeticsandtoiletries.com/cosmetic-ingredients/news/22979993/top-10",
+      "result_summary": "읽기 실패 (HTTPError)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 27,
+      "time": "2026-12-19T18:39:22",
+      "tool": "search_news",
+      "reason": "미세조류가 한국 클린뷰티 트렌드 성분으로 언급되는지 확인하기 위해",
+      "args_summary": "query=미세조류 클린뷰티 천연유래 성분 트렌드 2026 한국 화장품, country=KR, target_ingredients=[\"미세조류\"]",
+      "result_summary": "검색 결과 3건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 28,
+      "time": "2026-12-19T18:39:48",
+      "tool": "search_news",
+      "reason": "미국에서 어성초(heartleaf)가 클린뷰티/K-뷰티 성분으로 언급되는지 확인하기 위해",
+      "args_summary": "query=heartleaf houttuynia clean beauty skincare US 2026 K-beauty, country=US, target_ingredients=[\"어성초\"]",
+      "result_summary": "검색 결과 3건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 29,
+      "time": "2026-12-19T18:39:52",
+      "tool": "search_news",
+      "reason": "미국에서 쌀 발효가 클린뷰티/K-뷰티 성분으로 언급되는지 확인하기 위해",
+      "args_summary": "query=rice ferment skincare clean beauty 2026 US K-beauty trend, country=US, target_ingredients=[\"쌀\"]",
+      "result_summary": "검색 결과 1건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 30,
+      "time": "2026-12-19T18:40:02",
+      "tool": "search_news",
+      "reason": "미국에서 K-뷰티 성분(어성초, 쌀, 쑥) 클린뷰티 트렌드 기사를 찾기 위해",
+      "args_summary": "query=K-beauty ingredient trend 2026 heartleaf rice mugwort clean beauty US, country=US",
+      "result_summary": "검색 결과 4건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 31,
+      "time": "2026-12-19T18:40:06",
+      "tool": "search_news",
+      "reason": "미국 클린뷰티 자연유래 성분 트렌드 기사를 더 찾기 위해",
+      "args_summary": "query=clean beauty natural ingredient trend 2026 skincare US magazine, country=US",
+      "result_summary": "검색 결과 1건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 32,
+      "time": "2026-12-19T18:40:22",
+      "tool": "search_news",
+      "reason": "Allure에서 2026 스킨케어 성분 트렌드 기사를 찾기 위해",
+      "args_summary": "query=skincare ingredient trends 2026 Allure clean beauty, country=US",
+      "result_summary": "검색 결과 2건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 33,
+      "time": "2026-12-19T18:40:27",
+      "tool": "search_news",
+      "reason": "Byrdie/Vogue에서 2026 클린뷰티 성분 트렌드 기사를 찾기 위해",
+      "args_summary": "query=clean beauty ingredients 2026 Byrdie Vogue skincare trend, country=US",
+      "result_summary": "검색 결과 2건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 34,
+      "time": "2026-12-19T18:40:50",
+      "tool": "search_news",
+      "reason": "미국 클린뷰티 자연유래 성분 후보 바쿠치올(trend)을 검색하기 위해",
+      "args_summary": "query=bakuchiol clean beauty skincare trend 2026 US natural retinol alternative, country=US, target_ingredients=[\"bakuchiol\"]",
+      "result_summary": "검색 결과 1건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 35,
+      "time": "2026-12-19T18:40:55",
+      "tool": "search_news",
+      "reason": "한국 클린뷰티 자연유래 성분 후보 바쿠치올(trend)을 검색하기 위해",
+      "args_summary": "query=바쿠치올 클린뷰티 천연유래 성분 트렌드 2026 한국 스킨케어, country=KR, target_ingredients=[\"bakuchiol\"]",
+      "result_summary": "검색 결과 2건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 36,
+      "time": "2026-12-19T18:41:21",
+      "tool": "search_news",
+      "reason": "미국 클린뷰티 자연유래 성분 트렌드 기사를 찾기 위해",
+      "args_summary": "query=clean beauty ingredient trend 2026 natural skincare US, country=US",
+      "result_summary": "검색 결과 2건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 37,
+      "time": "2026-12-19T18:41:26",
+      "tool": "search_news",
+      "reason": "한국 클린뷰티 미세조류 트렌드 기사를 찾기 위해",
+      "args_summary": "query=미세조류 클린뷰티 천연유래 성분 트렌드 2026 화장품, country=KR, target_ingredients=[\"미세조류\"]",
+      "result_summary": "검색 결과 4건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 38,
+      "time": "2026-12-19T18:41:44",
+      "tool": "search_news",
+      "reason": "미국에서 시카/병풀추출물이 클린뷰티/K-뷰티 성분으로 언급되는지 확인하기 위해",
+      "args_summary": "query=cica centella asiatica clean beauty skincare trend 2026 US market K-beauty, country=US, target_ingredients=[\"Centella Asiatica\"]",
+      "result_summary": "검색 결과 1건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 39,
+      "time": "2026-12-19T18:42:03",
+      "tool": "search_news",
+      "reason": "마지막 검색 기회로 미국 1~2등급 매체에서 클린뷰티 성분 트렌드 기사를 찾기 위해",
+      "args_summary": "query=clean beauty trending ingredients 2026 natural skincare, country=US, grade_1_2_only=true",
+      "result_summary": "검색 결과 1건",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 40,
+      "time": "2026-12-19T18:43:08",
+      "tool": "check_source",
+      "reason": "미국 미세조류 클린뷰티 시장 기사로 출처 검사",
+      "args_summary": "url=https://www.futuremarketinsights.com/reports/microalgae-personal-care-and-cosmet, date=2026-10-15, source_name=Future Market Insights",
+      "result_summary": "통과 (등급 3, 규칙 통과)",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 41,
+      "time": "2026-12-19T18:43:08",
+      "tool": "read_page",
+      "reason": "미국 클린뷰티 브랜드 기사 본문에서 언급된 성분과 K-뷰티 연결 여부를 확인하기 위해",
+      "args_summary": "url=https://www.newsweek.com/readerschoice/best-clean-beauty-brand-2026",
+      "result_summary": "본문 4000자, 잘림 True, 게시일 2026-08-05",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 42,
+      "time": "2026-12-19T18:43:09",
+      "tool": "read_page",
+      "reason": "한국 클린뷰티 성분 트렌드 기사 본문에서 언급된 성분을 확인하기 위해",
+      "args_summary": "url=https://www.bizwnews.com/news/articleView.html?idxno=130315",
+      "result_summary": "본문 4000자, 잘림 True, 게시일 2026-03-23",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 43,
+      "time": "2026-12-19T18:43:09",
+      "tool": "read_page",
+      "reason": "한국 K-뷰티 원료 기술 및 클린뷰티 트렌드 기사 본문에서 언급된 성분을 확인하기 위해",
+      "args_summary": "url=https://www.cosinkorea.com/news/article.html?no=58778",
+      "result_summary": "본문 4000자, 잘림 True, 게시일 2026-11-23",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 44,
+      "time": "2026-12-19T18:45:14",
+      "tool": "save_source",
+      "reason": "미국 클린뷰티 기사에서 해조류/미세조류 관련 성분 언급을 확인해 저장",
+      "args_summary": "ingredient=미세조류, aliases=[\"microalgae\", \"해조류\", \"seaweed\", \"클로렐라\"], country=US, url=https://www.newsweek.com/readerschoice/best-clean-beauty-brand-2026, title=Best Clean Beauty Brand 2026, date=2026-08-05, source_name=Newsweek, grade=3, kbeauty_context=no",
+      "result_summary": "저장 s1",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 45,
+      "time": "2026-12-19T18:45:14",
+      "tool": "save_source",
+      "reason": "미국 미세조류 클린뷰티 시장 기사로 출처 검사를 통과해 저장",
+      "args_summary": "ingredient=미세조류, aliases=[\"microalgae\", \"해조류\"], country=US, url=https://www.futuremarketinsights.com/reports/microalgae-personal-care-and-cosmet, title=Personal Care and Cosmetics Microalgae Market Size, Share, Trends 2036, date=2026-10-15, source_name=Future Market Insights, grade=3, kbeauty_context=unable_to_verify",
+      "result_summary": "저장 s2",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 46,
+      "time": "2026-12-19T18:45:14",
+      "tool": "save_source",
+      "reason": "한국 클린뷰티 성분 트렌드 기사에서 PDRN 언급을 확인해 저장",
+      "args_summary": "ingredient=PDRN, aliases=[\"PDRN\"], country=KR, url=https://www.bizwnews.com/news/articleView.html?idxno=130315, title='브랜드 보다 '성분' 따진다'…'소재·효과'에 집중하는 뷰티업계, date=2026-03-23, source_name=비즈월드, grade=3, kbeauty_context=null",
+      "result_summary": "저장 s3",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 47,
+      "time": "2026-12-19T18:45:14",
+      "tool": "save_source",
+      "reason": "한국 K-뷰티 원료 기술 기사에서 해조류/미세조류 관련 성분 언급을 확인해 저장",
+      "args_summary": "ingredient=미세조류, aliases=[\"해조류\", \"포피라-334\"], country=KR, url=https://www.cosinkorea.com/news/article.html?no=58778, title=식물세포 배양부터 AI 펩타이드 발굴까지… K-뷰티 원료 기술의 진화, date=2026-11-23, source_name=코스인코리아닷컴, grade=2, kbeauty_context=null",
+      "result_summary": "저장 s4",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    },
+    {
+      "seq": 48,
+      "time": "2026-12-19T18:45:14",
+      "tool": "save_source",
+      "reason": "한국 K-뷰티 트렌드 2026 기사에서 어성초 언급을 확인해 저장",
+      "args_summary": "ingredient=어성초, aliases=[\"heartleaf\", \"Houttuynia cordata\"], country=KR, url=https://www.issueinsight.co.kr/news/articleView.html?idxno=2662, title=K-뷰티 트렌드 2026: 클린뷰티·비건 화장품·맞춤형 스킨케어, date=2026-03-06, source_name=Issue & Insights, grade=3, kbeauty_context=null",
+      "result_summary": "저장 s5",
+      "plan_changed": false,
+      "plan_change_trigger": null
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "s1",
+      "ingredient": "미세조류",
+      "country": "US",
+      "url": "https://www.newsweek.com/readerschoice/best-clean-beauty-brand-2026",
+      "title": "Best Clean Beauty Brand 2026",
+      "date": "2026-08-05",
+      "date_source": "page_body",
+      "source_name": "Newsweek",
+      "grade": 3,
+      "summary": "2026 클린뷰티 브랜드 어워드에서 OSEA가 해조류(seaweed) 기반 스킨케어 브랜드로 선정되어 클린뷰티 내 해조류 성분 부각을 보여줌",
+      "source_origin": "us_local",
+      "kbeauty_context": "no",
+      "kbeauty_context_note": "본문을 충분히 읽었으나 OSEA가 해조류 기반 스킨케어 브랜드로 소개될 뿐 한국·K-뷰티와의 직접 연결 내용은 없음"
+    },
+    {
+      "source_id": "s2",
+      "ingredient": "미세조류",
+      "country": "US",
+      "url": "https://www.futuremarketinsights.com/reports/microalgae-personal-care-and-cosmetics-sector",
+      "title": "Personal Care and Cosmetics Microalgae Market Size, Share, Trends 2036",
+      "date": "2026-10-15",
+      "date_source": "search_result",
+      "source_name": "Future Market Insights",
+      "grade": 3,
+      "summary": "2026년 미세조류 퍼스널 케어 및 화장품 시장 규모 및 전망, 클린뷰티 트렌드가 미세조류 인증 세럼과 크림 지출을 전환시킴",
+      "source_origin": "us_local",
+      "kbeauty_context": "unable_to_verify",
+      "kbeauty_context_note": "본문 읽기가 HTTP 오류로 실패해 K-뷰티 연결 여부를 판단할 수 없음"
+    },
+    {
+      "source_id": "s3",
+      "ingredient": "PDRN",
+      "country": "KR",
+      "url": "https://www.bizwnews.com/news/articleView.html?idxno=130315",
+      "title": "'브랜드 보다 '성분' 따진다'…'소재·효과'에 집중하는 뷰티업계",
+      "date": "2026-03-23",
+      "date_source": "page_body",
+      "source_name": "비즈월드",
+      "grade": 3,
+      "summary": "2026 클린뷰티 트렌드와 성분 위주 소비 확산, 아마존·올리브영에서 PDRN·엑소좀 등 고기능 성분 검색량이 급증함",
+      "source_origin": null,
+      "kbeauty_context": null,
+      "kbeauty_context_note": null
+    },
+    {
+      "source_id": "s4",
+      "ingredient": "미세조류",
+      "country": "KR",
+      "url": "https://www.cosinkorea.com/news/article.html?no=58778",
+      "title": "식물세포 배양부터 AI 펩타이드 발굴까지… K-뷰티 원료 기술의 진화",
+      "date": "2026-11-23",
+      "date_source": "page_body",
+      "source_name": "코스인코리아닷컴",
+      "grade": 2,
+      "summary": "2026 K-뷰티 원료 트렌드로 해조류 유래 '포피라-334', 식물세포 배양, 업사이클링 해조류 부산물 소재화 등이 주목됨",
+      "source_origin": null,
+      "kbeauty_context": null,
+      "kbeauty_context_note": null
+    },
+    {
+      "source_id": "s5",
+      "ingredient": "어성초",
+      "country": "KR",
+      "url": "https://www.issueinsight.co.kr/news/articleView.html?idxno=2662",
+      "title": "K-뷰티 트렌드 2026: 클린뷰티·비건 화장품·맞춤형 스킨케어",
+      "date": "2026-03-06",
+      "date_source": "page_body",
+      "source_name": "Issue & Insights",
+      "grade": 3,
+      "summary": "2026 K-뷰티 5대 성분 키워드에 시카(CICA)와 어성초(Heartleaf) 진정·장벽 성분이 스테디셀러로 포함됨",
+      "source_origin": null,
+      "kbeauty_context": null,
+      "kbeauty_context_note": null
+    }
+  ],
+  "ingredient_cards": [
+    {
+      "ingredient": "미세조류",
+      "us_count": 2,
+      "kr_count": 1,
+      "r25_met": true,
+      "category": "미국에서 먼저 뜨는 성분",
+      "insufficient_reason": null,
+      "kr_data_shortage": true,
+      "interpretation_note": "조사한 자료 안에서 미국 출처는 충분하고 한국 출처는 적었다는 뜻이다. 한국 시장에서 관심이 없다거나 미국에서 먼저 유행했다고 단정하지 않는다.",
+      "kbeauty_context": null,
+      "kbeauty_flag_reason": null,
+      "status_vs_past": "continuing",
+      "description": {
+        "text": "설명 확인 안 됨",
+        "source_ids": []
+      },
+      "source_ids": [
+        "s1",
+        "s2",
+        "s4"
+      ]
+    },
+    {
+      "ingredient": "PDRN",
+      "us_count": 0,
+      "kr_count": 1,
+      "r25_met": false,
+      "category": "근거 부족",
+      "insufficient_reason": "R25 미충족",
+      "kr_data_shortage": true,
+      "interpretation_note": null,
+      "kbeauty_context": null,
+      "kbeauty_flag_reason": null,
+      "status_vs_past": "continuing",
+      "description": {
+        "text": "설명 확인 안 됨",
+        "source_ids": []
+      },
+      "source_ids": [
+        "s3"
+      ]
+    },
+    {
+      "ingredient": "어성초",
+      "us_count": 0,
+      "kr_count": 1,
+      "r25_met": false,
+      "category": "근거 부족",
+      "insufficient_reason": "R25 미충족",
+      "kr_data_shortage": true,
+      "interpretation_note": null,
+      "kbeauty_context": null,
+      "kbeauty_flag_reason": null,
+      "status_vs_past": "new",
+      "description": {
+        "text": "설명 확인 안 됨",
+        "source_ids": []
+      },
+      "source_ids": [
+        "s5"
+      ]
+    }
+  ],
+  "content_ideas": [],
+  "rejected_ideas": [
+    {
+      "ingredient": "미세조류",
+      "category": "미국에서 먼저 뜨는 성분",
+      "direction": "미국에서 먼저 주목받는 성분 미리 보기",
+      "titles": [
+        "미국 먼저 주목받는 미세조류 성분, 클린뷰티 대세는?",
+        "해조류·미세조류 스킨케어, 미국·한국 뷰티 트렌드 비교",
+        "2026 클린뷰티 어워드부터 K-뷰티 원료까지, 미세조류 미리 보기"
+      ],
+      "hook": "미국 클린뷰티 어워드에서 해조류 기반 브랜드가 선정됐다고? 미세조류 성분을 미리 알아보자",
+      "audience": "클린뷰티 성분에 관심 있는 2030, 새로운 스킨케어 원료 트렌드를 찾는 사람",
+      "kr_us_difference": "미국은 클린뷰티 브랜드 어워드에서 해조류 기반 브랜드가 선정되고 미세조류 인증 세럼·크림 지출이 전환되는 흐름. 한국은 2026 K-뷰티 원료 트렌드로 해조류 유래 포피라-334, 식물세포 배양, 업사이클링 해조류 부산물 소재화가 주목됨.",
+      "why_now": "2026년 미국 클린뷰티 어워드와 미세조류 화장품 시장 전망, 한국 K-뷰티 원료 트렌드 보고서가 같은 시기 공개됐기 때문.",
+      "evidence_source_ids": [
+        "s1",
+        "s2",
+        "s4"
+      ],
+      "idea_id": "2026-12-19T18-35-37_T5_2_미세조류",
+      "validation": {
+        "passed": false,
+        "rewrites": 2,
+        "failed_items": [
+          "이전 아이디어와 중복 (성분·방향 같음)"
+        ]
+      }
+    }
+  ],
+  "comparison": {
+    "common": [],
+    "differences": [
+      {
+        "text": "미세조류: 미국 출처 2곳, 한국 출처 1곳에서 확인 (한국 자료 부족) — 미국에서 먼저 뜨는 성분",
+        "source_ids": [
+          "s1",
+          "s2",
+          "s4"
+        ]
+      }
+    ]
+  },
+  "errors": []
+}

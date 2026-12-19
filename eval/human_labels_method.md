@@ -236,3 +236,240 @@ def draw(found):
 > 해외 소비자들이 나이아신아마이드 10%, 글루타치온 복합체, CICA 추출물을 구매 이유로 꼽는다고 보도하며 나이아신아마이드를 K-뷰티 브라이트닝 핵심 성분으로 소개함.
 
 - Issue & Insights, 2026-03-06: <https://www.issueinsight.co.kr/news/articleView.html?idxno=2662>
+
+## 9. 유료 기사 기준과 교체 후보 추가 (12/19 판단 시작 전 결정)
+- **유료 기사 기준**: 유료 기사는 공개된 부분(제목, 요약, 첫 문단 등)만으로 문장 전체가 뒷받침되면 `있음`이다. 공개된 부분에 근거가 없으면 `확인불가`로 하고 교체한다. 무료 가입으로 볼 수 있는 기사는 확인 가능으로 친다. 8장의 "유료 벽이면 확인 불가"를 이 기준으로 바꾼다.
+- **교체 후보 늘리기**: 교체 후보는 같은 시드(20261219)로 종류마다 30번째까지 이어서 뽑은 순서를 쓴다. 성분 설명은 후보 문장이 모두 18개라 18번째까지다.
+- 이어 뽑은 순서의 앞 15개는 이미 뽑은 10개와 8장의 교체 후보 5개와 같은 것을 확인했다. 아래는 16번째부터이며, 8장의 5순위 다음에 6순위부터 차례로 쓴다.
+- 문장이 맞는지 틀린지와 링크가 열리는지는 순서를 정하는 데 쓰지 않았다.
+
+| 종류 | 전체 후보 문장 | 교체 후보 (8장 + 9장) |
+|---|---|---|
+| 성분 설명 | 18 | 8개 |
+| 트렌드·국가 비교 | 73 | 20개 |
+| 숫자 포함 | 37 | 20개 |
+
+### 추가 교체 후보: 성분 설명
+
+**6순위** (성분 설명, 성분: 판테놀)
+
+> 피부 장벽 중심 뷰티 트렌드 속에서 세라마이드 등과 함께 핵심 장벽 케어 성분으로 제시되고 있습니다.
+
+- knpp.co.kr, 2026-12-12: <http://knpp.co.kr/news/619995>
+- Cosmetics Business, 2026-09-16: <https://cosmeticsbusiness.com/panthenol-goes-natural-cosphatec-introduces-two-cosmos-and>
+- Who What Wear, 2026-12-10: <https://www.whowhatwear.com/beauty/skin/best-k-beauty-moisturisers>
+
+**7순위** (성분 설명, 성분: 세라마이드)
+
+> 세라마이드는 피부 장벽 중심 뷰티 트렌드에서 핵심 장벽 케어 성분으로 제시되며, 피부 수분 장벽 유지와 피부 보호에 핵심 역할을 하는 성분으로 주목받고 있다.
+
+- Cosmetics Business, 2026-12-09: <https://cosmeticsbusiness.com/beyond-ceramides-how-viablife-is-advancing-skin-barrier>
+- knpp.co.kr, 2026-12-12: <http://knpp.co.kr/news/619995>
+- Elle, 2026-11-24: <https://www.elle.com/beauty/a74378872/best-ceramide-moisturizers>
+
+**8순위** (성분 설명, 성분: 엑소좀)
+
+> 엑소좀은 단백질·지질·핵산 등을 전달하는 세포 외 소포체로, 피부와 모발 관련 기전을 지지할 수 있다는 가능성이 제기되나 미국에는 FDA 승인된 피부과·미용 제품이 없어 관련 주장은 검증이 필요합니다.
+
+- Dermatology Times, 2026-08-22: <https://www.dermatologytimes.com/view/social-media-mythbusters-exosomes-in-skin-care>
+- STAT News, 2026-12-03: <https://www.statnews.com/2026/12/03/exosome-treatments-boom-unapproved-therapy-market-growth>
+- Cosmetics Business, 2026-08-04: <https://cosmeticsbusiness.com/cosmetics-business-reveals-the-top-5-k-beauty-1>
+
+### 추가 교체 후보: 트렌드·국가 비교
+
+**6순위** (출처 요약, 성분: TXA)
+
+> 트라넥삼산이 지혈제에서 기미와 난치성 색소 침착 관리 성분으로 전환되며 아시아 스킨케어 시장에서 빠르게 채택되고 있음
+
+- 얼리어답터뉴스, 2026-12-12: <https://www.eanews.kr/news/1080076>
+
+**7순위** (출처 요약, 성분: TXA)
+
+> 물광 피부 앰플에 트라넥삼산(TXA)과 PDRN 성분을 활용해 잡티 관리를 지원하고 탄력과 수분 공급을 통해 맑은 피부를 만든다고 소개함.
+
+- 매일경제, 2026-12-16: <https://www.mk.co.kr/news/special-edition/12235671>
+
+**8순위** (출처 요약, 성분: 판테놀)
+
+> 미국에서 판테놀이 비타민 B5로서 한국 모이스처라이저의 장벽 케어, 진정·완화 성분으로 주목받고 있다
+
+- Who What Wear, 2026-12-10: <https://www.whowhatwear.com/beauty/skin/best-k-beauty-moisturisers>
+
+**9순위** (출처 요약, 성분: PDRN)
+
+> 2026 K-뷰티엑스포에서 PDRN과 엑소좀 등 바이오 성분을 활용한 기능성 스킨케어 제품이 소개됐다고 보도함
+
+- BNB Magazine, 2026-12-01: <https://www.bnbmag.com/news/dec-2026-k-beauty-expo>
+
+**10순위** (출처 요약, 성분: niacinamide)
+
+> 물광 피부 앰플에 트라넥삼산(TXA), 글루타치온, 나이아신아마이드를 고함량 배합해 멜라닌을 집중 관리하고 맑은 피부를 만든다고 소개함.
+
+- 매일경제, 2026-12-16: <https://www.mk.co.kr/news/special-edition/12235671>
+
+**11순위** (출처 요약, 성분: 세라마이드)
+
+> 2026년 하반기 뷰티 트렌드로 피부 장벽 중심 '블룸 스킨'이 부상하며 세라마이드, 판테놀, 스쿠알란, 지방산, 약산성 클렌저를 핵심 장벽 케어 성분으로 제시했다
+
+- knpp.co.kr, 2026-12-12: <http://knpp.co.kr/news/619995>
+
+**12순위** (출처 요약, 성분: 세라마이드)
+
+> 2026년 스킨케어 트렌드로 롱제비티가 부상하며, 세라마이드·항산화제·SPF를 활용한 포뮬러가 마이크로바이옴을 강화하는 방향으로 움직인다고 보도한다.
+
+- Beauty Independent, 2026-01-12: <https://www.beautyindependent.com/top-skincare-trends-2026-those-losing-sizzle>
+
+**13순위** (출처 요약, 성분: glutathione)
+
+> 물광 피부 앰플에 트라넥삼산(TXA), 글루타치온, 나이아신아마이드를 고함량 배합해 멜라닌을 집중 관리한다고 소개함.
+
+- 매일경제, 2026-12-16: <https://www.mk.co.kr/news/special-edition/12235671>
+
+**14순위** (출처 요약, 성분: glutathione)
+
+> 글루타치온이 멜라닌 생성 경로를 조절해 맑은 피부 톤을 유도하는 미백 성분으로, 스킨케어 제품군에서 급부상하고 있음
+
+- 전자신문, 2026-07-02: <https://www.etnews.com/20260702000112>
+
+**15순위** (한·미 차이, 성분: PDRN)
+
+> 한국은 코스모뷰티 서울에서 가장 주목받은 성분으로, 시카 결합과 스피큘·마이크로니들 전달 기술이 트렌드다.
+
+- Korea Textile News, 2026-06-01: <https://www.ktnews.com/news/articleView.html?idxno=146325>
+- Retail Talk, 2026-09-02: <https://retailtalk.co.kr/Trend?bmode=view&idx=173443001>
+- Cosmetics Business, 2026-11-12: <https://www.cosmeticsbusiness.com/world-s-first-recombinant-pdrn-powers-award-winning-skincare>
+- Who What Wear, 2026-12-10: <https://www.whowhatwear.com/beauty/skin/best-k-beauty-moisturisers>
+
+**16순위** (출처 요약, 성분: 스피큘)
+
+> 코스메틱스 비즈니스 2026 K-뷰티 트렌드 보고서에서 스피큘 기반 세럼이 PDRN과 함께 K-뷰티 최신 파동으로 소개됨
+
+- Cosmetics Business, 2026-08-04: <https://cosmeticsbusiness.com/cosmetics-business-reveals-the-top-5-k-beauty-1>
+
+**17순위** (출처 요약, 성분: 펩타이드)
+
+> 구리 펩타이드(GHK-Cu)가 피부 노화를 주름·턴오버 문제에서 장기적 피부 건강 관리 개념으로 확장하는 사례로, 펩타이드 스킨케어가 성분 함유 여부를 넘어 효과적이고 안정적인 구현이 중요해지고 있음
+
+- Marie Claire Korea, 2026-11-02: <https://www.marieclairekorea.com/beauty/2026/11/actives>
+
+**18순위** (출처 요약, 성분: PDRN)
+
+> 엘르가 올해 K-뷰티 트렌드로 PDRN, 엑소좀, 펩타이드 등을 전망했으며, 메디큐브가 로즈마리와 PDRN을 앞세운 헤어케어 제품을 선보였다.
+
+- 한국경제, 2026-09-22: <https://www.hankyung.com/article/202609229534g>
+
+**19순위** (출처 요약, 성분: PDRN)
+
+> 영국 Society for Cosmetic Science의 2026 Laura Marshall Award 후보에 독일 Uniproma의 동물성 미사용 리콤비넌트 PDRN 크림이 선정됐으며, 제형 혁신 사례로 소개됐다.
+
+- Cosmetics Business, 2026-09-25: <https://cosmeticsbusiness.com/uniproma-s-recombinant-pdrn-cream-shortlisted-for-2026-laura>
+
+**20순위** (출처 요약, 성분: Centella Asiatica)
+
+> 닥터지가 '진정의 힘' 헤리티지를 강화하며 피부 장벽 근본적 케어를 강조; 코리아나 앰플엔이 시카 PDRN 앰플을 손상된 피부 케어와 피부 진정에 도움을 주는 진정 부스터로 출시
+
+- iBabyNews, 2026-03-05: <https://www.ibabynews.com/news/articleView.html?idxno=149330>
+
+### 추가 교체 후보: 숫자 포함
+
+**6순위** (한·미 차이, 성분: 판테놀)
+
+> 한국은 2026년 하반기 블룸 스킨 트렌드에서 세라마이드, 판테놀, 스쿠알란, 지방산, 약산성 클렌저 등 5가지 장벽 케어 성분을 함께 제시한다.
+
+- knpp.co.kr, 2026-12-12: <http://knpp.co.kr/news/619995>
+- Cosmetics Business, 2026-09-16: <https://cosmeticsbusiness.com/panthenol-goes-natural-cosphatec-introduces-two-cosmos-and>
+- Who What Wear, 2026-12-10: <https://www.whowhatwear.com/beauty/skin/best-k-beauty-moisturisers>
+
+**7순위** (출처 요약, 성분: PDRN)
+
+> 메디큐브, 바이오댄스, 메디크8 등 K-뷰티 브랜드와 서구 브랜드가 PDRN 제품을 출시 중이다.
+
+- Cosmetics Business, 2026-09-15: <https://cosmeticsbusiness.com/pdrn-make-up-how-k-beauty-s-trending-skin>
+
+**8순위** (출처 요약, 성분: niacinamide)
+
+> 뷰티 어워드 결선 후보 제품 중 Banu Skin 스팟 트리트먼트에 4% 나이아신아마이드가 함유되어 피부 결 정돈, 홍조 완화, 피지 조절 효과를 가진다고 소개함.
+
+- BeautyMatter, 2026-11-26: <https://beautymatter.com/articles/the-skincare-products-rewriting-the-rulebook>
+
+**9순위** (출처 요약, 성분: 베타글루칸)
+
+> Beta-glucan is emerging as a skin barrier hero ingredient in 2026, with potential for anti-inflammatory, barrier repair, moisturisation and UV damage applications; Google Trends shows 30% growth in skin barrier repair searches
+
+- Cosmetics Business, 2026-03-12: <https://cosmeticsbusiness.com/beta-glucan-is-the-skin-barrier-hero-of>
+
+**10순위** (한·미 차이, 성분: 세라마이드)
+
+> 한국은 세라마이드 등을 장벽 케어 핵심 성분 중 하나로 소개하는 반면, 미국은 세라마이드 자체를 피부 장벽·수분 장벽 유지의 핵심 성분으로 주목하고 Ceramide NP·AP·NG·EOP·AS 등 5가지 개별 성분과 멀티세라마이드 시스템을 강조한다
+
+- Cosmetics Business, 2026-12-09: <https://cosmeticsbusiness.com/beyond-ceramides-how-viablife-is-advancing-skin-barrier>
+- knpp.co.kr, 2026-12-12: <http://knpp.co.kr/news/619995>
+- Elle, 2026-11-24: <https://www.elle.com/beauty/a74378872/best-ceramide-moisturizers>
+
+**11순위** (출처 요약, 성분: 미세조류)
+
+> 미세조류 기반 퍼스널 케어 및 화장품 시장이 2026년 90억 달러에서 2036년 163억 달러로 성장하며, 클린뷰티 트렌드가 미세조류 성분 수요를 견인하고 있음
+
+- Future Market Insights, 2026-10-15: <https://www.futuremarketinsights.com/reports/microalgae-personal-care-and-cosmetics-sector>
+
+**12순위** (출처 요약, 성분: 베타글루칸)
+
+> 미국 소비자들의 피부 장벽 회복 검색이 30% 증가한 가운데 베타글루칸이 항염, 장벽 복구, 보습, 자외선 손상 완화 효과를 가진 신흥 피부 장벽 성분으로 주목받고 있다
+
+- Cosmetics Business, 2026-03-12: <https://cosmeticsbusiness.com/beta-glucan-is-the-skin-barrier-hero-of>
+
+**13순위** (왜 지금, 성분: PDRN)
+
+> 2026 상반기 올리브영 PDRN 제품 수가 115%, 아마존 미국이 296% 증가하며 메디컬 성분 대중화 흐름을 타고 있다.
+
+- Retail Talk, 2026-09-02: <https://retailtalk.co.kr/Trend?bmode=view&idx=173443001>
+- Cosmetics Business, 2026-11-12: <https://www.cosmeticsbusiness.com/world-s-first-recombinant-pdrn-powers-award-winning-skincare>
+- Korea Textile News, 2026-06-01: <https://www.ktnews.com/news/articleView.html?idxno=146325>
+- Who What Wear, 2026-12-10: <https://www.whowhatwear.com/beauty/skin/best-k-beauty-moisturisers>
+
+**14순위** (출처 요약, 성분: 아줄렌)
+
+> 네이버 검색 데이터 분석 결과 아줄렌은 뷰티 성분 검색 증가세 상위 3위에 올랐으며, 전년 대비 29% 증가해 PDRN보다 빠른 성장세를 보이고 있다.
+
+- WWD Korea, 2026-07-22: <https://www.wwdkorea.com/news/articleView.html?idxno=20033>
+
+**15순위** (왜 지금, 성분: 미세조류)
+
+> 미국 미세조류 기반 퍼스널 케어·화장품 시장이 2026년 90억 달러에서 2036년 163억 달러로 성장 전망되고, 클린뷰티·비건 트렌드에 비동물 유래 미세조류 소재가 주목받으며 미국에서 먼저 관심을 끄는 성분으로 떠오르고 있기 때문
+
+- Future Market Insights, 2026-10-15: <https://www.futuremarketinsights.com/reports/microalgae-personal-care-and-cosmetics-sector>
+- Personal Care Insights, 2026-10-07: <https://www.personalcareinsights.com/news/algiecel-microalgae-cosmetics-fish-oil.html>
+- Vocal Media, 2026-06-18: <https://vocal.media/futurism/algae-skincare-products-market-is-growing-quietly-here-s-why>
+- KBS, 2026-07-28: <https://www.thekbs.co.kr/news/articleView.html?idxno=14766>
+
+**16순위** (출처 요약, 성분: PDRN)
+
+> 아마존 미국 PDRN 베스트셀러 상위 10개 모두 한국 브랜드가 차지했다.
+
+- Retail Talk, 2026-09-02: <https://retailtalk.co.kr/Trend?bmode=view&idx=173443001>
+
+**17순위** (출처 요약, 성분: PDRN)
+
+> 일리윤이 덱스판테놀 5%와 특허 초저분자 식물성 PDRN을 결합한 리페어 크림을 출시해 피부 장벽과 컨디션 회복에 초점; 바노바기가 비타 C 브라이트닝 라인에 PDRN과 베타글루칸, 판테놀을 배합
+
+- Market Economy News, 2026-11-21: <https://www.meconomynews.com/news/articleView.html?idxno=203969>
+
+**18순위** (성분 설명, 성분: 세라마이드)
+
+> Ceramide NP, AP, NG, EOP, AS 등 5가지 개별 성분과 멀티세라마이드 시스템도 함께 소개되고 있다.
+
+- Cosmetics Business, 2026-12-09: <https://cosmeticsbusiness.com/beyond-ceramides-how-viablife-is-advancing-skin-barrier>
+- knpp.co.kr, 2026-12-12: <http://knpp.co.kr/news/619995>
+- Elle, 2026-11-24: <https://www.elle.com/beauty/a74378872/best-ceramide-moisturizers>
+
+**19순위** (출처 요약, 성분: PDRN)
+
+> 2026년 NB100 수상 브랜드에서 엑소좀, NAD+, PDRN, 상처치유 펩타이드가 바이오테크 안티에이징 성분으로 랩에서 욕실 선반으로 이동 중이며, 한국 브랜드 Dr.Reju-All이 99% 순도 연어 PDRN 크림을 출시
+
+- NewBeauty, 2026-12-10: <https://www.newbeauty.com/view/longevity-skin-care-brands-nb100-2026>
+
+**20순위** (출처 요약, 성분: Centella Asiatica)
+
+> 스킨1004의 프로바이오시카 라인은 마다가스카르산 센텔라를 유산균으로 발효한 발효 센텔라와 세라마이드를 결합해 피부 장벽 케어에 초점; 발효 센텔라를 기반으로 피부 진정과 보습을 도움
+
+- Jangup News, 2026-12-10: <https://www.jangup.com/news/articleView.html?idxno=100772>

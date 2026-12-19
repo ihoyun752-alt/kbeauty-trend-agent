@@ -238,7 +238,7 @@ def draw(found):
 - Issue & Insights, 2026-03-06: <https://www.issueinsight.co.kr/news/articleView.html?idxno=2662>
 
 ## 9. 유료 기사 기준과 교체 후보 추가 (12/19 판단 시작 전 결정)
-- **유료 기사 기준**: 유료 기사는 공개된 부분(제목, 요약, 첫 문단 등)만으로 문장 전체가 뒷받침되면 `있음`이다. 공개된 부분에 근거가 없으면 `확인불가`로 하고 교체한다. 무료 가입으로 볼 수 있는 기사는 확인 가능으로 친다. 8장의 "유료 벽이면 확인 불가"를 이 기준으로 바꾼다.
+- **유료 기사 기준** (**10장으로 대체됨**): 유료 기사는 공개된 부분(제목, 요약, 첫 문단 등)만으로 문장 전체가 뒷받침되면 `있음`이다. 공개된 부분에 근거가 없으면 `확인불가`로 하고 교체한다. 무료 가입으로 볼 수 있는 기사는 확인 가능으로 친다. 8장의 "유료 벽이면 확인 불가"를 이 기준으로 바꾼다.
 - **교체 후보 늘리기**: 교체 후보는 같은 시드(20261219)로 종류마다 30번째까지 이어서 뽑은 순서를 쓴다. 성분 설명은 후보 문장이 모두 18개라 18번째까지다.
 - 이어 뽑은 순서의 앞 15개는 이미 뽑은 10개와 8장의 교체 후보 5개와 같은 것을 확인했다. 아래는 16번째부터이며, 8장의 5순위 다음에 6순위부터 차례로 쓴다.
 - 문장이 맞는지 틀린지와 링크가 열리는지는 순서를 정하는 데 쓰지 않았다.
@@ -473,3 +473,22 @@ def draw(found):
 > 스킨1004의 프로바이오시카 라인은 마다가스카르산 센텔라를 유산균으로 발효한 발효 센텔라와 세라마이드를 결합해 피부 장벽 케어에 초점; 발효 센텔라를 기반으로 피부 진정과 보습을 도움
 
 - Jangup News, 2026-12-10: <https://www.jangup.com/news/articleView.html?idxno=100772>
+
+## 10. 유료 기사 기준 변경
+**12/19 판단 시작 전 결정: 9장의 유료 기사 기준을 대신함**
+
+- **이유**: 유료 기사 9개는 에이전트도 공개된 부분만 읽었다. 에이전트가 볼 수 없었던 유료 부분이 문장을 뒷받침할 거라고 가정할 수 없다.
+- **유료 기사 기준**: 공개된 부분이 에이전트가 본 출처 전체라고 보고 판단한다. 공개된 부분으로 문장 전체가 뒷받침되면 `있음`, 일부만 뒷받침되거나 근거가 없으면 `없음`이다(일부만이면 `note`에 `부분적으로 뒷받침됨`).
+- **합친 문장**: 열리는 기사들과 유료 기사의 공개된 부분을 합쳐서 문장 전체가 뒷받침되면 `있음`, 아니면 `없음`이다.
+- **확인불가**: 링크가 안 열리거나 삭제된 경우만 해당한다. 8장의 확인 불가 기준에 있던 "유료 벽"은 뺀다.
+- 교체 방법(8장)과 교체 후보(8장, 9장)는 그대로 쓴다.
+- 유료 안내가 확인된 기사 9개 (모두 Cosmetics Business, 12/19 확인):
+  - <https://cosmeticsbusiness.com/peptides-have-become-beautys-buzzy-ingredient-once-again>
+  - <https://cosmeticsbusiness.com/cosmetics-business-reveals-the-top-6-ingredient-trends>
+  - <https://www.cosmeticsbusiness.com/bench-to-bottle-exosomes-skin-care-breakthrough-science-hype>
+  - <https://cosmeticsbusiness.com/google-2026-trending-beauty-search-terms-sleepmaxxing-pdrn>
+  - <https://cosmeticsbusiness.com/vitamin-c-body-care-the-brightening-skin-care>
+  - <https://cosmeticsbusiness.com/pdrn-make-up-how-k-beauty-s-trending-skin>
+  - <https://cosmeticsbusiness.com/beta-glucan-is-the-skin-barrier-hero-of>
+  - <https://www.cosmeticsbusiness.com/pdrn-skin-care-what-the-science-really-says>
+  - <https://cosmeticsbusiness.com/best-peptide-beauty-launches-2026>

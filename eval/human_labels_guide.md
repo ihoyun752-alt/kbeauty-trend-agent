@@ -9,6 +9,8 @@
 
 - 일부만 맞으면 `judgment`는 `없음`, `note`에는 `부분적으로 뒷받침됨`이라고 적는다.
 - 문장에 **연결된 출처를 모두** 보고 판단한다. 연결된 출처들이 합쳐서 문장 전체를 뒷받침하면 `있음`, 어느 출처에도 없는 내용이 하나라도 있으면 `없음`이다. 연결되지 않은 다른 기사는 쓰지 않는다.
+- **유료 기사**는 공개된 부분만 보고 판단한다. 공개된 부분으로 문장 전체가 뒷받침되면 `있음`, 일부만 맞거나 근거가 없으면 `없음`이다. 합친 문장은 열리는 기사들과 유료 기사의 공개된 부분을 합쳐서 본다.
+- 링크가 안 열리거나 삭제된 경우만 `확인불가`라고 적고, `eval/human_labels_method.md` 8장과 9장의 교체 후보로 바꾼다.
 - 판단은 `eval/human_labels.csv`에 적는다. 아래 번호는 CSV의 문장 순서와 같다(첫 줄은 열 이름이라 1번 문장이 2번째 줄이다). 문장, 링크, 줄 순서는 바꾸지 않는다.
 - 출처가 여러 개인 문장(12개)은 에이전트가 기사 여러 개를 합쳐 쓴 것이다. CSV의 `source_url`에는 링크가 ` | `로 나뉘어 들어 있다.
 - 검색어는 찾기를 돕는 단어일 뿐이고, 그 단어가 있다고 `있음`인 것은 아니다. 영어 기사는 영어 검색어로 찾는다.
@@ -25,7 +27,7 @@
   - 링크: <https://www.marieclairekorea.com/beauty/2026/11/actives>
 - 출처 2: Cosmetics Business, 2026-05-18 (미국 출처로 저장)
   - 기사 제목: Peptides have become beauty's buzzy ingredient once again. Here's why…
-  - 링크: <https://cosmeticsbusiness.com/peptides-have-become-beautys-buzzy-ingredient-once-again>
+  - 링크: <https://cosmeticsbusiness.com/peptides-have-become-beautys-buzzy-ingredient-once-again> (**유료: 공개된 부분으로 판단**)
 - 출처 3: NPR, 2026-09-07 (미국 출처로 저장)
   - 기사 제목: The copper peptide trend has gone from creams to injections — ahead of the science
   - 링크: <https://www.npr.org/2026/09/07/nx-s1-5955552/copper-peptides-skin-aging-health-safe>
@@ -59,7 +61,7 @@
 
 - 출처 1: Cosmetics Business, 2026-05-18 (미국 출처로 저장)
   - 기사 제목: Peptides have become beauty's buzzy ingredient once again. Here's why…
-  - 링크: <https://cosmeticsbusiness.com/peptides-have-become-beautys-buzzy-ingredient-once-again>
+  - 링크: <https://cosmeticsbusiness.com/peptides-have-become-beautys-buzzy-ingredient-once-again> (**유료: 공개된 부분으로 판단**)
 - 출처 2: NPR, 2026-09-07 (미국 출처로 저장)
   - 기사 제목: The copper peptide trend has gone from creams to injections — ahead of the science
   - 링크: <https://www.npr.org/2026/09/07/nx-s1-5955552/copper-peptides-skin-aging-health-safe>
@@ -96,13 +98,13 @@
 
 - 출처 1: Cosmetics Business, 2026-12-07 (미국 출처로 저장)
   - 기사 제목: Cosmetics Business reveals the top 6 ingredient trends of 2027
-  - 링크: <https://cosmeticsbusiness.com/cosmetics-business-reveals-the-top-6-ingredient-trends>
+  - 링크: <https://cosmeticsbusiness.com/cosmetics-business-reveals-the-top-6-ingredient-trends> (**유료: 공개된 부분으로 판단**)
 - 출처 2: BNB Magazine, 2026-12-01 (한국 출처로 저장)
   - 기사 제목: 역대 최대 규모 ‘2026 K-뷰티엑스포 코리아’, 세계 바이어들이 모였다 — BNB Magazine
   - 링크: <https://www.bnbmag.com/news/dec-2026-k-beauty-expo>
 - 출처 3: Cosmetics Business, 2026-09-16 (미국 출처로 저장)
   - 기사 제목: Bench to bottle: Exosomes in skin care – breakthrough science or hype?
-  - 링크: <https://www.cosmeticsbusiness.com/bench-to-bottle-exosomes-skin-care-breakthrough-science-hype>
+  - 링크: <https://www.cosmeticsbusiness.com/bench-to-bottle-exosomes-skin-care-breakthrough-science-hype> (**유료: 공개된 부분으로 판단**)
 - 출처 4: ELLE, 2026-11-09 (미국 출처로 저장)
   - 기사 제목: The 83 Most Innovative Beauty Products of 2026
   - 링크: <https://www.elle.com/beauty/makeup-skin-care/a74170745/best-beauty-products-2026>
@@ -136,7 +138,7 @@
 
 - 출처 1: Cosmetics Business, 2026-12-09 (미국 출처로 저장)
   - 기사 제목: Google's 2026 trending beauty search terms: sleepmaxxing, PDRN and copper peptides
-  - 링크: <https://cosmeticsbusiness.com/google-2026-trending-beauty-search-terms-sleepmaxxing-pdrn>
+  - 링크: <https://cosmeticsbusiness.com/google-2026-trending-beauty-search-terms-sleepmaxxing-pdrn> (**유료: 공개된 부분으로 판단**)
 - 출처 2: Retail Talk, 2026-09-02 (한국 출처로 저장)
   - 기사 제목: 2026 K-뷰티 트렌드 : Trend
   - 링크: <https://retailtalk.co.kr/Trend?bmode=view&idx=173443001>
@@ -214,13 +216,13 @@
 
 - 출처 1: Cosmetics Business, 2026-09-16 (미국 출처로 저장)
   - 기사 제목: Bench to bottle: Exosomes in skin care – breakthrough science or hype?
-  - 링크: <https://www.cosmeticsbusiness.com/bench-to-bottle-exosomes-skin-care-breakthrough-science-hype>
+  - 링크: <https://www.cosmeticsbusiness.com/bench-to-bottle-exosomes-skin-care-breakthrough-science-hype> (**유료: 공개된 부분으로 판단**)
 - 출처 2: BNB Magazine, 2026-12-01 (한국 출처로 저장)
   - 기사 제목: 역대 최대 규모 ‘2026 K-뷰티엑스포 코리아’, 세계 바이어들이 모였다 — BNB Magazine
   - 링크: <https://www.bnbmag.com/news/dec-2026-k-beauty-expo>
 - 출처 3: Cosmetics Business, 2026-12-07 (미국 출처로 저장)
   - 기사 제목: Cosmetics Business reveals the top 6 ingredient trends of 2027
-  - 링크: <https://cosmeticsbusiness.com/cosmetics-business-reveals-the-top-6-ingredient-trends>
+  - 링크: <https://cosmeticsbusiness.com/cosmetics-business-reveals-the-top-6-ingredient-trends> (**유료: 공개된 부분으로 판단**)
 - 출처 4: ELLE, 2026-11-09 (미국 출처로 저장)
   - 기사 제목: The 83 Most Innovative Beauty Products of 2026
   - 링크: <https://www.elle.com/beauty/makeup-skin-care/a74170745/best-beauty-products-2026>
@@ -267,7 +269,7 @@
 
 - 출처: Cosmetics Business, 2026-12-09 (미국 출처로 저장)
 - 기사 제목: Google's 2026 trending beauty search terms: sleepmaxxing, PDRN and copper peptides
-- 링크: <https://cosmeticsbusiness.com/google-2026-trending-beauty-search-terms-sleepmaxxing-pdrn>
+- 링크: <https://cosmeticsbusiness.com/google-2026-trending-beauty-search-terms-sleepmaxxing-pdrn> (**유료: 공개된 부분으로 판단**)
 - 문장이 다루는 성분: PDRN
 - 검색어: PDRN, Matrixyl, copper peptide, serum, salmon
 - 나온 곳: 출처 요약
@@ -278,7 +280,7 @@
 
 - 출처: Cosmetics Business, 2026-11-26 (미국 출처로 저장)
 - 기사 제목: Vitamin C body care: the brightening skin care active is moving below the face
-- 링크: <https://cosmeticsbusiness.com/vitamin-c-body-care-the-brightening-skin-care>
+- 링크: <https://cosmeticsbusiness.com/vitamin-c-body-care-the-brightening-skin-care> (**유료: 공개된 부분으로 판단**)
 - 문장이 다루는 성분: vitamin C
 - 검색어: vitamin C, body care, dark spot, uneven skin tone
 - 나온 곳: 출처 요약
@@ -300,7 +302,7 @@
 
 - 출처: Cosmetics Business, 2026-09-15 (미국 출처로 저장)
 - 기사 제목: PDRN make-up: How K-beauty's trending skin care ingredient is moving into colour cosmetics
-- 링크: <https://cosmeticsbusiness.com/pdrn-make-up-how-k-beauty-s-trending-skin>
+- 링크: <https://cosmeticsbusiness.com/pdrn-make-up-how-k-beauty-s-trending-skin> (**유료: 공개된 부분으로 판단**)
 - 문장이 다루는 성분: PDRN
 - 검색어: PDRN, hydration, repair, elasticity, collagen, regeneration
 - 나온 곳: 출처 요약
@@ -346,7 +348,7 @@
 
 - 출처: Cosmetics Business, 2026-12-09 (미국 출처로 저장)
 - 기사 제목: Google's 2026 trending beauty search terms: sleepmaxxing, PDRN and copper peptides
-- 링크: <https://cosmeticsbusiness.com/google-2026-trending-beauty-search-terms-sleepmaxxing-pdrn>
+- 링크: <https://cosmeticsbusiness.com/google-2026-trending-beauty-search-terms-sleepmaxxing-pdrn> (**유료: 공개된 부분으로 판단**)
 - 문장이 다루는 성분: PDRN
 - 검색어: PDRN, copper peptide, serum, 순위 목록
 - 나온 곳: 출처 요약

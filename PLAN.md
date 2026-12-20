@@ -8,14 +8,14 @@
 | D2 | 도구 사용 한도 | "예: 20번" (예시) | 미정 (6장) | **초기 실행용 잠정 한도** 적용 (4.2 참고). 확정된 성능 기준 아님 |
 | D3 | AI 채점자 모델 | "가능하면" 다른 모델 | 다른 **회사** 모델 (R50) | **REQ 기준** (모델 구성 예외). 12/18 `google/gemma-4-31b-it` (유료)로 확정 |
 | D4 | 흔한 콘텐츠 표현("효과 알아보기", "총정리") 걸러내기 | 13번 항목, `rules/`에 두고 코드로 거름 | R29에 없음 | **계획서 기준**으로 검사 항목에 포함. 목록은 12/18 사용자 경험을 바탕으로 작성 (`rules/common_expressions.txt`) |
-| D5 | "만들 예정" 주제에 새 근거가 생기면 알려줌 | 12번 항목에 있음 | 없음 | **선택: 시간이 남으면 구현.** 구현한다면 결과 화면·기록장에 "새 근거 추가됨" **표시만** 함. 푸시·이메일·외부 알림 시스템은 만들지 않음 |
+| D5 | "만들 예정" 주제에 새 근거가 생기면 알려줌 | 12번 항목에 있음 | 없음 | **선택: 시간이 남으면 구현.** 구현한다면 결과 화면·기록장에 "새 근거 추가됨" **표시만** 함. 푸시·이메일·외부 알림 시스템은 만들지 않음 12/20 실제: 구현하지 않음. |
 
 ### D1 상세: 멈추는 조건 (R34 기준으로 확정)
 1. **적용 기준 (R34)**: 다음 중 하나면 반복을 멈춘다.
    - 후보 성분마다 미국과 한국을 **각각 1번 이상 검색**했고, 각 성분이 **R25**(국가 구분 없이 **전체** 서로 다른 출처 2곳 이상, 그중 1곳 이상은 1~2등급)를 채웠을 때
    - 도구 사용 한도(4.2 잠정 한도)에 도달했을 때 → 이때 R25 미충족 성분은 `근거 부족` (R35)
-2. **R25와 국가별 출처 수를 혼동하지 않는다.** 멈추는 조건에 쓰는 것은 R25의 전체 출처 기준이다. 국가별 출처 수(미국 몇 곳, 한국 몇 곳)는 멈추는 조건이 아니라 분류(4.1)에 쓰는 별도 지표다.
-3. **시장별 자료 차이**: 한쪽 나라 자료가 적은 것 자체가 분류 근거가 된다 (REQ 2.7 참고 문단). R34 기준에서는 국가별로 출처 2곳을 채울 때까지 검색을 계속하지 않는다.
+2. **R25와 국가별 출처 수를 혼동하지 않는다.** 멈추는 조건에 쓰는 것은 R25의 전체 출처 기준이다. 국가별 출처 수(미국 몇 곳, 한국 몇 곳)는 멈추는 조건이 아니라 분류(4.1)에 쓰는 별도 지표다. 12/20 실제: 12/19부터 미국 출처 수도 멈추는 조건에 쓴다. 저장된 후보 3개 이상이 각각 미국 출처 2곳 이상이어야 R34를 확인한다 (3.3 `should_stop`). 한국 출처 수는 조건에 쓰지 않는다.
+3. **시장별 자료 차이**: 한쪽 나라 자료가 적은 것 자체가 분류 근거가 된다 (REQ 2.7 참고 문단). R34 기준에서는 국가별로 출처 2곳을 채울 때까지 검색을 계속하지 않는다. 12/20 실제: 미국 출처는 후보 3개가 2곳씩 채울 때까지 검색을 계속한다. 한국 출처에는 이런 조건이 없다.
 4. **PDF 교체 필요**: 프로젝트 폴더의 `PROJECT_EXECUTION_PLAN.pdf`는 아직 기존 판(12/6 23:35 수정)이며, 멈추는 조건이 "각각 출처 2곳 이상"으로 되어 있다. 이 계획은 새 PDF를 읽었다고 가정하지 않는다. R34 기준이 반영된 PDF로 교체해야 한다.
 
 ## 1. 인수 기준 (계획서 8번, 5개)
@@ -62,16 +62,16 @@
 | 파일 | 목적 | 관련 R |
 |---|---|---|
 | `PLAN.md` | 이 문서 (인수 기준, 파일, 함수) | — |
-| `WORKLOG.md` | 매일 3줄 작업 일지 | — |
+| `WORKLOG.md` | 매일 3줄 작업 일지 12/20 실제: 12/7과 12/8 이틀치만 있음. 이후 변경은 이 문서와 git 커밋에 기록함 | — |
 | `README.md` (이미 있음, 9단계에 작성) | 1,500단어 이내 프로젝트 설명 | — |
 | `requirements.txt` | 필요한 패키지 목록: `requests`, `python-dotenv`, `pytest` | — |
 | `pytest.ini` | `testpaths = tests` — 루트에서 `pytest`만 입력해도 루트의 API 확인 스크립트가 실행되지 않게 함 | — |
 | `model_api.py` | OpenRouter 호출, 메인→예비 모델 전환 | R49, R50, R51 |
 | `tools.py` | 도구 6개와 도구 설명(스키마) | R18~R23, R36~R42, R45, R46 |
 | `agent.py` | 에이전트 반복 구조, 분류, 콘텐츠 추천·검사, 기록장 읽기/쓰기, 실행 기록 | R1~R12, R15, R24~R35 |
-| `rules/source_grades.json` | 출처 등급과 관련 정보, 매체별 origin 값(`us_local`/`kr_publisher`, 4.1 출처의 나라 기준) (JSON) — 내용은 이번 범위 밖 | R20, R39 |
-| `rules/excluded_sources.txt` | 제외할 출처·도메인 (TXT) — 내용은 이번 범위 밖. 12/15 주소 패턴 `/shopping/`·`/newsroom/`, 도메인 `oliveyoung.com`(기업 뉴스룸) 추가. 12/19 도메인 `lepandabeaute.com`·`netmeds.com`·`selfnamed.com`, 주소 패턴 `/press-releases/` 추가 | R39, R40 |
-| `rules/prohibited_phrases.txt` | 사용 금지 표현 (TXT) — 내용은 이번 범위 밖 | R23, R47 |
+| `rules/source_grades.json` | 출처 등급과 관련 정보, 매체별 origin 값(`us_local`/`kr_publisher`, 4.1 출처의 나라 기준) (JSON) — 내용은 이번 범위 밖 12/20 확정: 작성됨 (매체 14곳) | R20, R39 |
+| `rules/excluded_sources.txt` | 제외할 출처·도메인 (TXT) — 내용은 이번 범위 밖. 12/15 주소 패턴 `/shopping/`·`/newsroom/`, 도메인 `oliveyoung.com`(기업 뉴스룸) 추가. 12/19 도메인 `lepandabeaute.com`·`netmeds.com`·`selfnamed.com`, 주소 패턴 `/press-releases/` 추가 12/20 확정: 작성됨 (52개) | R39, R40 |
+| `rules/prohibited_phrases.txt` | 사용 금지 표현 (TXT) — 내용은 이번 범위 밖 12/20 확정: 작성됨 (21개) | R23, R47 |
 | `rules/common_expressions.txt` | 흔한 콘텐츠 표현 (TXT) — 12/18 사용자 경험을 바탕으로 작성 | D4 |
 | `rules/` 성분 설명 근거 표 | 만들지 않음 (성분 설명은 저장된 기사 출처만 근거로 씀) | R44 |
 | `memory/research_log.json` | **외부 출처 기록**(출처가 확인된 사실 + 자체 작성 요약, 성분, 분류 결과)과 **에이전트 생성 콘텐츠 아이디어**(`idea_id` 포함, AI 기획 결과)를 함께 저장 (JSON). 사람이 열어 고칠 수 있는 파일. GitHub에 올리지 않음 | R8, R9, R21, R31, R45, R46, R52 |
@@ -92,10 +92,13 @@
 | `eval/judge.py` | AI 채점자 (AC1) | R13, R50 |
 | `eval/run_judge.py` | 문장 30개를 AI로 3번 채점하고 사람 판단과 비교 (12/20). 실행: `python eval/run_judge.py` | R13, R50 |
 | `tests/test_run_judge.py` | 12/20 추가 동작 테스트: AI 채점 실행, `확인불가` 제외. API를 부르지 않음 | AC1 |
+| `tests/test_judge_sources.py` | 12/19 추가 동작 테스트: 출처 여러 개를 모두 AI 채점자에게 전달. API를 부르지 않음 (12/20 목록에 추가) | AC1 |
 | `eval/run_eval.py` | 테스트 주제 5개 실행·저장, 인수 기준 결과 정리 | R13 |
 | `eval/results/` | 주제별 실행 결과 저장. 형식은 3.8 | — |
-| `eval/human_labels.csv` | 문장 30개 사람 검토 결과 (CSV). 열: `claim_text`, `source_url`, `judgment`(`있음`/`없음`), `note` (4.4 참고) | AC1 |
-| `eval/` 인수 기준 결과 파일 | 5개 기준 통과/실패와 숫자 (검증 화면·README·영상에 사용) | R13, R14 |
+| `eval/human_labels.csv` | 문장 30개 사람 검토 결과 (CSV). 열: `claim_text`, `source_url`, `judgment`(`있음`/`없음`), `note` (4.4 참고) 12/20 실제: `judgment`에 `확인불가`도 씀 (교체한 문장에만, 판단한 30개에 넣지 않음) | AC1 |
+| `eval/human_labels_guide.md` | 사람 판단용 안내: 문장별 출처 링크와 검색어, 판단 기준 (12/20 목록에 추가) | AC1 |
+| `eval/human_labels_method.md` | 문장 30개 선정 방법과 결과, 교체 후보, 유료 기사 기준 (12/20 목록에 추가) | AC1 |
+| `eval/` 인수 기준 결과 파일 | 5개 기준 통과/실패와 숫자 (검증 화면·README·영상에 사용) 12/20 실제: 파일로 저장하지 않음. `python eval/run_eval.py summary --batch final`이 화면에 출력하고, 검증 화면은 이 출력을 읽음 | R13, R14 |
 | `web/` 웹 화면 파일 (`server.py`, `index.html`, `app.js`, `style.css`) | 화면 5개 (분석 대시보드, 진행 과정, 콘텐츠 기획안, 검증, 개선 과정) — 12/20 확정: 기술 방식·파일 구성은 3.7 참고. R14의 리서치 시작·트렌드 기록장 화면은 만들지 않음 | R14~R17 |
 
 `test_tool_execution.py`의 OpenRouter 호출 방식(`requests` + `dotenv` + `ENDPOINT`)과 도구 스키마 형식을 `model_api.py`·`tools.py`에서 같은 방식으로 쓴다.
@@ -119,7 +122,7 @@
 
 | 구분 | 파일 | 성격 | 실행 |
 |---|---|---|---|
-| 기존 API 연결 확인 스크립트 | 루트의 `test_connection.py`, `test_tavily.py`, `test_tool_execution.py`, `check_tool_call.py`, `compare_models.py`, `list_free_models.py` | 실제 API를 호출할 수 있음. 수동으로 필요할 때만 실행 | 자동화 테스트에 포함하지 않음. **삭제·이동·수정하지 않음** |
+| 기존 API 연결 확인 스크립트 | 루트의 `test_connection.py`, `test_tavily.py`, `test_tool_execution.py`, `check_tool_call.py`, `compare_models.py`, `list_free_models.py` 12/20 실제: `check_source_access.py`도 있음 (Tavily로 매체 접근 확인) | 실제 API를 호출할 수 있음. 수동으로 필요할 때만 실행 | 자동화 테스트에 포함하지 않음. **삭제·이동·수정하지 않음** |
 | 자동화 테스트 | `tests/` 폴더 안의 파일만 | 인수 기준 AC2~AC5 확인. 저장된 결과와 fixture로 검사 | 기본 명령: **`pytest tests/`** (루트에서 `pytest`만 치면 루트의 `test_*.py`가 수집될 수 있으므로 항상 폴더를 지정) |
 
 - `pytest`는 `requirements.txt`에 들어갈 테스트 도구다.
@@ -139,15 +142,15 @@
 **모델 설정 상수** (함수 아님)
 | 상수 | 값 | 상태 |
 |---|---|---|
-| `MAIN_MODEL` | `nvidia/nemotron-3.5-super-vl:free` (REQ 4장) | 잠정안, 5단계(12/10~12/12)에 최종 확정 |
-| `BACKUP_MODEL` | `nvidia/nemotron-3-ultra-550b-a55b:free` (REQ 4장) | 잠정안, 5단계에 최종 확정 |
+| `MAIN_MODEL` | `nvidia/nemotron-3.5-super-vl:free` (REQ 4장) | 잠정안, 5단계(12/10~12/12)에 최종 확정 12/20 확정: 이 모델로 최종 실행(`final` 10번)을 마침 |
+| `BACKUP_MODEL` | `nvidia/nemotron-3-ultra-550b-a55b:free` (REQ 4장) | 잠정안, 5단계에 최종 확정 12/20 확정: 예비 모델로 둠. 최종 실행 10번에서는 쓰이지 않음 |
 | `JUDGE_MODEL` | `google/gemma-4-31b-it` (REQ 4장) | **확정 (12/18)** — 무료판이 재테스트 3번 모두 429 오류라 같은 모델의 유료판 사용 |
 
 ### 3.2 `tools.py` (도구 6개)
 | 함수 | 입력 | 반환 | 역할 |
 |---|---|---|---|
-| `search_news` | `query: str`, `country: "US" \| "KR"`, `grade_1_2_only: bool = False` (true면 `rules/source_grades.json`의 1~2등급 매체 도메인 안에서만 검색 — Tavily `include_domains`. 1~2등급 출처가 부족할 때 LLM이 골라 쓴다) | `list[dict]` (제목, 링크, 날짜, 짧은 요약) | Tavily 검색 (R18, R36). Tavily 사용 불가 시 미국만 NewsAPI (R38). 네이버·다음 사용 안 함 (R37) |
-| `read_page` | `url: str`, `max_chars: int` (**초기 후보 4,000자**, 4.5 참고) | `dict` (링크, 본문 일부, 잘림 여부, **본문에서 찾은 게시일(없으면 `None`)**) | 본문 일부만 가져옴 (R19). 가능하면 성분·트렌드 관련 부분 우선 추출, 잘림 여부 기록. 날짜는 코드가 본문에서 실제로 찾은 게시일만, LLM 추정 없음. 수정일만 있으면 `None` (4.1 출처 날짜 기준). 저장하지 않음 (R45) |
+| `search_news` | `query: str`, `country: "US" \| "KR"`, `grade_1_2_only: bool = False` (true면 `rules/source_grades.json`의 1~2등급 매체 도메인 안에서만 검색 — Tavily `include_domains`. 1~2등급 출처가 부족할 때 LLM이 골라 쓴다) | `list[dict]` (제목, 링크, 날짜, 짧은 요약) | Tavily 검색 (R18, R36). Tavily 사용 불가 시 미국만 NewsAPI (R38). 네이버·다음 사용 안 함 (R37) 12/20 실제: NewsAPI 전환 코드는 있지만 `.env`에 NewsAPI 키가 없어 작동하지 않음. Tavily만 사용함 |
+| `read_page` | `url: str`, `max_chars: int` (**초기 후보 4,000자**, 4.5 참고) | `dict` (링크, 본문 일부, 잘림 여부, **본문에서 찾은 게시일(없으면 `None`)**) | 본문 일부만 가져옴 (R19). 가능하면 성분·트렌드 관련 부분 우선 추출, 잘림 여부 기록. 날짜는 코드가 본문에서 실제로 찾은 게시일만, LLM 추정 없음. 수정일만 있으면 `None` (4.1 출처 날짜 기준). 저장하지 않음 (R45) 12/20 실제: 성분 관련 부분 우선 추출은 구현하지 않음. 본문 앞에서부터 4,000자를 자름 |
 | `check_source` | `url: str`, `date: str \| None`, `source_name: str`, `today: date \| None = None` (선택. 기본값은 실제 오늘. 테스트용이며 LLM에게 주는 도구 설명에는 넣지 않음) | `dict` (통과 여부 또는 **"날짜 확인 필요"**, 이유, 등급 1~3 또는 없음) | 12개월 이내·제외 대상 검사, 등급 부여 (R20, R26, R39, R40, R42). 날짜가 없으면 탈락이 아니라 "날짜 확인 필요". 12개월 초과만 최종 제외. 도메인은 정확히 같거나 하위 도메인(.이 앞에 붙은 경우)일 때만 일치로 본다. 단순히 포함되는지로 비교하지 않는다. 예: netflix.com은 x.com과 일치하지 않는다. `source_grades.json`에 있는 매체는 `article_pattern`을 먼저 확인하고, 그다음 `excluded_sources.txt`의 주소 패턴을 확인한다. `/shop/`, `/shopping/`, `/product/`는 `article_pattern`에 맞아도 항상 제외한다. 그 밖의 제외 주소 패턴은 `article_pattern`에 맞으면 보지 않는다(기사로 인정). |
 | `save_source` | `ingredient`, `country`, `url`, `title`, `date`, `source_name`, `grade`, `summary`, `kbeauty_context: "yes"\|"no"\|"unable_to_verify"\|None`, `kbeauty_context_note: str\|None`, `aliases: list[str] \| None = None` (선택. 같은 성분의 다른 이름), `state: dict \| None = None` (선택. 실행 상태 — 검색·읽기 결과의 링크와 날짜. `execute_tool`이 넘기며 LLM에게 주는 도구 설명에는 넣지 않음) | `dict` (저장 여부, 출처 id) | 통과한 출처를 저장 가능 항목만 저장 (R21, R45, R46). K-뷰티 맥락 두 항목은 **미국 출처만** 값을 넣고 한국 출처는 `null`. 원문 복사 없이 자체 작성 메모만 (4.1). `source_origin`은 `rules/source_grades.json`으로 코드가 판정하고, `date`·`date_source`는 같은 링크의 검색 결과 또는 `read_page`가 찾은 게시일로 코드가 채운다 (LLM이 넘긴 날짜는 쓰지 않음). 날짜가 없는 출처는 근거로 세지 않는다. 저장하려는 링크가 **같은 실행의 `search_news` 또는 `read_page` 결과에 있었는지** 확인하고, 없으면 저장하지 않는다. 링크 목록은 실행 상태에서 Python이 관리한다. 같은 실행에서 `read_page`로 읽지 않은 URL의 `kbeauty_context`가 yes나 no면 `unable_to_verify`로 바꾼다 12/19: 성분 이름이나 `aliases`가 같은 실행의 그 URL 검색 요약 또는 `read_page` 본문에 실제로 있어야 저장하고, 없으면 이유와 함께 거부한다. |
 | `compare_trends` | `sources: list[dict]`, `past_records: dict` | `dict` 성분별 {미국 수, 한국 수(시장 비교 지표), 등급, R25 충족 여부, 시장별 자료 부족 여부(따로 기록), 새로 등장/계속 언급} | 같은 기사·같은 회사는 1곳으로 세기 (R41), R25 판정, 지난 기록 비교 (R9, R22) 12/19: 지난 기록에서 근거 출처가 0곳이던 이름은 이전 언급으로 보지 않는다. |
@@ -164,15 +167,15 @@
 |---|---|---|---|
 | `load_memory` | `memory_dir: str` | `dict` (지난 기록, 아이디어 본문+상태, 메모) | 리서치 시작 시 기록장 먼저 읽기 (R12). `research_log.json`과 `user_notes.json`을 `idea_id`로 합쳐 읽음 |
 | `run_agent` | `topic: str`, 잠정 한도(후보 성분 5개, 검색 30회, 도구 호출 70회 — 4.2) | `dict` 최종 결과 (성분 카드, 콘텐츠 아이디어, 실행 기록). 성분 카드에는 `classify_ingredient`가 반환한 **한국 시장 자료 부족 여부와 해석 한계 문구**를 그대로 포함. 성분 카드와 콘텐츠의 한·미 차이 포인트를 모은 **"공통점·차이점" 표시용 묶음**도 둔다 (새 도구·새 분류 아님) | 한 번 실행 흐름 1~7단계 전체 (REQ 2.7) 시스템 프롬프트에 실행 날짜(오늘)를 자동으로 넣는다. 12/19: 후보 성분은 상표명이 아니라 소비자가 아는 성분 이름으로 고르도록 시스템 프롬프트에 넣는다. |
-| `execute_tool` | `name: str`, `args: dict`, `reason: str` | `dict` 도구 결과 | 도구 실행 + 실행 기록에 "어떤 도구를 왜" 한 줄 추가 (R15). `search_news`·`read_page` 결과의 링크와 날짜를 실행 상태에 기록한다 (`save_source` 링크·날짜 확인용) 도구 호출이 3번 이하로 남으면 `search_news`를 실행하지 않고, LLM에게 "남은 기회로 결과를 검사하고 저장하라"고 알린다. 12/19: 출처를 실제로 저장한 성분만 후보(최대 5개)로 센다. `target_ingredients`는 검색 기록으로만 쓴다. 같은 성분의 다른 이름은 이번 후보나 지난 기록의 이름 하나로 합친다. |
-| `should_stop` | `state: dict` | `bool` | 멈추는 조건 (**R34 기준, D1**): 후보 성분마다 미국·한국 각 1번 이상 검색 + 각 성분 R25(전체 출처 기준) 충족, 또는 잠정 한도 도달(검색 30회 또는 도구 70회, 4.2). 국가별 출처 수는 조건에 쓰지 않음 검색 바로 다음 반복에서는 멈추지 않는다: 검색 뒤 최대 3번 반복 동안, 저장(`save_source`)이나 비교(`compare_trends`)를 할 때까지 멈춤 판단을 미룬다. 도구 호출 70회에 닿으면 바로 멈춘다. 12/19: "후보 성분마다 각 1번 이상 검색"은 출처를 저장한 후보 기준이며, 다른 이름으로 한 검색도 인정한다. 12/19 추가: 3차 실행에서 후보 1~2개로 조사가 끝나는 문제 확인. 저장된 후보 성분이 3개 이상일 때만 R34 멈춤 조건을 확인한다. 한도 도달은 후보 수와 관계없이 바로 멈춘다. 12/19 4차 실행에서 확인: 후보 3개가 R25를 채워도 미국 출처가 1곳씩이라 전부 `근거 부족`이 된 채 조사가 끝남. 저장된 후보 3개 이상이 각각 미국 출처 2곳 이상을 채워야 R34 멈춤 조건을 확인한다. 한도에 닿으면 지금처럼 멈춘다. |
+| `execute_tool` | `name: str`, `args: dict`, `reason: str` 12/20 실제: `state: dict`(실행 상태)도 입력으로 받음 | `dict` 도구 결과 | 도구 실행 + 실행 기록에 "어떤 도구를 왜" 한 줄 추가 (R15). `search_news`·`read_page` 결과의 링크와 날짜를 실행 상태에 기록한다 (`save_source` 링크·날짜 확인용) 도구 호출이 3번 이하로 남으면 `search_news`를 실행하지 않고, LLM에게 "남은 기회로 결과를 검사하고 저장하라"고 알린다. 12/19: 출처를 실제로 저장한 성분만 후보(최대 5개)로 센다. `target_ingredients`는 검색 기록으로만 쓴다. 같은 성분의 다른 이름은 이번 후보나 지난 기록의 이름 하나로 합친다. |
+| `should_stop` | `state: dict` | `bool` | 멈추는 조건 (**R34 기준, D1**): 후보 성분마다 미국·한국 각 1번 이상 검색 + 각 성분 R25(전체 출처 기준) 충족, 또는 잠정 한도 도달(검색 30회 또는 도구 70회, 4.2). 국가별 출처 수는 조건에 쓰지 않음 검색 바로 다음 반복에서는 멈추지 않는다: 검색 뒤 최대 3번 반복 동안, 저장(`save_source`)이나 비교(`compare_trends`)를 할 때까지 멈춤 판단을 미룬다. 도구 호출 70회에 닿으면 바로 멈춘다. 12/19: "후보 성분마다 각 1번 이상 검색"은 출처를 저장한 후보 기준이며, 다른 이름으로 한 검색도 인정한다. 12/19 추가: 3차 실행에서 후보 1~2개로 조사가 끝나는 문제 확인. 저장된 후보 성분이 3개 이상일 때만 R34 멈춤 조건을 확인한다. 한도 도달은 후보 수와 관계없이 바로 멈춘다. 12/19 4차 실행에서 확인: 후보 3개가 R25를 채워도 미국 출처가 1곳씩이라 전부 `근거 부족`이 된 채 조사가 끝남. 저장된 후보 3개 이상이 각각 미국 출처 2곳 이상을 채워야 R34 멈춤 조건을 확인한다. 한도에 닿으면 지금처럼 멈춘다. 12/20 실제: 위의 "국가별 출처 수는 조건에 쓰지 않음"은 12/19 변경 전 내용이다. 지금은 미국 출처 수를 조건에 쓰고, 한국 출처 수는 쓰지 않는다. |
 | `mark_insufficient` | `trends: dict` | `dict` | 한도 도달 시 R25 미충족 성분을 `근거 부족`으로 표시 (R35). 기준을 낮추지 않음 |
-| `classify_ingredient` | `counts: dict` (12개월 이내·중복 제거한 나라별 출처 수), R25 충족 여부, `thresholds: dict` (**잠정: 2곳 이상=많음, 0~1곳=적음**), 미국 출처의 `kbeauty_context` 기록 | `dict` (4가지 분류 중 하나, `근거 부족`이면 사유, **한국 시장 자료 부족 여부**, **해석 한계 문구**, **K-뷰티 맥락 확인 불가 표시와 사유**("본문 확인 불가" / "미국 현지 출처 없음(KOTRA·한국 매체뿐)")) | 4.1의 **초기 분류 규칙**을 코드로 적용 (R5). K-뷰티 맥락은 4.1 집계 규칙 0~5번(미국 현지 출처만)으로 정한다. `근거 부족`은 R25 미충족 또는 미국 출처 0~1곳일 때만. `unable_to_verify`면 "양쪽 모두 유명한 성분"으로 분류하고 "K-뷰티 맥락 확인 불가" 표시. 순서 3·5·6에는 4.1 "분류 해석 한계"의 문구를 반환값에 넣음. 새 분류는 추가하지 않음 |
+| `classify_ingredient` | `counts: dict` (12개월 이내·중복 제거한 나라별 출처 수), R25 충족 여부, `thresholds: dict` (**잠정: 2곳 이상=많음, 0~1곳=적음**), 미국 출처의 `kbeauty_context` 기록 | `dict` (4가지 분류 중 하나, `근거 부족`이면 사유, **한국 시장 자료 부족 여부**, **해석 한계 문구**, **K-뷰티 맥락 확인 불가 표시와 사유**("본문 확인 불가" / "미국 현지 출처 없음(KOTRA·한국 매체뿐)")) | 4.1의 **초기 분류 규칙**을 코드로 적용 (R5). K-뷰티 맥락은 4.1 집계 규칙 0~5번(미국 현지 출처만)으로 정한다. `근거 부족`은 R25 미충족 또는 미국 출처 0~1곳일 때만. `unable_to_verify`면 "양쪽 모두 유명한 성분"으로 분류하고 "K-뷰티 맥락 확인 불가" 표시. 순서 3·5·6에는 4.1 "분류 해석 한계"의 문구를 반환값에 넣음. 새 분류는 추가하지 않음 12/20 실제: 추가 확인 절차는 구현하지 않음. 저장된 `kbeauty_context` 값으로 바로 집계함 (4.1) |
 | `pick_direction` | `category: str` | `str \| None` | 분류별 방향 규칙표, 근거 부족이면 `None` (R7, R28) 12/19 변경: "미국에서 먼저 뜨는 성분"의 방향은 "미국에서 먼저 주목받는 성분 미리 보기" (이전 "곧 한국에도 올 성분 미리 알기"). 지난 기록의 옛 이름은 같은 방향으로 본다. |
 | `describe_ingredient` | `ingredient: str`, `evidence: list[dict]` | `dict` (1~2문장, 출처) 또는 `설명 확인 안 됨` | 성분 설명 (R4, R44). 효과 단정 금지. 12/20 기준 CosIng는 사용하지 않음 |
 | `write_content_idea` | `ingredient`, `category`, `direction`, `evidence`, `memos`, `done_topics` | `dict` 필수 5항목 (제목 후보 2~3개+첫 3초 훅, 대상, 한·미 차이, 왜 지금, 근거 출처) | AI 작성, 릴스 기준 (R30, R31). 완료 주제 제외, 메모는 방향만 참고 (R12, R28) 12/19: 한국 출처가 적다는 것은 한국에 없다는 뜻이 아니므로, 한국 출시 여부나 시기를 단정하지 않도록 프롬프트에 넣는다. |
 | `validate_content_idea` | `idea: dict`, `evidence: list[dict]`, `past_ideas: list[dict]` | `dict` (통과 여부, 실패 항목) | 빈 항목, 금지 표현, 출처 연결, 이전 아이디어 중복, 후킹 문구 속 사실(숫자 개수·"미국에서 찾는"·"대란"), `내돈내산` 등 경험 표현, 흔한 표현(D4) 검사 (R29, R32, R33). 실패 시 다시 쓰기. **완료 주제와 같은 아이디어** = 성분 이름과 방향(`pick_direction` 결과)이 둘 다 같은 경우이며, 실패로 판정한다 (R28) 흔한 표현은 금지 표현처럼 띄어쓰기를 지우고 비교한다 (12/19). 12/19: 제목 후보와 훅의 "상륙 전", "아직 한국에 없", "한국에는 없", "곧 한국에", "한국에도 곧"은 사실 확인 실패로 거른다 (R32). |
-| `find_planned_updates` | `memory: dict`, `trends: dict` | `list[dict]` (아이디어 id, 새로 추가된 출처) | **선택: 시간이 남으면 구현 (D5).** **내부 함수.** 새 리서치 결과와 기존 "만들 예정" 아이디어를 비교해, 결과 화면·기록장에 "새 근거 추가됨"으로 **표시할 항목을 찾기만** 함. 푸시·이메일·외부 알림을 보내지 않음 (D5) |
+| `find_planned_updates` | `memory: dict`, `trends: dict` | `list[dict]` (아이디어 id, 새로 추가된 출처) | **선택: 시간이 남으면 구현 (D5).** **내부 함수.** 새 리서치 결과와 기존 "만들 예정" 아이디어를 비교해, 결과 화면·기록장에 "새 근거 추가됨"으로 **표시할 항목을 찾기만** 함. 푸시·이메일·외부 알림을 보내지 않음 (D5) 12/20 실제: 구현하지 않음 |
 | `save_research_record` | `result: dict`, `memory_dir: str` | 저장 경로 | `research_log.json`에 날짜별 저장: **외부 출처 기록**(출처가 확인된 사실·자체 작성 요약만, R8, R45, R46)과 **에이전트 생성 콘텐츠 아이디어**(`idea_id` 포함, 사실 주장은 근거 출처와 연결). 새 `idea_id`에만 `user_notes.json`에 `보관` 상태 기본값 생성. 기존 상태·메모는 덮어쓰지 않음 |
 | `update_idea_status` | `idea_id: str`, `status: "보관"\|"만들 예정"\|"완료"` | `dict` | **사용자 관리 데이터** 저장: `user_notes.json`에 `idea_id`로 연결해 아이디어 상태 변경 (R11). R45·R46 적용 대상 아님 |
 | `add_memo` | `target_type: "성분"\|"아이디어"`, `target_id: str` (아이디어는 `idea_id`), `memo: str` | `dict` | **사용자 관리 데이터** 저장: `user_notes.json`에 성분·아이디어 메모 저장 (R10). R45·R46 적용 대상 아님, 트렌드 근거로 쓰지 않음 (R12) |
@@ -194,13 +197,15 @@
 | `summarize_acceptance` | 결과 폴더 경로 | `dict` (AC1~5 통과/실패/미실행, AC4는 표본 부족 포함, 숫자) | 결과 파일로 정리 (검증 화면·README용). B층에서 결과 파일이 없어 건너뛴 테스트는 인수 기준 결과에서 "통과"가 아니라 "미실행"으로 표시한다. AC4는 실제 결과와 준비 데이터를 따로 적고, 실제 결과가 20개 미만이면 "표본 부족"(확보 수·일치 수·부족 수)으로 표시하며 통과로 세지 않는다 `batch`(선택, 12/19)를 주면 그 묶음의 결과만 채점한다. 최종 평가는 `final` 묶음만 대상으로 한다 (1장). AC1은 `확인불가` 줄을 빼고 세며, 뺀 수를 `unverifiable`로 보여준다 (12/20, 4.4의 판단 시작 전 결정을 코드에 반영). |
 
 ### 3.6 `tests/` (코드보다 먼저, 4단계. 실행: `pytest tests/`. 실제 테스트 코드는 이번 단계에서 만들지 않음)
+12/20 실제: 테스트 코드를 작성함 (`tests/`의 테스트 파일 13개).
+
 | 함수 | 확인 내용 |
 |---|---|
 | `test_trend_has_two_distinct_sources` | AC2-1: 트렌드로 정리된 모든 성분이 서로 다른 출처 2곳 이상에서 확인됨 (R25) |
 | `test_trend_has_grade_1_or_2_source` | AC2-2 (**R25 추가 확인**, AC2 통과 조건의 등급 항목): 트렌드 인정 성분마다 서로 다른 출처 중 최소 1곳이 1~2등급 출처임 (R25) |
 | `test_duplicate_sources_counted_once` | AC2-3: 같은 기사를 옮긴 글, 같은 회사 자료가 2곳으로 중복 계산되지 않음 (R41) |
 | `test_sources_within_12_months` | AC2-4: 근거 자료 모두 최근 12개월 이내, 오래된 자료 0건 (R42). 날짜를 확인하지 못한 출처가 근거로 세어지지 않음 |
-| `test_no_excluded_sources` | AC2-5: 쇼핑몰 상품 페이지 등 제외 대상 0건 — `rules/` 제외 목록과 비교 (R40). 목록 내용은 이번 범위 밖 |
+| `test_no_excluded_sources` | AC2-5: 쇼핑몰 상품 페이지 등 제외 대상 0건 — `rules/` 제외 목록과 비교 (R40). 목록 내용은 이번 범위 밖 12/20 확정: 목록 작성됨 (`rules/excluded_sources.txt`, 52개) |
 | `test_new_vs_continuing_10_of_10` | AC3: fixture로 10개 중 10개 정확 |
 | `test_done_topics_not_recommended` | AC3: 완료 주제 3개 재추천 0건 |
 | `test_direction_matches_rule_18_of_20` | AC4: 20개 중 18개 이상 규칙 일치. 실제 유효 추천 + 사전 준비 테스트 데이터로 평가, 20개 미만이면 확보 수·부족 수 기록 (1장 AC4 테스트 방식) |
@@ -213,6 +218,8 @@
 | `tests/test_stop_and_kr_claims.py` | 12/19: 미국 출처 2곳 이상인 후보가 3개 미만이면 R34로 멈추지 않음(한도는 바로 멈춤), 한국 출시 여부를 단정하는 문구 걸림, 옛 방향 이름도 중복으로 봄 |
 | `tests/test_final_batch.py` | 12/19: 지정한 묶음만 채점, 묶음이 없으면 미실행, 묶음 안에서 실행 번호 매김, 새 제외 도메인과 `/press-releases/` 제외 |
 | `tests/test_common_expressions.py` | 12/19: 흔한 표현(D4) 걸림, 띄어쓰기 무시, "대란" 통과, 주석 줄 제외, 걸린 이유로 다시 쓰기 |
+| `tests/test_judge_sources.py` | 12/19: 출처 링크 나누기, 채점할 때마다 연결된 모든 출처 전달, 본문이 빠진 출처가 있으면 채점하지 않음 (12/20 목록에 추가) |
+| `tests/test_run_judge.py` | 12/20: 3번 결과 저장과 일치율, 본문을 저장하지 않음, 본문 없는 출처는 `채점 실패`, 사람 판단이 끝나기 전에는 시작하지 않음, `확인불가` 제외 (12/20 목록에 추가) |
 
 - **A층(함수 계약 테스트)**: fixture 입력으로 함수를 직접 불러 3장의 입력·반환과 규칙을 확인한다. 앱 코드가 없으면 `ImportError`로 실패한다.
 - **B층(저장된 결과 검사)**: `eval/results/*.json` 중 `final` 묶음만 읽어 AC 조건을 확인한다 (12/19, 1장). 결과 파일이 없으면 건너뛴다(skip). B층은 앱 코드가 아니라 `tests/conftest.py`의 독립 검사 함수로 확인한다.
@@ -249,24 +256,25 @@
 - R14의 "리서치 시작"과 "트렌드 기록장" 화면은 만들지 않았다. 지난 기록과 비교한 결과(새로 등장/계속 언급)는 분석 대시보드의 "이전 기록" 칸에 나온다.
 
 ### 3.8 결과 파일 형식 (`eval/results/{run_id}.json`)
-`run_agent` 결과를 그대로 저장한다. 웹 화면이 이 파일을 그대로 읽는다. 기사 본문 전체는 넣지 않는다 (R45). 사용자 메모·아이디어 상태는 넣지 않고 `memory/user_notes.json`에서 `idea_id`로 합쳐 읽는다 (2.1).
+`run_agent` 결과를 그대로 저장한다. 웹 화면이 이 파일을 그대로 읽는다. 기사 본문 전체는 넣지 않는다 (R45). 사용자 메모·아이디어 상태는 넣지 않고 `memory/user_notes.json`에서 `idea_id`로 합쳐 읽는다 (2.1). 12/20 실제: 웹은 `memory/`를 읽지 않으므로 메모와 아이디어 상태는 화면에 나오지 않는다.
 
 | 칸 | 내용 |
 |---|---|
 | `schema_version`, `run_id`, `topic_id`, `topic`, `run_number`, `batch`, `started_at`, `finished_at` | 실행 식별 정보. `batch`는 실행 묶음 이름 (예: `final`, 없으면 `null`) |
 | `models` | `main`, `used` (실제로 쓴 모델) |
 | `limits` | `max_ingredients`, `max_searches`, `max_tool_calls` (4.2) |
-| `measurements` | `tool_calls`, `searches`, `duration_sec`, `insufficient_count`, `stop_reason`(`r34_met` / `limit_reached`), `wording_false_positive_count` |
-| `trace[]` | 진행 과정: `seq`, `time`, `tool`, `reason`(고른 이유 한 줄), `args_summary`, `result_summary`(결과 한 줄), `plan_changed`(관찰 때문에 계획을 바꿨는지) (R15) |
+| `measurements` | `tool_calls`, `searches`, `duration_sec`, `insufficient_count`, `stop_reason`(`r34_met` / `limit_reached`), `wording_false_positive_count` 12/20 실제: `stop_reason`에 `llm_stopped`(한도도 조건도 아닌 이유로 끝남)도 있음. `wording_false_positive_count`는 측정을 구현하지 않아 항상 `null` |
+| `trace[]` | 진행 과정: `seq`, `time`, `tool`, `reason`(고른 이유 한 줄), `args_summary`, `result_summary`(결과 한 줄), `plan_changed`(관찰 때문에 계획을 바꿨는지) (R15) 12/20 실제: `plan_change_trigger`(계획이 바뀐 까닭)도 있음 |
 | `sources[]` | `source_id`, `ingredient`, `country`, `url`, `title`, `date`, `date_source`, `source_name`, `grade`, `summary`, `source_origin`, `kbeauty_context`, `kbeauty_context_note` |
 | `ingredient_cards[]` | `ingredient`, `us_count`, `kr_count`, `r25_met`, `category`, `insufficient_reason`, `kr_data_shortage`, `interpretation_note`, `kbeauty_context`, `kbeauty_flag_reason`, `status_vs_past`(`new` / `continuing`), `description`(`text`, `source_ids`), `source_ids` |
 | `content_ideas[]` | `idea_id`, `ingredient`, `category`, `direction`, `titles[]`, `hook`, `audience`, `kr_us_difference`, `why_now`, `evidence_source_ids[]`, `validation`(`passed`, `rewrites`, `failed_items[]`) |
+| `rejected_ideas[]` | 검사에서 제외된 아이디어. 칸은 `content_ideas[]`와 같음 (12/20 목록에 추가) |
 | `comparison` | 공통점·차이점 묶음: `common[]`, `differences[]` (각각 `text`, `source_ids`) |
 | `errors[]` | 실행 중 오류 |
 
 ## 4. 잠정 기준 (초기 실행용 — 첫 실행 결과를 보고 조정 가능)
 
-이 장에서 **(확정)** 또는 승인 표시가 없는 숫자와 방식은 **잠정**이다. 잠정 항목은 첫 실행 결과를 확인한 뒤 조정할 수 있고, 바꾸면 이 문서와 WORKLOG.md에 기록한다.
+이 장에서 **(확정)** 또는 승인 표시가 없는 숫자와 방식은 **잠정**이다. 잠정 항목은 첫 실행 결과를 확인한 뒤 조정할 수 있고, 바꾸면 이 문서와 WORKLOG.md에 기록한다. 12/20 실제: 기준 변경은 `WORKLOG.md`가 아니라 이 문서와 git 커밋에 기록함.
 
 ### 4.1 분류 기준 (잠정)
 
@@ -353,9 +361,9 @@
 0. 성분 단위 집계는 **미국 현지 출처(`us_local`)만** 대상으로 한다. `us_local`이 없으면 성분 = `unable_to_verify` (사유: 미국 현지 출처 없음) → 순서 6.
 1. 확인 가능한 미국 현지 출처 중 하나라도 `yes` → 성분 = `yes`
 2. 모든 미국 현지 출처가 확인 가능하고 전부 `no` → 성분 = `no`
-3. `no`와 `unable_to_verify`가 섞여 있고 `yes`가 없음 → 아래 추가 확인 절차 수행
+3. `no`와 `unable_to_verify`가 섞여 있고 `yes`가 없음 → 아래 추가 확인 절차 수행 12/20 실제: 구현하지 않음 (추가 확인 없이 성분 = `unable_to_verify`).
 4. 추가 확인 후에도 `unable_to_verify`가 남아 있고 `yes`가 없음 → 성분 = `unable_to_verify`
-5. 모든 미국 현지 출처가 `unable_to_verify` → 추가 확인 절차 수행, 그래도 판단할 수 없으면 `unable_to_verify` 유지
+5. 모든 미국 현지 출처가 `unable_to_verify` → 추가 확인 절차 수행, 그래도 판단할 수 없으면 `unable_to_verify` 유지 12/20 실제: 구현하지 않음 (추가 확인 없이 `unable_to_verify` 유지).
 
 **성분 단위 `unable_to_verify`의 사유** (출처 단위 `unable_to_verify` 정의는 위 판단 기준 그대로)
 - 성분 단위 `unable_to_verify`는 사유를 다음 중 하나로 기록하고 결과에 표시한다.
@@ -367,6 +375,8 @@
 - K-뷰티 맥락은 기존 4가지 분류를 보조하는 정보로만 쓰며, 이것만으로 최종 분류를 정하지 않는다. `근거 부족`은 R25 미충족이거나 미국 출처가 0~1곳일 때만 적용하고, K-뷰티 맥락이 `unable_to_verify`라는 이유로는 적용하지 않는다 (순서 6 참고).
 
 **확인 불가 시 추가 확인 절차** (미국 현지 출처 중 `unable_to_verify`가 있고 `yes`가 없을 때 — 위 규칙 3·5)
+12/20 실제: 구현하지 않음. 아래 절차를 수행하는 코드가 없다. 저장된 `kbeauty_context` 값으로 바로 집계하고 분류한다.
+
 1. 현재 검색·도구 호출 사용량을 한도(후보 성분 5개, 검색 30회, 도구 호출 70회)와 비교한다.
 2. 남은 검색·읽기 한도 안에서 관련 미국 현지 출처를 다시 확인한다 (`read_page` 등).
 3. 추가 확인 결과로 `yes` / `no` / `unable_to_verify`를 다시 판단한다.
@@ -534,7 +544,7 @@ AI 채점 결과는 다음을 모두 만족할 때만 유효한 판단으로 인
 
 ### 4.5 페이지 읽기 길이 (`read_page`, 잠정)
 - 최대 읽기 길이 **4,000자**를 초기 설정 후보로 둔다.
-- 페이지 앞부분 4,000자를 자르는 방식으로 고정하지 않는다. 가능하면 **성분·트렌드 관련 부분을 우선 추출**한다 (추출 방법은 미정).
+- 페이지 앞부분 4,000자를 자르는 방식으로 고정하지 않는다. 가능하면 **성분·트렌드 관련 부분을 우선 추출**한다 (추출 방법은 미정). 12/20 실제: 구현하지 않음. 본문 앞에서부터 4,000자를 자른다.
 - 본문이 잘리면 잘림 여부를 기록한다.
 - 필요한 근거를 확인할 수 없으면 추가 확인(다시 읽기·다른 자료 검색)하거나 `근거 부족`으로 처리한다.
 
@@ -557,11 +567,11 @@ AI 채점 결과는 다음을 모두 만족할 때만 유효한 판단으로 인
 |---|---|---|---|
 | 출처 2곳 기준의 적절성 (잠정 2곳 이상=많음)·초기 분류 규칙 조정 | 12/12 | 근거 부족 비율, 출처 품질 | `classify_ingredient` |
 | 검색·도구 호출 한도 5/30/70 (12/18 도구 50 → 70, 12/19 검색 20 → 30 조정) | 12/12 | 실제 호출 횟수, 실행 시간, 한도 도달 여부 | `run_agent`, `should_stop` |
-| 메인·예비 모델 | 12/12 | 도구 선택 정확도, 실행 안정성, 결과 품질 | `MAIN_MODEL`, `BACKUP_MODEL` |
-| `read_page` 길이 (후보 4,000자)·관련 부분 추출 방법 | 12/12 | 본문 잘림, 근거 누락 | `read_page` |
+| 메인·예비 모델 | 12/12 | 도구 선택 정확도, 실행 안정성, 결과 품질 | `MAIN_MODEL`, `BACKUP_MODEL` 12/20 확정: 3.1의 두 모델 그대로. 최종 실행 10번은 모두 메인 모델만 씀 |
+| `read_page` 길이 (후보 4,000자)·관련 부분 추출 방법 | 12/12 | 본문 잘림, 근거 누락 | `read_page` 12/20 확정: 길이 4,000자. 관련 부분 추출은 구현하지 않음 |
 | AI 채점자 — **확정 (12/18)**: `google/gemma-4-31b-it` (유료) | 12/15 | Gemma 재테스트, 응답 안정성 | `JUDGE_MODEL` |
-| 다수결 방식과 사람-AI 일치율(②) 기준 (AC1의 ① 27/30은 확정) | 12/16 | 실제 30개 문장 평가 결과 | `judge_repeated`, `compare_with_human` |
-| 금지 표현 오탐 수 (첫 실행에서 측정, 12/12 조정) | 12/12 | 첫 실행에서 측정한 오탐 수 | `check_wording`, `rules/prohibited_phrases.txt` |
+| 다수결 방식과 사람-AI 일치율(②) 기준 (AC1의 ① 27/30은 확정) | 12/16 | 실제 30개 문장 평가 결과 | `judge_repeated`, `compare_with_human` 12/20 확정: 3번 채점 다수결과 27/30 기준 유지. 결과는 일치 21/28(75%), 채점 실패 2개로 AI 단독 사용 불가 |
+| 금지 표현 오탐 수 (첫 실행에서 측정, 12/12 조정) | 12/12 | 첫 실행에서 측정한 오탐 수 | `check_wording`, `rules/prohibited_phrases.txt` 12/20 실제: 구현하지 않음 (오탐 수를 측정하지 않음) |
 
 - 분류 결과가 특정 유형에 편중되었다는 이유만으로 분류 기준을 바꾸지 않는다. 실제 출처와 근거를 다시 검토한 뒤 조정 필요성을 판단한다.
 
@@ -570,14 +580,17 @@ AI 채점 결과는 다음을 모두 만족할 때만 유효한 판단으로 인
 |---|---|---|
 | AI 채점 재시도 횟수 (초기 설정값) — 2회로 정함 (12/18) | 구현 시 | `judge_sentence` |
 | AI 채점 상태·오류 기록 파일 이름 — `eval/results/judge/`로 정함 (12/20) | 구현 시 | `judge_sentence`, `judge_repeated` |
-| 평가 문장 30개의 종류별 배분 개수 | 평가 문장 선정 단계 (AI 채점 전 기록) | AC1 |
+| 평가 문장 30개의 종류별 배분 개수 | 평가 문장 선정 단계 (AI 채점 전 기록) | AC1 12/20 확정: 성분 설명 10개, 트렌드·국가 비교 10개, 숫자 포함 10개 |
 | Tavily 점검 검색어 6개 문구, 잔여 사용량, 결과 저장 약관 | 계정 확인 후 | `search_news` |
 | 실행 계획서 PDF를 R34 기준 등이 반영된 새 판으로 교체 | 문서 검토 후 별도 작업 | D1 |
-| 각 JSON 파일의 필수 필드 목록 | 구현 시 (2.1·4.1 기준) | `validate_json_record` |
-| 본문에서 게시일을 찾는 방법 (`read_page`) | 구현 시 | `read_page`, `check_source` |
+| 각 JSON 파일의 필수 필드 목록 | 구현 시 (2.1·4.1 기준) | `validate_json_record` 12/20 확정: `research_log`: `run_id`, `date`, `topic`, `sources`, `ingredient_cards`, `content_ideas` / `user_notes`: `ideas`, `memos` / `fixture`: `_test_data` |
+| 본문에서 게시일을 찾는 방법 (`read_page`) | 구현 시 | `read_page`, `check_source` 12/20 확정: HTML의 게시일 메타 태그, 없으면 `datePublished` 값. 수정일만 있으면 `None` |
 | 웹 공개 여부 | 12/14 | R17 |
 
 **아직 확정하지 않은 사항 (내용은 별도 작업에서 정함)** — PLAN.md에서 확정하지 않고, 실제 파일도 만들지 않는다.
+
+12/20 실제: 아래 항목은 모두 정해졌다. 파일을 만든 항목은 파일 이름을 적었다.
+
 - 12/20 확정: 웹 구현 기술은 파이썬 표준 라이브러리 서버 + HTML·CSS·JavaScript + Chart.js(CDN). Streamlit은 쓰지 않음 (3.7)
 - 인스타그램 콘셉트: 정하지 않음 (프로젝트 범위 밖)
 - 12/20 확정: 웹 색상은 흑백, 포인트 색 `#2B50E3`은 차트에만 사용. 글꼴은 Pretendard(본문), Noto Serif KR(제목·숫자), IBM Plex Mono(라벨·기록)

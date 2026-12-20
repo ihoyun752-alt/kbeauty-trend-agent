@@ -73,7 +73,7 @@
 | `rules/excluded_sources.txt` | 제외할 출처·도메인 (TXT) — 내용은 이번 범위 밖. 12/15 주소 패턴 `/shopping/`·`/newsroom/`, 도메인 `oliveyoung.com`(기업 뉴스룸) 추가. 12/19 도메인 `lepandabeaute.com`·`netmeds.com`·`selfnamed.com`, 주소 패턴 `/press-releases/` 추가 | R39, R40 |
 | `rules/prohibited_phrases.txt` | 사용 금지 표현 (TXT) — 내용은 이번 범위 밖 | R23, R47 |
 | `rules/common_expressions.txt` | 흔한 콘텐츠 표현 (TXT) — 12/18 사용자 경험을 바탕으로 작성 | D4 |
-| `rules/` 성분 설명 근거 표 | CosIng·성분사전 정보 (30~50개 직접 조사표일 수 있음) — **이용 방법 미정** | R44 |
+| `rules/` 성분 설명 근거 표 | 만들지 않음 (성분 설명은 저장된 기사 출처만 근거로 씀) | R44 |
 | `memory/research_log.json` | **외부 출처 기록**(출처가 확인된 사실 + 자체 작성 요약, 성분, 분류 결과)과 **에이전트 생성 콘텐츠 아이디어**(`idea_id` 포함, AI 기획 결과)를 함께 저장 (JSON). 사람이 열어 고칠 수 있는 파일. GitHub에 올리지 않음 | R8, R9, R21, R31, R45, R46, R52 |
 | `memory/user_notes.json` | 사용자 메모(성분·아이디어)와 아이디어 상태(`idea_id`로 연결) (JSON, **사용자 관리 데이터**). GitHub에 올리지 않음 | R10, R11, R12, R52 |
 | `tests/fixtures/` | 테스트용 가상 데이터 (JSON, CSV, HTML). AC3 정답 기록(성분 10개, 완료 주제 3개), AC4 사전 준비 데이터 20개, AC2·AC5 검사 사례, 분류 사례, `read_page` 날짜 확인용 HTML, 결과 파일 예시, AC1 계산용 CSV. 파일마다 "테스트용 가상 데이터"로 표시하고 예시 도메인(example.com 등)을 쓴다. 실제 리서치 기록(`memory/`)과 분리 | R52 |
@@ -169,7 +169,7 @@
 | `mark_insufficient` | `trends: dict` | `dict` | 한도 도달 시 R25 미충족 성분을 `근거 부족`으로 표시 (R35). 기준을 낮추지 않음 |
 | `classify_ingredient` | `counts: dict` (12개월 이내·중복 제거한 나라별 출처 수), R25 충족 여부, `thresholds: dict` (**잠정: 2곳 이상=많음, 0~1곳=적음**), 미국 출처의 `kbeauty_context` 기록 | `dict` (4가지 분류 중 하나, `근거 부족`이면 사유, **한국 시장 자료 부족 여부**, **해석 한계 문구**, **K-뷰티 맥락 확인 불가 표시와 사유**("본문 확인 불가" / "미국 현지 출처 없음(KOTRA·한국 매체뿐)")) | 4.1의 **초기 분류 규칙**을 코드로 적용 (R5). K-뷰티 맥락은 4.1 집계 규칙 0~5번(미국 현지 출처만)으로 정한다. `근거 부족`은 R25 미충족 또는 미국 출처 0~1곳일 때만. `unable_to_verify`면 "양쪽 모두 유명한 성분"으로 분류하고 "K-뷰티 맥락 확인 불가" 표시. 순서 3·5·6에는 4.1 "분류 해석 한계"의 문구를 반환값에 넣음. 새 분류는 추가하지 않음 |
 | `pick_direction` | `category: str` | `str \| None` | 분류별 방향 규칙표, 근거 부족이면 `None` (R7, R28) 12/19 변경: "미국에서 먼저 뜨는 성분"의 방향은 "미국에서 먼저 주목받는 성분 미리 보기" (이전 "곧 한국에도 올 성분 미리 알기"). 지난 기록의 옛 이름은 같은 방향으로 본다. |
-| `describe_ingredient` | `ingredient: str`, `evidence: list[dict]` | `dict` (1~2문장, 출처) 또는 `설명 확인 안 됨` | 성분 설명 (R4, R44). 효과 단정 금지. CosIng 기능 분류는 영어 원어로 적고 뜻을 풀어 쓴다. 예: '피부 불편감을 덜어 주는 용도 (CosIng 기능: soothing)' |
+| `describe_ingredient` | `ingredient: str`, `evidence: list[dict]` | `dict` (1~2문장, 출처) 또는 `설명 확인 안 됨` | 성분 설명 (R4, R44). 효과 단정 금지. 12/20 기준 CosIng는 사용하지 않음 |
 | `write_content_idea` | `ingredient`, `category`, `direction`, `evidence`, `memos`, `done_topics` | `dict` 필수 5항목 (제목 후보 2~3개+첫 3초 훅, 대상, 한·미 차이, 왜 지금, 근거 출처) | AI 작성, 릴스 기준 (R30, R31). 완료 주제 제외, 메모는 방향만 참고 (R12, R28) 12/19: 한국 출처가 적다는 것은 한국에 없다는 뜻이 아니므로, 한국 출시 여부나 시기를 단정하지 않도록 프롬프트에 넣는다. |
 | `validate_content_idea` | `idea: dict`, `evidence: list[dict]`, `past_ideas: list[dict]` | `dict` (통과 여부, 실패 항목) | 빈 항목, 금지 표현, 출처 연결, 이전 아이디어 중복, 후킹 문구 속 사실(숫자 개수·"미국에서 찾는"·"대란"), `내돈내산` 등 경험 표현, 흔한 표현(D4) 검사 (R29, R32, R33). 실패 시 다시 쓰기. **완료 주제와 같은 아이디어** = 성분 이름과 방향(`pick_direction` 결과)이 둘 다 같은 경우이며, 실패로 판정한다 (R28) 흔한 표현은 금지 표현처럼 띄어쓰기를 지우고 비교한다 (12/19). 12/19: 제목 후보와 훅의 "상륙 전", "아직 한국에 없", "한국에는 없", "곧 한국에", "한국에도 곧"은 사실 확인 실패로 거른다 (R32). |
 | `find_planned_updates` | `memory: dict`, `trends: dict` | `list[dict]` (아이디어 id, 새로 추가된 출처) | **선택: 시간이 남으면 구현 (D5).** **내부 함수.** 새 리서치 결과와 기존 "만들 예정" 아이디어를 비교해, 결과 화면·기록장에 "새 근거 추가됨"으로 **표시할 항목을 찾기만** 함. 푸시·이메일·외부 알림을 보내지 않음 (D5) |

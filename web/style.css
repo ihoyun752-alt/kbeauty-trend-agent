@@ -39,12 +39,11 @@ main { padding: 14px var(--edge) 40px; }
 main > * + * { margin-top: var(--gap); }
 .head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 28px; }
 .topic { font-weight: 700; font-size: 17px; }
-.runline { display: flex; flex-wrap: wrap; gap: 0 18px; }
 .strip { flex: 0 0 100%; border: 3px solid var(--ink); font-weight: 700; padding: 6px 14px 7px; margin-bottom: 8px; }
 small { font-size: .62em; font-weight: 500; letter-spacing: 0; }
 .toggle small, .reasons small { font-size: 14px; display: block; }
 .reasons .name { font: 700 18px/1.3 var(--serif); }
-.when-ran { font-size: 13.5px; color: var(--sub); }
+.commit-hash { font: 500 12.5px/1.5 var(--mono); color: var(--gray); margin-top: 2px; }
 .conclusion { display: flex; align-items: baseline; gap: 10px; font-size: 16px; font-weight: 500; }
 .conclusion b { flex: none; font-size: 13px; font-weight: 700; color: var(--sub); }
 main > .head + .conclusion { margin-top: 8px; }

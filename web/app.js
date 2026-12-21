@@ -173,10 +173,8 @@ function tiles(rows) {
 }
 
 function head(run) {
-  const listed = runList.runs.find((r) => r.id === current);
   const final = run.batch === runList.final_batch;
-  return el("div", "head", !final && el("p", "strip", "개선 과정 기록 (최종 평가 대상 아님)"), el("p", "topic", show(run.topic)),
-    el("p", "runline when-ran", listed && el("span", "", runName(listed)), el("span", "", `시작 ${when(run.started_at)}`), el("span", "", `끝 ${when(run.finished_at)}`)));
+  return el("div", "head", !final && el("p", "strip", "개선 과정 기록 (최종 평가 대상 아님)"), el("p", "topic", show(run.topic)));
 }
 
 function articleLink(source, text, cls) {
@@ -481,7 +479,6 @@ function checkView(data) {
   const listed = (id) => runList.runs.find((r) => r.id === id);
   return [
     conclusion(`${names.length}개 중 ${passed.length}개 통과`, others.map((n) => `${n} ${show(data[n].status)}`).join(", ")),
-    el("p", "runline when-ran", el("span", "", data.batch === runList.final_batch ? "최종 묶음" : `묶음 ${show(data.batch)}`), el("span", "", `결과 파일 ${show(data.result_files)}개`)),
     el("div", "acs", names.map((name) => {
       const ac = data[name];
       const cls = ac.status === "통과" || ac.status === "실패" ? "status" : "status off"; // 판정이 나온 것만 굵은 테두리
@@ -522,7 +519,7 @@ function historyView({ rounds }) {
       el("thead", "", el("tr", "", ["차수", "바꾼 내용", "실행", ...metrics.map(([, label]) => `${label} 합계`)].map((c, i) => el("th", i > 2 ? "num" : "", c)))),
       el("tbody", "", rounds.map((r) => el("tr", "round",
         el("td", "name", name(r)),
-        el("td", "", el("p", "change", show(r.commit?.subject)), el("p", "note", show(r.plan_reason)), r.commit && el("p", "mono", `커밋 ${r.commit.hash} ${when(r.commit.date)}`)),
+        el("td", "", el("p", "change", show(r.commit?.subject)), el("p", "note", show(r.plan_reason)), r.commit && el("p", "commit-hash", `커밋 ${r.commit.hash}`)),
         el("td", "", `${r.runs}번`, el("p", "mono", r.topics.join(", "))),
         metrics.map(([key, label]) => { const td = el("td", "num", String(r[key])); td.dataset.label = `${label} 합계`; return td; })))))),
   ];
